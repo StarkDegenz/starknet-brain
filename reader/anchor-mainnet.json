@@ -1,0 +1,32 @@
+{
+  "salt": "0x425241494e2d442d532d7631",
+  "root": "0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046",
+  "reference": "0e1d6dda1404fc3afaa6b1d35add9bd1ed4d8e377c8c76e18ea58bd3da436e01",
+  "decoder": "8b4df2a143396e8f16c165e4c56527f9c3625d27eac49ea3d60eadaa8d81fa18",
+  "manifest": "7d682d95aa8ad742f2c565c0a5c2a33a6cb092abdc62785b97e61afc3729b1fd",
+  "container": "8167d0e231a73f58917211db19f7774bbe1378f5be48e081adecd0eb5c8521f1",
+  "read": "0x31f1e72e0309e88625273b717bb65e60b5a464da30b5ec75dbdd8825d8a5b4c",
+  "registry": "0x1adaede68d344519025e2ff574650cd99d3830fe6d274c7a7843cdc00e17938",
+  "classes": [
+    {
+      "name": "DataPage",
+      "classHash": "0x5cd0423941159f717acbbbc098579d200fa0fb501e5675fab26a094d0514e26",
+      "address": "0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee",
+      "compiled": "0x2aa32260e1c223bd11bc7357cb6254cac9190360af58c8d91c65fd1009e1d8f",
+      "sierra": 73122,
+      "casm": 27515,
+      "compact": 3212713,
+      "debug": 12273746
+    },
+    {
+      "name": "Registry",
+      "classHash": "0x2c1527c1e37d3fa02524352803012ecdd621738ba192cfe76189fb6132f7884",
+      "address": "0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9",
+      "compiled": "0x16e5cd91f4723865090536c8b2f73e958be92e87a6e8f1b90c4818947a52ee2",
+      "sierra": 545,
+      "casm": 435,
+      "compact": 23095,
+      "debug": 75101
+    }
+  ]
+}

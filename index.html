@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>starknet brain · an onchain ai, built to be proven</title>
+<meta name="description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta name="theme-color" content="#1c1b1d">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="starknet brain">
+<meta property="og:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://starkdegenz.github.io/starknet-brain/">
+<meta property="og:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="starknet brain: an open source ai, built to be proven by STARKs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="starknet brain">
+<meta name="twitter:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta name="twitter:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Geist.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="assets/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+
+<a class="skip" href="#top">skip to content</a>
+<header class="nav">
+  <div class="wrap nav-row">
+  <a class="brand" href="#top" aria-label="starknet brain home"><img src="assets/logo.jpg" alt="" width="28" height="28"><span><i class="w">starknet</i> brain</span></a>
+  <button class="menu-button" aria-expanded="false" aria-controls="sections" type="button" hidden>menu<span><svg class="menu-lines" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6 6 18 18M6 18 18 6"/></svg></span></button>
+  <nav id="sections" aria-label="sections">
+    <a href="#tier-0">try D-S</a>
+    <a href="#evidence">proofs</a>
+    <a href="#paper">paper</a>
+    <a href="#tiers">join in</a>
+    <a class="github" href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+
+<!-- hero -->
+<section class="hero">
+  <div class="field" aria-hidden="true"><div class="fringes"><i></i><i></i></div></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow progress"><span>tier 0 · D-S</span>starknet mainnet</p>
+      <h1><span>starknet</span> <span class="grad">brain</span><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="bmk" x1="6" y1="10" x2="58" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b98aff"/><stop offset=".62" stop-color="#ff8f4a"/><stop offset="1" stop-color="#ffd3a1"/></linearGradient></defs>
+<g fill="none" stroke="url(#bmk)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M31 11.5C27 7 18.5 8 16.5 14C10.5 14.5 7 20 8.5 25.5C4.5 29.5 5 37 10 39.5C9.5 46 15 51.5 21.5 50C24 54.5 29.5 55.5 31 52Z"/>
+<path d="M33 11.5C37 7 45.5 8 47.5 14C53.5 14.5 57 20 55.5 25.5C59.5 29.5 59 37 54 39.5C54.5 46 49 51.5 42.5 50C40 54.5 34.5 55.5 33 52Z"/>
+<path stroke-width="1.6" opacity=".85" d="M31 19H24.5L20 23.5M31 30.5H17M31 42H25.5L21.5 46M33 23H39.5L44 18.5M33 34H47M33 44.5H38.5L42.5 48.5"/>
+</g>
+<g fill="url(#bmk)"><circle class="bn" cx="20" cy="23.5" r="2.3"/><circle class="bn" cx="17" cy="30.5" r="2.3"/><circle class="bn" cx="21.5" cy="46" r="2.3"/><circle class="bn" cx="44" cy="18.5" r="2.3"/><circle class="bn" cx="47" cy="34" r="2.3"/><circle class="bn" cx="42.5" cy="48.5" r="2.3"/></g></svg></span></h1>
+      <p class="sub">the paper became the model.</p>
+      <p class="line">in 2018, a paper laid out a way to verify computation in a post-quantum world. we trained a model on all 83 pages and used STARKs to check its next byte.</p><p class="line">mainnet weights. four local proofs.</p>
+      <div class="cta">
+        <a class="btn primary" href="#tier-0">try the model <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
+        <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> see the proofs</a>
+      </div>
+      <div class="ca token-ca" role="group" aria-label="model registry address">
+        <span class="ca-label"><a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a></span>
+        <code id="ca-value" data-ca="0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9">0x38e5…a4e9</code>
+        <button id="ca-copy" class="copy" type="button" aria-label="copy contract address" disabled>copy</button>
+      </div>
+    </div>
+    <figure class="panel hero-panel" id="proof" data-step="3" aria-labelledby="figure-title">
+      <div class="panel-bar">
+        <span id="figure-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2 12h4l4-9 4 18 4-9h4"/></svg> D-S · local Stwo</span>
+        <div class="transport" hidden>
+          <button id="restart" type="button" aria-label="Replay all four steps" title="Replay all four steps"><svg class="play-replay" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.8 7.5M3 4v7h7"/></svg></button>
+          <button id="playback" data-mode="pause" type="button" aria-label="Pause animation"><svg class="play-pause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg><svg class="play-resume" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span>pause</span></button>
+        </div>
+      </div>
+      <div class="visual">
+        <svg id="pipeline" class="trace-art" viewBox="0 0 560 262" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+      <path id="ray-0" d="M358 109C334 109 332 98 308 98C267 98 263 81 222 81C180 81 177 98 135 98C105 98 103 91 73 91" pathLength="100"/>
+<path id="ray-1" d="M358 131C334 131 332 131 308 131C267 131 263 156 222 156C180 156 177 164 135 164C105 164 103 171 73 171" pathLength="100"/>
+<path id="ray-2" d="M358 153C334 153 332 164 308 164C267 164 263 131 222 131C180 131 177 131 135 131C105 131 103 171 73 171" pathLength="100"/>
+<path id="ray-3" d="M358 131C334 131 332 131 308 131C267 131 263 106 222 106C180 106 177 65 135 65C105 65 103 91 73 91" pathLength="100"/>
+      <linearGradient id="links" x1="44" x2="504" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#b58aff"/><stop offset=".46" stop-color="#e997d0"/><stop offset=".79" stop-color="#ff9455"/><stop offset="1" stop-color="#ffcd91"/>
+      </linearGradient>
+      <linearGradient id="layer" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#552549"/><stop offset="1" stop-color="#301729"/>
+      </linearGradient>
+      <radialGradient id="violetGlow"><stop stop-color="#a276ff" stop-opacity=".64"/><stop offset="1" stop-color="#9650ee" stop-opacity="0"/></radialGradient>
+      <radialGradient id="orangeGlow"><stop stop-color="#ff924c" stop-opacity=".56"/><stop offset="1" stop-color="#ef593b" stop-opacity="0"/></radialGradient>
+      <g id="token-node">
+        <circle r="13" fill="url(#violetGlow)"/><circle r="5.2" fill="#22152f" stroke="currentColor" stroke-width="1.2"/><circle r="2.25" fill="currentColor"/>
+      </g>
+      <g id="plane" stroke-linejoin="round" stroke-width="1.2">
+        <path d="M-50 0 0-25 50 0 0 25Z" fill="url(#layer)" stroke="#ff9c6f"/>
+        <path d="M-37.5-6.25 12.5 18.75M-25-12.5 25 12.5M-12.5-18.75 37.5 6.25M37.5-6.25-12.5 18.75M25-12.5-25 12.5M12.5-18.75-37.5 6.25" stroke="#ffb086" opacity=".48" stroke-width=".85"/>
+        <path d="M-50 0 0 25 50 0" stroke="#ffcca0"/>
+      </g>
+    </defs>
+<g data-part="1" stroke="url(#links)" stroke-linecap="round">
+  <path opacity=".29" stroke-width=".95" d="M73 91C103 91 105 65 135 65M73 91C103 91 105 98 135 98M73 91C103 91 105 131 135 131M73 171C103 171 105 131 135 131M73 171C103 171 105 164 135 164M73 171C103 171 105 197 135 197"/>
+  <path opacity=".29" stroke-width=".95" d="M135 65C177 65 180 31 222 31M135 65C177 65 180 56 222 56M135 65C177 65 180 81 222 81M135 65C177 65 180 106 222 106M135 65C177 65 180 131 222 131M135 98C177 98 180 31 222 31M135 98C177 98 180 56 222 56M135 98C177 98 180 81 222 81M135 98C177 98 180 106 222 106M135 98C177 98 180 131 222 131M135 98C177 98 180 156 222 156M135 98C177 98 180 181 222 181M135 131C177 131 180 31 222 31M135 131C177 131 180 56 222 56M135 131C177 131 180 81 222 81M135 131C177 131 180 106 222 106M135 131C177 131 180 131 222 131M135 131C177 131 180 156 222 156M135 131C177 131 180 181 222 181M135 131C177 131 180 206 222 206M135 131C177 131 180 231 222 231M135 164C177 164 180 81 222 81M135 164C177 164 180 106 222 106M135 164C177 164 180 131 222 131M135 164C177 164 180 156 222 156M135 164C177 164 180 181 222 181M135 164C177 164 180 206 222 206M135 164C177 164 180 231 222 231M135 197C177 197 180 131 222 131M135 197C177 197 180 156 222 156M135 197C177 197 180 181 222 181M135 197C177 197 180 206 222 206M135 197C177 197 180 231 222 231"/>
+  <path opacity=".29" stroke-width=".95" d="M222 31C263 31 267 65 308 65M222 31C263 31 267 98 308 98M222 31C263 31 267 131 308 131M222 56C263 56 267 65 308 65M222 56C263 56 267 98 308 98M222 56C263 56 267 131 308 131M222 81C263 81 267 65 308 65M222 81C263 81 267 98 308 98M222 81C263 81 267 131 308 131M222 81C263 81 267 164 308 164M222 106C263 106 267 65 308 65M222 106C263 106 267 98 308 98M222 106C263 106 267 131 308 131M222 106C263 106 267 164 308 164M222 131C263 131 267 65 308 65M222 131C263 131 267 98 308 98M222 131C263 131 267 131 308 131M222 131C263 131 267 164 308 164M222 131C263 131 267 197 308 197M222 156C263 156 267 98 308 98M222 156C263 156 267 131 308 131M222 156C263 156 267 164 308 164M222 156C263 156 267 197 308 197M222 181C263 181 267 98 308 98M222 181C263 181 267 131 308 131M222 181C263 181 267 164 308 164M222 181C263 181 267 197 308 197M222 206C263 206 267 131 308 131M222 206C263 206 267 164 308 164M222 206C263 206 267 197 308 197M222 231C263 231 267 131 308 131M222 231C263 231 267 164 308 164M222 231C263 231 267 197 308 197"/>
+  <path opacity=".29" stroke-width=".95" d="M308 65C332 65 334 109 358 109M308 65C332 65 334 131 358 131M308 98C332 98 334 109 358 109M308 98C332 98 334 131 358 131M308 131C332 131 334 109 358 109M308 131C332 131 334 131 358 131M308 131C332 131 334 153 358 153M308 164C332 164 334 131 358 131M308 164C332 164 334 153 358 153M308 197C332 197 334 131 358 131M308 197C332 197 334 153 358 153"/>
+  <use href="#ray-0" stroke-width="1.4" opacity=".82"/>
+  <use href="#ray-1" stroke-width="1.4" opacity=".82"/>
+  <use href="#ray-2" stroke-width="1.4" opacity=".82"/>
+  <use href="#ray-3" stroke-width="1.4" opacity=".82"/>
+      <g class="ray" opacity="0">
+        <use href="#ray-0" stroke-width="5.6" stroke-dasharray="10 122" opacity=".34"/>
+        <use href="#ray-0" stroke="#ffeddc" stroke-width="1.85" stroke-dasharray="6.5 122"/>
+        <use href="#ray-0" stroke="#fff9ee" stroke-width="4.65" stroke-dasharray=".05 122"/>
+      </g>
+      <g class="ray" opacity="0">
+        <use href="#ray-1" stroke-width="5.6" stroke-dasharray="10 122" opacity=".34"/>
+        <use href="#ray-1" stroke="#ffeddc" stroke-width="1.85" stroke-dasharray="6.5 122"/>
+        <use href="#ray-1" stroke="#fff9ee" stroke-width="4.65" stroke-dasharray=".05 122"/>
+      </g>
+      <g class="ray" opacity="0">
+        <use href="#ray-2" stroke-width="5.6" stroke-dasharray="10 122" opacity=".34"/>
+        <use href="#ray-2" stroke="#ffeddc" stroke-width="1.85" stroke-dasharray="6.5 122"/>
+        <use href="#ray-2" stroke="#fff9ee" stroke-width="4.65" stroke-dasharray=".05 122"/>
+      </g>
+      <g class="ray" opacity="0">
+        <use href="#ray-3" stroke-width="5.6" stroke-dasharray="10 122" opacity=".34"/>
+        <use href="#ray-3" stroke="#ffeddc" stroke-width="1.85" stroke-dasharray="6.5 122"/>
+        <use href="#ray-3" stroke="#fff9ee" stroke-width="4.65" stroke-dasharray=".05 122"/>
+      </g>
+  <use href="#token-node" x="135" y="65" color="#c4a0ff" stroke="none"/>
+  <use href="#token-node" x="135" y="98" color="#c4a0ff" stroke="none"/>
+  <use href="#token-node" x="135" y="131" color="#c4a0ff" stroke="none"/>
+  <use href="#token-node" x="135" y="164" color="#c4a0ff" stroke="none"/>
+  <use href="#token-node" x="135" y="197" color="#c4a0ff" stroke="none"/>
+  <use href="#token-node" x="222" y="31" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="56" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="81" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="106" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="131" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="156" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="181" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="206" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="222" y="231" color="#e3a8ed" stroke="none"/>
+  <use href="#token-node" x="308" y="65" color="#ffab98" stroke="none"/>
+  <use href="#token-node" x="308" y="98" color="#ffab98" stroke="none"/>
+  <use href="#token-node" x="308" y="131" color="#ffab98" stroke="none"/>
+  <use href="#token-node" x="308" y="164" color="#ffab98" stroke="none"/>
+  <use href="#token-node" x="308" y="197" color="#ffab98" stroke="none"/>
+    <g class="column-flash" opacity="0" stroke="none"><circle cx="135" cy="65" r="8" opacity=".4" fill="#bf97ff"/><circle cx="135" cy="65" r="3" fill="#fff6ec"/><circle cx="135" cy="98" r="8" opacity=".4" fill="#bf97ff"/><circle cx="135" cy="98" r="3" fill="#fff6ec"/><circle cx="135" cy="131" r="8" opacity=".4" fill="#bf97ff"/><circle cx="135" cy="131" r="3" fill="#fff6ec"/><circle cx="135" cy="164" r="8" opacity=".4" fill="#bf97ff"/><circle cx="135" cy="164" r="3" fill="#fff6ec"/></g>
+    <g class="column-flash" opacity="0" stroke="none"><circle cx="222" cy="81" r="8" opacity=".4" fill="#e8a9f6"/><circle cx="222" cy="81" r="3" fill="#fff6ec"/><circle cx="222" cy="106" r="8" opacity=".4" fill="#e8a9f6"/><circle cx="222" cy="106" r="3" fill="#fff6ec"/><circle cx="222" cy="131" r="8" opacity=".4" fill="#e8a9f6"/><circle cx="222" cy="131" r="3" fill="#fff6ec"/><circle cx="222" cy="156" r="8" opacity=".4" fill="#e8a9f6"/><circle cx="222" cy="156" r="3" fill="#fff6ec"/></g>
+    <g class="column-flash" opacity="0" stroke="none"><circle cx="308" cy="98" r="8" opacity=".4" fill="#ffb088"/><circle cx="308" cy="98" r="3" fill="#fff6ec"/><circle cx="308" cy="131" r="8" opacity=".4" fill="#ffb088"/><circle cx="308" cy="131" r="3" fill="#fff6ec"/><circle cx="308" cy="164" r="8" opacity=".4" fill="#ffb088"/><circle cx="308" cy="164" r="3" fill="#fff6ec"/></g>
+</g>
+<g data-part="0" text-anchor="middle" class="glyph">
+      <g transform="translate(48 91)">
+        <circle r="56" fill="url(#violetGlow)" opacity=".55"/>
+        <rect x="-25" y="-25" width="50" height="50" rx="13" stroke="#b48bff" stroke-width="1.45" fill="#271c3c"/>
+        <text y="9" fill="#e1ceff">t</text>
+        <g class="input-glint" opacity="0">
+          <rect x="-25" y="-25" width="50" height="50" rx="13" stroke="#dfcaff" stroke-width="2" fill="#b887ff" fill-opacity=".26"/>
+          <text y="45" class="byte" fill="#e0caff">116</text>
+        </g>
+      </g>
+      <g transform="translate(48 171)">
+        <circle r="56" fill="url(#violetGlow)" opacity=".55"/>
+        <rect x="-25" y="-25" width="50" height="50" rx="13" stroke="#b48bff" stroke-width="1.45" fill="#271c3c"/>
+        <text y="9" fill="#e1ceff">h</text>
+        <g class="input-glint" opacity="0">
+          <rect x="-25" y="-25" width="50" height="50" rx="13" stroke="#dfcaff" stroke-width="2" fill="#b887ff" fill-opacity=".26"/>
+          <text y="45" class="byte" fill="#e0caff">104</text>
+        </g>
+      </g>
+    </g>
+    <g data-part="2" transform="translate(408 131)">
+      <circle r="87" fill="url(#orangeGlow)" opacity=".4"/>
+      <path d="M-50-22V22M0-47V-3M50-22V22" stroke="#ffab87" stroke-dasharray="3 4" opacity=".65"/>
+      <g class="plane-low"><use href="#plane" y="22" opacity=".75"/></g>
+      <use href="#plane" opacity=".88"/>
+      <g class="plane-high">
+        <use href="#plane" y="-22"/>
+        <circle cy="-22" r="3.1" fill="#fff1d2"/>
+        <g class="seal" opacity="0" transform="translate(0 -22)">
+          <path d="M-50 0 0-25 50 0 0 25Z" stroke="#ffdaab" fill="#ffa464" fill-opacity=".16" stroke-width="1.8"/>
+          <path d="M-25 0 0-12.5 25 0 0 12.5Z" stroke="#ffdaab" stroke-width="1.2"/>
+        </g>
+      </g>
+      <path d="M0 3V47" stroke="#ffc496" stroke-dasharray="3 4"/>
+    </g>
+    <g data-part="3">
+      <path d="M458 131H490" stroke="#ffba7e" stroke-width="1.6"/>
+      <g class="out-signal" opacity="0"><circle cx="458" cy="131" r="11" fill="url(#orangeGlow)"/><circle cx="458" cy="131" r="2.8" fill="#fff5c9"/></g>
+      <g transform="translate(516 131)">
+        <circle r="68" fill="url(#orangeGlow)"/>
+        <rect x="-27" y="-27" width="54" height="54" rx="14" fill="#47241f" stroke="#ffc086" stroke-width="1.5"/>
+        <text class="glyph" text-anchor="middle" y="9" fill="#ffe2bf">e</text>
+        <g class="output-glint" opacity="0">
+          <rect x="-27" y="-27" width="54" height="54" rx="14" fill="#ffb360" fill-opacity=".23" stroke="#ffe0a6" stroke-width="2"/>
+          <text class="byte" x="-3" y="56" text-anchor="middle" fill="#ffcc90">101</text>
+        </g>
+        <circle class="arrival" opacity="0" cx="23" cy="23" r="11.5" stroke="#ffc588" stroke-width="1.5"/>
+        <circle cx="23" cy="23" r="11.5" fill="#ffbc82" stroke="#241321" stroke-width="2.5"/>
+        <path d="m18.7 23 3 3 5.6-6" stroke="#35172b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </svg>
+      </div>
+      <figcaption class="panel-cap">
+        <div class="steps-control" role="group" aria-label="Explore the local proof">
+          <button type="button" aria-pressed="false" aria-controls="step-0" class="step"><span>01</span> input</button>
+          <button type="button" aria-pressed="false" aria-controls="step-1" class="step"><span>02</span> Cairo</button>
+          <button type="button" aria-pressed="false" aria-controls="step-2" class="step"><span>03</span> Stwo</button>
+          <button type="button" aria-pressed="true" aria-controls="step-3" class="step"><span>04</span> result</button>
+        </div>
+        <div class="proof-caption" aria-live="polite" aria-atomic="true">
+          <div class="step-detail" id="step-0" aria-hidden="true"><strong>two input bytes</strong><p>the prompt “th” is two ASCII bytes. “t” is 116, “h” is 104.</p></div>
+          <div class="step-detail" id="step-1" aria-hidden="true"><strong>one prediction</strong><p>four D-S blocks score 128 next bytes. “e” wins with 7,399.</p></div>
+          <div class="step-detail" id="step-2" aria-hidden="true"><strong>a proof of the run</strong><p>Stwo proves four stages. the checker matches 768 values across the three boundaries.</p></div>
+          <div class="step-detail" id="step-3" aria-hidden="false"><strong>four local checks passed</strong><p>Scarb verified “th” → “e” for D-S locally. this covers just the next byte.</p></div>
+        </div>
+        <div class="trace-info"><span>D-S · local only</span><a href="#method">how it works <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- tier 0 -->
+<section class="section tier0" id="tier-0" tabindex="-1">
+  <div class="wrap t0-grid">
+    <div>
+      <p class="eyebrow">tier 0 · mainnet</p>
+      <h2>write with D-S.</h2>
+      <p class="lead">start a sentence in English. D-S will continue it in orange, one byte at a time. try a line from the paper or type your own.</p>
+      <ul class="facts">
+        <li><b>one paper.</b> D-S learned to recite the 2018 STARK paper. it can repeat itself or invent text, even when you ask a question.</li>
+        <li><b>one page.</b> 836,736 bytes of weights inside an 848,518-byte container on Starknet.</li>
+        <li><b>checked here.</b> the reader checks the Poseidon root, file hashes and five reference outputs.</li>
+        <li><b>local generation.</b> your prompt stays in this browser. the root authenticates the model files. the four local proofs cover only the first byte after “th”.</li>
+      </ul>
+    </div>
+    <div class="reader" id="reader" role="group" aria-label="D-S mainnet reader">
+      <div class="reader-bar"><i></i><i></i><i></i><span>D-S · starknet mainnet</span></div>
+      <form class="reader-body" id="run">
+        <p class="rl"><span class="k">&gt; mainnet</span><span class="v" id="block">waiting</span></p>
+        <p class="rl"><span class="k">&gt; Poseidon root</span><span class="v" id="integrity">unchecked</span></p>
+        <p class="rl"><span class="k">&gt; references</span><span class="v" id="checks">0 / 5</span></p>
+        <hr>
+        <label for="prompt" class="rl"><span class="k">&gt; prompt</span><span class="v">1–256 ASCII bytes</span></label>
+        <textarea id="prompt" placeholder="Start a sentence…" rows="2" required maxlength="256" spellcheck="false" autocomplete="off">The AIR defines the transition</textarea>
+        <div class="rl"><button type="button" class="copy" id="example">next example</button><button type="submit" class="btn primary" id="generate" disabled>verify &amp; generate</button></div>
+        <div class="prompt-actions">
+          <button type="button" id="new-prompt">write my own</button>
+          <button type="button" id="more" hidden>continue text →</button>
+        </div>
+        <p id="progress" role="status">initializing reader…</p>
+        <output id="result" hidden><span id="prefix"></span><span id="continuation"></span></output>
+      </form>
+            <div class="ca" role="group" aria-label="Tier 0 Poseidon release root">
+        <span class="ca-label">release root</span>
+        <code id="root-value" title="0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046" data-root="0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046">0x412a…6046</code>
+        <button id="root-copy" class="copy" type="button" aria-label="copy full Poseidon release root">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+          <span id="root-copy-text">copy</span>
+        </button>
+      </div>
+      <span class="sr-only" id="copy-status" role="status" aria-atomic="true"></span>
+      <p class="copy-error" hidden>copy manually from the <a href="reader/anchor-mainnet.json">release file</a>.</p>
+      <p class="reader-note">Voyager · <a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a> · <a href="https://voyager.online/contract/0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee" target="_blank" rel="noopener noreferrer">weights ↗</a> · <a href="https://voyager.online/tx/0x103ca1fad3a18df225a0b2d3f136d02ebaa75a97c82500433e3ab9efcb046d" target="_blank" rel="noopener noreferrer">declaration ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="reader" id="evidence">
+    <p class="eyebrow">D-S · inference evidence</p>
+    <h2>th → <span class="grad">e</span></h2>
+    <p>D-S scored 128 possible next bytes. “e” won with 7,399. Scarb verified four Stwo proofs locally, and our checker matched 768 intermediate values across the three boundaries. this covers just this prediction. Sepolia verification is pending.</p>
+    <div class="race">
+      <div><p class="eyebrow">next byte · top 5 of 128</p><div id="scores"></div>
+      <p id="score-status" role="status">recorded integer scores · replay to compare all 128</p></div>
+      <div class="postq"><p class="eyebrow">post-quantum ready · proof design</p>
+      <p>the 2018 paper builds computational integrity on hash functions. here, four STARKs let you check one prediction on your own machine.</p>
+      <p>this claim depends on cryptographic assumptions. it covers the proof design only. accounts, signatures and the rest of the network have their own security assumptions.</p>
+      <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">read the paper ↗</a></div>
+    </div>
+    <div class="cta">
+      <button type="submit" form="run" class="btn primary" id="replay">run “th”</button>
+      <button type="button" class="btn ghost" id="bundle">check &amp; download proofs</button>
+    </div>
+    <p class="reader-note" id="bundle-status" role="status">the download checks SHA-256. to verify the STARKs, unzip and run <code>bash proof/verify.sh</code> with Python 3.12 and Scarb 2.22.0.</p>
+    <div class="proof-list">
+      <div><strong>01 · embeddings + block 0</strong><span>1,146,052 Cairo steps</span>
+      <button type="button" data-proof="0" data-start="784975" data-size="2121359" data-length="14325384">proof 0.json ↓</button>
+      <code title="SHA-256">277e88e293dbcd7d5c77a06b82840f10f348330bc8ac35b9fe13e60b2e212e06</code></div>
+      <div><strong>02 · block 1</strong><span>1,118,111 Cairo steps</span>
+      <button type="button" data-proof="1" data-start="2906383" data-size="2118007" data-length="14344420">proof 1.json ↓</button>
+      <code title="SHA-256">0b771fa32b9aa537d9b96172c80d6e4fd5ba8764050e25205fe6b91639a064d2</code></div>
+      <div><strong>03 · block 2</strong><span>1,115,018 Cairo steps</span>
+      <button type="button" data-proof="2" data-start="5024439" data-size="2121001" data-length="14383061">proof 2.json ↓</button>
+      <code title="SHA-256">a5f48b32c0ea125ed6e630072a51f497338cb67895dd40789699845a6fc533ae</code></div>
+      <div><strong>04 · block 3 + scores</strong><span>1,214,432 Cairo steps</span>
+      <button type="button" data-proof="3" data-start="7145489" data-size="2113370" data-length="14275252">proof 3.json ↓</button>
+      <code title="SHA-256">2550a38d8463279ee25f90d9a605e30e429a3c7cf8695a09f156c5e963f8f20b</code></div></div>
+    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>full verification kit ↓</a> · mainnet receipts on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
+  </div>
+  <details class="fold" id="method"><summary>how the proof works</summary><!-- pipeline steps -->
+<section class="section" id="pipeline-steps" tabindex="-1">
+  <div class="wrap">
+    <p class="eyebrow">D-S · four local STARKs</p>
+    <h2>from “th” to “e”.</h2>
+    <ol class="steps">
+      <li><span class="dot">01</span><h3>start with two bytes</h3><p>we gave the program “th”. in ASCII, “t” is 116 and “h” is 104. the first stage is specialized to this prompt.</p></li>
+      <li><span class="dot">02</span><h3>identify the model</h3><p>the browser checks the mainnet release against its pinned Poseidon root.</p></li>
+      <li><span class="dot">03</span><h3>check the weights</h3><p>the four Cairo programs use fixed D-S parameters. rebuild them from the export to check the pinned program hashes.</p></li>
+      <li><span class="dot">04</span><h3>pick one byte</h3><p>four transformer blocks produce scores for 128 possible next bytes. the highest score is 7,399 for “e”, ASCII 101.</p></li>
+      <li><span class="dot">05</span><h3>prove the run</h3><p>Stwo turns the Cairo execution trace into a Circle STARK proof. its FRI test checks how closely the encoded data fits a low-degree polynomial.</p></li>
+      <li><span class="dot">06</span><h3>check the result</h3><p>Scarb verified all four proofs locally. the checker also matched the model, prompt, 768 intermediate values and all 128 scores.</p></li>
+    </ol>
+    <p class="fine">note: this is an experimental check. the <a href="https://docs.swmansion.com/scarb/docs/extensions/prove-and-verify.html" target="_blank" rel="noopener noreferrer">Scarb documentation</a> warns that proof soundness in this workflow is not guaranteed.</p>
+  </div>
+</section>
+
+</details><details class="fold" id="technical"><summary>D-S proof details</summary><!-- spec -->
+<section class="section" id="spec" tabindex="-1">
+  <div class="wrap">
+    <p class="eyebrow">architecture · D-S · fixed example</p>
+    <h2>the stack.</h2>
+    <div class="spec">
+      <dl id="spec-list">
+        <div><dt>model</dt><dd>byte-level transformer · 4 blocks</dd></div>
+        <div><dt>training text</dt><dd>2018 STARK paper</dd></div>
+        <div><dt>vocabulary</dt><dd>128 ASCII values · 0 to 127</dd></div>
+        <div><dt>context</dt><dd>256 bytes · 2 in the proven run</dd></div>
+        <div><dt>architecture</dt><dd>width 128 · 4 attention heads per block</dd></div>
+        <div><dt>linked states</dt><dd>3 × 256 values</dd></div>
+        <div><dt>weights</dt><dd>836,736 bytes · 8 bits per weight</dd></div>
+        <div><dt>release root</dt><dd><a href="reader/anchor-mainnet.json">Poseidon · mainnet release</a></dd></div>
+        <div><dt>contract design</dt><dd>1 data class + 1 registry class</dd></div>
+        <div><dt>contract role</dt><dd>expose model data for reading</dd></div>
+        <div><dt>proven step</dt><dd>greedy next byte · “th” to “e”</dd></div>
+        <div><dt>execution</dt><dd>4,593,613 Cairo steps</dd></div>
+        <div><dt>prover</dt><dd>Stwo · Circle STARKs over M31</dd></div>
+        <div><dt>proof file</dt><dd>57,328,117 bytes · four JSON files</dd></div>
+        <div><dt>local check</dt><dd>Scarb 2.22.0 · four proofs accepted</dd></div>
+        <div><dt>onchain status</dt><dd><span class="chip dep">model on mainnet · proof pending on Sepolia</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</details></div><!-- the paper -->
+<section class="section" id="paper" tabindex="-1">
+  <div class="wrap">
+    <p class="eyebrow">the training data · the source paper</p>
+    <div class="paper-grid">
+      <div class="paper-card">
+        <span class="paper-tag">IACR ePrint 2018/046</span>
+        <h2 class="paper-title">Scalable, Transparent, and Post-Quantum Secure Computational Integrity</h2>
+        <p class="authors">Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev</p>
+        <p class="meta">PDF dated 6 March 2018</p>
+        <div class="cta">
+          <a class="btn primary" href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">open the pdf <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="btn ghost" href="https://eprint.iacr.org/2018/046" target="_blank" rel="noopener noreferrer">eprint page <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+      <div class="abstract">
+        <h3>why this paper?</h3>
+        <p>how do you check a computation without redoing it? STARKs are the answer. STARK = scalable transparent argument of knowledge. transparent setup, hash-based, post-quantum ready.</p>
+        <p>today, <a href="https://docs.starknet.io/learn/protocol/intro" target="_blank" rel="noopener noreferrer">Starknet</a> runs on this family of proofs: every transaction is proven by a STARK and settled on ethereum.</p>
+        <p>our D-S experiment asks given these weights and “th”, did the program pick “e”? same paper, now the training text and the idea behind the proof.</p>
+      </div>
+    </div>
+
+    <div class="viewer" id="viewer" hidden>
+      <div class="viewer-head">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> read all 83 pages</span>
+        <button class="btn ghost" id="viewer-load" type="button" aria-expanded="false" aria-controls="viewer-body"><span>show pdf</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></button>
+      </div>
+      <div class="viewer-body" id="viewer-body" hidden>
+        <p>pdf hosted by StarkWare. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" rel="noopener noreferrer" target="_blank">Open in a new tab <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+      </div>
+    </div>
+    <p class="fine source">the earlier prototype used the 83-page pdf hosted by StarkWare. the <a href="tier-0-record.json">local run summary</a> includes its SHA-256 hash and lists the four validation pages.</p>
+  </div>
+</section>
+
+<!-- tier ladder -->
+<section class="section ladder" id="tiers" tabindex="-1">
+  <div class="wrap">
+    <p class="eyebrow">next milestone · open for contributors</p>
+    <h2>from one byte to a conversation.</h2>
+    <p class="lead">help bring an open-weight chat model to Starknet. our first candidate is SmolLM2-135M-Instruct. the next experiment is to make a quantized version run on a phone and reproduce the same output from the same bytes.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/StarkDegenz/starknet-brain/blob/starknet-publish/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">build with us ↗</a>
+      <a class="btn ghost" href="https://github.com/StarkDegenz/starknet-brain/issues/new?title=Model%20proposal&amp;body=Model%20card%20URL%3A%0ALicense%3A%0AQuantized%20size%3A%0ABrowser%20test%3A%0A" target="_blank" rel="noopener noreferrer">propose a model ↗</a>
+    </div>
+    <ol class="tiers" id="tier-list">
+      <li class="tier dep">
+        <span class="num">0</span>
+        <div class="t-head"><span class="t-name">tier 0 · D-S <span class="chip dep">mainnet</span></span><span class="t-cost">0.84 MB</span></div>
+        <div class="t-sub">8-bit weights · browser inference</div>
+        <div class="t-meta">836,736 bytes · <a href="https://voyager.online/contract/0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee" target="_blank" rel="noopener noreferrer">onchain weights ↗</a></div>
+      </li>
+      <li class="tier">
+        <span class="num">1</span>
+        <div class="t-head"><span class="t-name">SmolLM2-135M-Instruct</span><span class="t-cost">91.89 MB</span></div>
+        <div class="t-sub">GGUF · Q4_0 · bartowski</div>
+        <div class="t-meta">91,893,088 bytes · <a href="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/blob/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q4_0.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
+      </li>
+      <li class="tier">
+        <span class="num">2</span>
+        <div class="t-head"><span class="t-name">SmolLM2-360M-Instruct</span><span class="t-cost">229.73 MB</span></div>
+        <div class="t-sub">GGUF · Q4_0 · bartowski</div>
+        <div class="t-meta">229,733,280 bytes · <a href="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/blob/7be6f65f1db715fe5dc5a4634c0d459b4eed42ec/SmolLM2-360M-Instruct-Q4_0.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
+      </li>
+      <li class="tier">
+        <span class="num">3</span>
+        <div class="t-head"><span class="t-name">0.8b open model</span><span class="t-cost">527.50 MB</span></div>
+        <div class="t-sub">GGUF · Q4_K_M</div>
+        <div class="t-meta">527,503,840 bytes</div>
+      </li>
+      <li class="tier">
+        <span class="num">4</span>
+        <div class="t-head"><span class="t-name">Gemma 4 31B IT</span><span class="t-cost">17.65 GB</span></div>
+        <div class="t-sub">GGUF · QAT Q4_0 · main file only, projector excluded</div>
+        <div class="t-meta">17,651,001,568 bytes · <a href="https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf/blob/59dde24573e7e61570dba08b18a2e1fe246955ed/gemma-4-31B_q4_0-it.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
+      </li>
+      <li class="tier">
+        <span class="num">5</span>
+        <div class="t-head"><span class="t-name">DeepSeek-V4.1-Flash</span><span class="t-cost">510.30 GB</span></div>
+        <div class="t-sub">48 safetensors weight files · weights only</div>
+        <div class="t-meta">510,296,708,312 bytes · weights only · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6" target="_blank" rel="noopener noreferrer">file list</a></div>
+      </li>
+      <li class="tier">
+        <span class="num">6</span>
+        <div class="t-head"><span class="t-name">Kimi K3.1 Pro</span><span class="t-cost">1.56 TB</span></div>
+        <div class="t-sub">96 safetensors weight files · MXFP4 · weights only</div>
+        <div class="t-meta">1,561,293,160,568 bytes · weights only · <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/80aff651e9b2d2f5b9f70f92a0a7a77054418e16" target="_blank" rel="noopener noreferrer">file list</a></div>
+      </li>
+    </ol><details class="fold" id="fees"><summary>mainnet publication cost</summary>    <div class="raised">
+      <div class="raised-top">
+        <div><span class="lbl">tier 0 · mainnet publication</span><b>92.9639</b><span class="unit">STRK</span></div>
+        <div class="next">account + 2 declarations + 2 deployments<br>block 19,502,647 · 14 Dec 2026</div>
+      </div>
+      <p class="fine">tiers 1 to 6: licensing, deployment costs and provability at each scale still to check. tier 0 includes account setup. <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry transaction ↗</a></p>
+    </div>
+</details>
+    <p class="fine">sizes use decimal units. tier 0 counts raw weights. tiers 5 and 6 count weights only. other sizes come from the linked files, before any conversion to Cairo.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top"><img src="assets/logo.jpg" alt="" width="28" height="28"><span><i class="w">starknet</i> brain</span></a>
+      <nav class="foot-links" aria-label="links">
+        <a href="#top">back to top</a>
+        <a href="#paper">paper</a>
+        <a href="tier-0-record.json">archived record</a>
+        <a href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+    <p class="foot-line">built to be proven.</p>
+    <p class="disclaimer">community project. not affiliated with starkware or the starknet foundation. not financial advice. no promises of returns.</p>
+  </div>
+</footer>
+
+
+<script src="script.js"></script>
+<script type="module" src="brain.mjs"></script>
+</body>
+</html>
