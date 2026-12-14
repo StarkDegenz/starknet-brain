@@ -2,7 +2,7 @@ import {check,verify} from './format.mjs'
 import {sha,utf8} from './poseidon.mjs'
 export const networks={
  sepolia:['https://starknet-sepolia-rpc.publicnode.com','https://starknet-sepolia.drpc.org'],
- mainnet:['https://starknet-rpc.publicnode.com','https://starknet.api.onfinality.io/public'],
+ mainnet:['https://starknet-rpc.publicnode.com','https://starknet-mainnet.g.alchemy.com/starknet/version/rpc/v0_10/demo'],
  devnet:['http://127.0.0.1:5050']
 }
 export const chain=network=>network==='mainnet'?'0x534e5f4d41494e':'0x534e5f5345504f4c4941'

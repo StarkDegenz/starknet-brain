@@ -8,7 +8,7 @@ export function bundle(network){
  const main=network==='mainnet'
  const file=main?'anchor-mainnet.json':'anchor.json'
  const plan=JSON.parse(readFileSync(new URL('../../web/reader/'+file,import.meta.url)))
- const dir=main?'../target/mainnet/target/':'../target/'
+ const dir='../target/'
  const classes=plan.classes.map(c=>JSON.parse(readFileSync(new URL(dir+c.name+'.json',import.meta.url))))
  const ops=plan.classes.flatMap((c,i)=>[
   {type:'DECLARE',contract_class:classes[i],compiled_class_hash:c.compiled},
@@ -17,8 +17,13 @@ export function bundle(network){
  return {plan,classes,ops}
 }
 export function request(op,address,nonce,bounds){
- return {...op,sender_address:address,nonce:hex(nonce),signature:[],version:bounds?'0x3':query,
+ const tx={...op,sender_address:address,nonce:hex(nonce),signature:[],version:bounds?'0x3':query,
   nonce_data_availability_mode:'L1',fee_data_availability_mode:'L1',tip:'0x0',
   account_deployment_data:[],paymaster_data:[],resource_bounds:bounds??
   Object.fromEntries(resources.map(k=>[k,{max_amount:'0x0',max_price_per_unit:'0x0'}]))}
+ if(op.type==='DEPLOY_ACCOUNT'){
+  delete tx.sender_address
+  delete tx.account_deployment_data
+ }
+ return tx
 }

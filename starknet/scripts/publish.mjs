@@ -1,5 +1,6 @@
 // Owner CLI. Dry-run never accesses credentials and sends only query-version requests.
 import {publicationRPC,mainRPC} from './transport.mjs'
+import {localAccount,accountClass} from './vault.mjs'
 import {parseArgs} from 'node:util'
 import fs from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
@@ -9,7 +10,7 @@ import {networks,chain} from '../../web/reader/reader.mjs'
 import {check} from '../../web/reader/format.mjs'
 import {hex} from '../../web/reader/poseidon.mjs'
 const {values:arg}=parseArgs({options:{
- network:{type:'string'},'max-fee-strk':{type:'string'},'dry-run':{type:'boolean'},send:{type:'boolean'}
+ fresh:{type:'boolean'},network:{type:'string'},'max-fee-strk':{type:'string'},'dry-run':{type:'boolean'},send:{type:'boolean'}
 }})
 const network=arg.network,send=!!arg.send
 check(Object.hasOwn(networks,network)&&send!==!!arg['dry-run'],'choose --network and exactly one of --dry-run or --send')
@@ -18,9 +19,14 @@ const url=new URL(process.env.STARKNET_RPC||(network==='mainnet'?mainRPC:network
 check(network==='devnet'?url.protocol==='http:'&&url.hostname==='127.0.0.1':url.protocol==='https:','invalid RPC transport')
 check(!url.username&&!url.password&&!url.hash,'invalid RPC URL')
 const rpc=publicationRPC(url)
-const account=process.env.STARKNET_ACCOUNT
+check(!arg.fresh||send,'Local wallet launcher requires send mode')
+const owner=arg.fresh?localAccount(network):null
+const account=owner?.address??process.env.STARKNET_ACCOUNT
+if(owner){
+ ops.push({type:'DEPLOY_ACCOUNT',class_hash:accountClass,contract_address_salt:owner.publicKey,constructor_calldata:[owner.publicKey]})
+}
 check(/^0x[0-9a-f]{1,63}$/i.test(account)&&BigInt(account)>0n,'Set STARKNET_ACCOUNT to a deployed Cairo 1 account address')
-const dir='receipts/'+network,file=dir+'/receipts.json'
+const dir=owner?.dir??('receipts/'+network),file=dir+'/receipts.json'
 const decimal=n=>n/10n**18n+'.'+String(n%10n**18n).padStart(18,'0')
 function capFri(x){
  check(/^\d{1,15}(\.\d{1,18})?$/.test(x),'--max-fee-strk requires a decimal amount')
@@ -49,8 +55,10 @@ function limits(q){
 function digest(i,tx){
  const resourceBounds=Object.fromEntries(resources.map(g=>[g,
   {max_amount:BigInt(tx.resource_bounds[g].max_amount),max_price_per_unit:BigInt(tx.resource_bounds[g].max_price_per_unit)}]))
- const args={senderAddress:account,version:'0x3',chainId:chain(network),nonce:BigInt(tx.nonce),
+ const args={senderAddress:account,version:tx.version,chainId:chain(network),nonce:BigInt(tx.nonce),
   resourceBounds,tip:0n,accountDeploymentData:[],paymasterData:[],nonceDataAvailabilityMode:0,feeDataAvailabilityMode:0}
+ if(i===4)return hash.calculateDeployAccountTransactionHash({...args,contractAddress:account,classHash:accountClass,
+  compiledConstructorCalldata:[owner.publicKey],salt:owner.publicKey})
  return i%2?hash.calculateInvokeTransactionHash({...args,compiledCalldata:tx.calldata}):
   hash.calculateDeclareTransactionHash({...args,classHash:plan.classes[i>>1].classHash,compiledClassHash:tx.compiled_class_hash})
 }
@@ -100,8 +108,14 @@ async function publish(){
  }
  const block=await rpc('starknet_getBlockWithTxHashes',['latest']),id={block_hash:block.block_hash}
  check(BigInt(await rpc('starknet_getClassHashAt',[id,udc]))===0x1b2df6d8861670d4a8ca4670433b2418d78169c2947f46dc614e69f333745c8n,'UDC class mismatch')
- const nonce=BigInt(await rpc('starknet_getNonce',[id,account]))
  const pending=[]
+ if(owner){
+  const found=await exists('starknet_getClassHashAt',[id,account],20)
+  if(found===null)pending.push(4)
+  else check(BigInt(found)===BigInt(accountClass),'Unexpected account class')
+ }
+ const nonce=pending.includes(4)?0n:BigInt(await rpc('starknet_getNonce',[id,account]))
+ if(owner)check(nonce===BigInt(journal.rows.length),'Dedicated account nonce and journal disagree')
  for(const [i,c] of plan.classes.entries()){
   const declared=await exists('starknet_getClass',[id,c.classHash],28)
   const deployed=await exists('starknet_getClassHashAt',[id,c.address],20)
@@ -110,8 +124,13 @@ async function publish(){
   if(!deployed)pending.push(i*2+1)
  }
  check(!journal.rows.some(r=>pending.includes(r.i)),'receipt and current state disagree')
+ if(owner&&pending.length===1&&pending[0]===4){
+  console.log('Release already deployed. No funding needed.')
+  return
+ }
  const batch=pending.map((i,j)=>request(ops[i],account,nonce+BigInt(j)))
- const quotes=batch.length?await rpc('starknet_estimateFee',[batch,['SKIP_VALIDATE'],id]):[]
+ if(owner)for(const [j,t] of batch.entries())t.signature=owner.authorize(digest(pending[j],t))
+ const quotes=batch.length?await rpc('starknet_estimateFee',[batch,owner?[]:['SKIP_VALIDATE'],id]):[]
  check(quotes.length===pending.length,'partial fee quote')
  let maximum=spent,estimate=spent
  const queue=quotes.map((q,j)=>{
@@ -126,27 +145,43 @@ async function publish(){
  check(cap===null||maximum<=cap,'total resource bounds exceed cap; no new transaction')
  if(!send||!queue.length)return
  check(cap>0n,'positive cap required')
- if(network==='mainnet'){
+ if(network==='mainnet'||owner){
   check(cap<=135n*10n**18n,'mainnet release limit is 135 STRK')
-  const [low,high]=await rpc('starknet_call',[{
-   contract_address:'0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
-   entry_point_selector:hash.getSelectorFromName('balanceOf'),calldata:[account]
-  },'latest'])
-  check(BigInt(low)+(BigInt(high)<<128n)>=maximum-spent,'insufficient STRK for remaining fee bounds')
+  const balance=async()=>{
+   const [low,high]=await rpc('starknet_call',[{
+    contract_address:'0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
+    entry_point_selector:hash.getSelectorFromName('balanceOf'),calldata:[account]
+   },'latest'])
+   return BigInt(low)+(BigInt(high)<<128n)
+  }
+  if(await balance()<maximum-spent){
+   check(owner&&spent===0n,'Insufficient STRK for the remaining fee bounds')
+   console.log('Sauvegarde locale à conserver : ~/.starknet-brain-'+network+'/')
+   console.log('Réseau Starknet '+network+' · STRK uniquement · maximum 135 STRK')
+   console.log(account)
+   console.log('En attente de financement. Ctrl+C pour suspendre.')
+   for(let j=0;j<180;j++){
+    await delay(10000)
+    if(await balance()>=maximum)return publish()
+   }
+   throw Error('Financement en attente. Relancer la même commande.')
+  }
  }
- check(BigInt(await rpc('starknet_getNonce',['pre_confirmed',account]))===nonce,'nonce changed')
- const {authorize}=await import('./owner.mjs')
+ if(!pending.includes(4))check(BigInt(await rpc('starknet_getNonce',['pre_confirmed',account]))===nonce,'nonce changed')
+ const {authorize}=owner??await import('./owner.mjs')
  for(const {i,tx,bounds,cost} of queue){
-  const c=plan.classes[i>>1],h=digest(i,tx)
+  const c=i===4?{address:account,classHash:accountClass}:plan.classes[i>>1],h=digest(i,tx)
   tx.signature=authorize(h)
   const row={i,action:tx.type,classHash:c.classHash,address:c.address,hash:h,nonce:tx.nonce,
    bounds,maxFri:cost.toString(),status:'PENDING'}
   journal.rows.push(row)
   save() // journal before I/O, never blindly resubmit after an ambiguous failure
-  const method=i%2?'starknet_addInvokeTransaction':'starknet_addDeclareTransaction'
-  const sent=await rpc(method,[tx])
-  check(BigInt(sent.transaction_hash)===BigInt(h),'unexpected transaction hash')
+  const method=i===4?'starknet_addDeployAccountTransaction':i%2?'starknet_addInvokeTransaction':'starknet_addDeclareTransaction'
   console.log(i,h)
+  let sent
+  try{sent=await rpc(method,[tx])}
+  catch(e){console.warn('Submission uncertain. Checking the recorded hash.',e.code??'RPC timeout')}
+  if(sent)check(BigInt(sent.transaction_hash)===BigInt(h),'unexpected transaction hash')
   await settle(row)
   console.log(row.status,row.block,decimal(BigInt(row.feeFri)),'STRK')
  }
@@ -157,10 +192,14 @@ try{
   fs.mkdirSync(dir,{recursive:true})
   lock=fs.openSync(file+'.lock','wx')
  }
+ if(owner){
+  process.once('SIGINT',()=>{if(lock!==undefined)fs.unlinkSync(file+'.lock');owner.close();process.exit(130)})
+ }
  await publish()
 }catch(e){
  console.error('Stopped:',e.name==='SyntaxError'?'bad JSON':e.message.slice(0,200))
  process.exitCode=1
 }finally{
+ owner?.close()
  if(lock!==undefined){fs.closeSync(lock);fs.unlinkSync(file+'.lock')}
 }

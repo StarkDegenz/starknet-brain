@@ -10,13 +10,9 @@ const web='../web/reader/',dir='../exports/ds-final/'
 const read=p=>fs.readFileSync(p)
 const version=execFileSync('scarb',['--version'],{encoding:'utf8'})
 const main=process.argv.includes('--mainnet')
-const compiler=main?'2.19.0':'2.22.0'
+const compiler='2.22.0'
 assert(version.includes('scarb '+compiler+' ')&&version.includes('cairo: '+compiler))
-const work=main?'target/mainnet/':''
-if(main){
- fs.mkdirSync(work+'src',{recursive:true})
- fs.writeFileSync(work+'Scarb.toml',read('Scarb.toml').toString().replace('=2.22.0','=2.19.0'))
-}
+const work=''
 const reference=read(dir+'REFERENCE.json'),ref=JSON.parse(reference)
 const files=names.map(n=>read(dir+n))
 for(const [i,n] of names.entries()){

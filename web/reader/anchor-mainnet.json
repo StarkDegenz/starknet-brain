@@ -1,6 +1,6 @@
 {
   "salt": "0x425241494e2d442d532d7631",
-  "root": "0xb1ee8a5d62e5a866a401f9dd034b0b82197b874de9e500f7b56bb982549341",
+  "root": "0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046",
   "reference": "0e1d6dda1404fc3afaa6b1d35add9bd1ed4d8e377c8c76e18ea58bd3da436e01",
   "decoder": "8b4df2a143396e8f16c165e4c56527f9c3625d27eac49ea3d60eadaa8d81fa18",
   "manifest": "7d682d95aa8ad742f2c565c0a5c2a33a6cb092abdc62785b97e61afc3729b1fd",
@@ -10,23 +10,23 @@
   "classes": [
     {
       "name": "DataPage",
-      "classHash": "0x48d31c6a632854c1f8b95c194e5cfd1cbae55525e51e5e76a6181e9d2242091",
-      "address": "0x48b8001d10b75acd3f6d7af354f22fadb01732dfef273b27434e343e525561e",
+      "classHash": "0x5cd0423941159f717acbbbc098579d200fa0fb501e5675fab26a094d0514e26",
+      "address": "0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee",
       "compiled": "0x2aa32260e1c223bd11bc7357cb6254cac9190360af58c8d91c65fd1009e1d8f",
       "sierra": 73122,
       "casm": 27515,
-      "compact": 3212707,
-      "debug": 12273737
+      "compact": 3212713,
+      "debug": 12273746
     },
     {
       "name": "Registry",
-      "classHash": "0x3a4b7040f66e971af334bce5191cc4825ab8156f10703fac8895fad599cfd75",
-      "address": "0x3c59e441fa3b8d5184aeaf6060eec462aa083836213267e943c4495f0c3215d",
-      "compiled": "0x2c2d52e6c15c43a84f83d0e7500308ca37f5592c0fcbed73f8b63d7ca759de0",
+      "classHash": "0x2c1527c1e37d3fa02524352803012ecdd621738ba192cfe76189fb6132f7884",
+      "address": "0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9",
+      "compiled": "0x16e5cd91f4723865090536c8b2f73e958be92e87a6e8f1b90c4818947a52ee2",
       "sierra": 545,
       "casm": 435,
-      "compact": 23089,
-      "debug": 75089
+      "compact": 23095,
+      "debug": 75101
     }
   ]
 }
