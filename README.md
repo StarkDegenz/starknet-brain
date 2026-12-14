@@ -33,3 +33,5 @@ python3.12 -B tools/verify_public.py
 - [Interrupted run](evidence/b/interrupted/) contains numeric logs and metadata only. The saved weights cannot restore the complete optimizer state. Preserve the interrupted run separately.
 - [Mac probe](tools/Starknet-Brain-Mac-Probe.sh) and [Linux probe](tools/Starknet-Brain-Linux-CPU.sh) are standalone synthetic timing tools. Review the dependency downloads before running them. The [offline cost calculator](docs/estimateur.html) uses user-supplied estimates.
 - **GPU support is pending.** The [trainer](model/train.py#L147) requires a CPU build of PyTorch. Prepare and validate a separate CUDA implementation, deterministic comparisons, integer parity and restart handling before renting compute. No cloud speedup or cost has been measured.
+
+[Guide en français pour comparer les offres Vast.ai](docs/vast-ai.fr.md)
