@@ -1,0 +1,12 @@
+#[starknet::contract]
+mod Registry {
+    use core::poseidon::poseidon_hash_span;
+    #[storage]
+    struct Storage {}
+    const META: [felt252; @COUNT@] = [@WORDS@];
+    #[external(v0)]
+    fn registry(self: @ContractState) -> (felt252, Span<felt252>) {
+        let data = META.span();
+        (poseidon_hash_span(data), data)
+    }
+}

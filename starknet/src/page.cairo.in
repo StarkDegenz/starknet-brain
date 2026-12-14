@@ -1,0 +1,10 @@
+#[starknet::contract]
+mod DataPage {
+    #[storage]
+    struct Storage {}
+    const DATA: [felt252; @COUNT@] = [@WORDS@];
+    #[external(v0)]
+    fn read_page(self: @ContractState) -> Span<felt252> {
+        DATA.span()
+    }
+}

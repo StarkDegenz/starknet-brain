@@ -1,0 +1,7 @@
+{
+  "name": "brain-v3-offline-builder",
+  "private": true,
+  "dependencies": {
+    "starknet": "10.8.0"
+  }
+}
