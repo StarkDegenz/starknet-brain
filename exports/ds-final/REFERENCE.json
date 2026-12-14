@@ -1,0 +1,184 @@
+{
+  "caseScores": {
+    "full160": 1,
+    "ge100": 2,
+    "loops": 0,
+    "maximum": 160,
+    "mean": 65.8,
+    "median": 19,
+    "n": 5,
+    "pct100": 40.0,
+    "zero": 0
+  },
+  "cases": [
+    {
+      "loop": false,
+      "matchedBytes": 19,
+      "offset": 156,
+      "output": "sonal information, because the \"maninged the st-Sep imuth- a plinearized-generality decreasing CC '92.\n[9] Mihir Bellare and Oded Goldreich. On defining proofs ",
+      "outputSHA256": "064b9176dac057bc7efbaa400a5bf4b8a815207253d274e7b3cc8117e7a5ef96",
+      "page": 1,
+      "prompt": "Human dignity demands that per"
+    },
+    {
+      "loop": false,
+      "matchedBytes": 160,
+      "offset": 199,
+      "output": "of the match search for the profile with commitment cmp in the database\n(*)\nwith commitment cmt \"\nThe answer alpha is one of three possibilities: \"no match\", \"p",
+      "outputSHA256": "da89b2877f9ec893bbf3de4da625e62590abd0a479c3ee97c6551d1a7cbb3de2",
+      "page": 7,
+      "prompt": "The value alpha is the result "
+    },
+    {
+      "loop": false,
+      "matchedBytes": 10,
+      "offset": 570,
+      "output": " relation (Appendix B.3), the components of the computation C and incorporate the inverse the sen that application with required to prove computations of the co",
+      "outputSHA256": "a004ea237a0584a3443fcdb9a33a1a1f0ffb3308e08a1d540c58782e07cf6fa0",
+      "page": 15,
+      "prompt": "The AIR defines the transition"
+    },
+    {
+      "loop": false,
+      "matchedBytes": 128,
+      "offset": 797,
+      "output": "ror of the ALI protocol is lower than stated Item 3 above. In particular, we believe the denominator 2zeta on the left hand sideed of Items 3a and 3b is not tig",
+      "outputSHA256": "057d6363ff4dda0a326d0b0f1f2e96db5a6c4e779bfbcbfd234e17c2bd48795c",
+      "page": 44,
+      "prompt": "We conjecture the soundness er"
+    },
+    {
+      "loop": false,
+      "matchedBytes": 12,
+      "offset": 125,
+      "output": "by mapping an instance x = xAPR = (F, T , N , Phi, L, Lcmp , rho\n~, rhocmp ) where\n* F is a finite field of characteriation bove.\n\n* satisfaction of f dinenitio",
+      "outputSHA256": "62ef88c4f0c9f211b57881242423c1a3dc38893f2fb93536a7725202d89d5aff",
+      "page": 73,
+      "prompt": "We obtain such an isomorphism "
+    }
+  ],
+  "continuationBytes": 160,
+  "corpusSHA256": "e1b28270e2ab7a8f1ebf50b2413f6d269bdc9db6f60191a2aead67f92c8f0ccd",
+  "decode": "Greedy argmax with lowest ID on ties. Output excludes prompt. Full causal context up to 256 bytes.",
+  "dev": {
+    "16": {
+      "full160": 27,
+      "ge100": 30,
+      "ge50": 35,
+      "loops": 6,
+      "maximum": 160,
+      "mean": 30.6,
+      "median": 5.0,
+      "n": 200
+    },
+    "30": {
+      "full160": 66,
+      "ge100": 77,
+      "ge50": 90,
+      "loops": 9,
+      "maximum": 160,
+      "mean": 69.635,
+      "median": 27.0,
+      "n": 200
+    },
+    "delete": {
+      "full160": 54,
+      "ge100": 60,
+      "ge50": 78,
+      "loops": 11,
+      "maximum": 160,
+      "mean": 58.155,
+      "median": 13.0,
+      "n": 200
+    },
+    "flip": {
+      "full160": 58,
+      "ge100": 65,
+      "ge50": 83,
+      "loops": 11,
+      "maximum": 160,
+      "mean": 62.875,
+      "median": 19.5,
+      "n": 200
+    }
+  },
+  "encoding": "ASCII, one byte per token, no BOS or EOS",
+  "files": {
+    "manifest.json": {
+      "bytes": 4102,
+      "sha256": "7d682d95aa8ad742f2c565c0a5c2a33a6cb092abdc62785b97e61afc3729b1fd"
+    },
+    "scales.bin": {
+      "bytes": 6144,
+      "sha256": "5208e6cc2e4b0e708b7e91f6368efeee0c3ea3da57ffb352de44383141394250"
+    },
+    "tables.bin": {
+      "bytes": 1536,
+      "sha256": "f9e1d54a2ee1ae8c0ecac0262e18cd5bc3be63e8388ea8f748538d8d1b8a5db5"
+    },
+    "weights.bin": {
+      "bytes": 836736,
+      "sha256": "5822461e25c8f679d25181a12d3ceb99219bd094170d2bcf3a7b9c4cbd06e01e"
+    }
+  },
+  "format": "brain.ds.reference.v1",
+  "lockSHA256": "c237e7176188f0e355d22af4d3d028c450ba78d24e52e737553fee306ed5a2c5",
+  "model": "D-S",
+  "paperSHA256": "53c5ceb3b255baa76bde411827769684c9d2aa8a4a8f68c31acb3c0311b1c821",
+  "parity": {
+    "devCases": 800,
+    "devMismatchBytes": 0,
+    "devOutputStreamSHA256": "5c88409daefcd82113abe7f295d4a95b90fa21bc029a397a268825e3d6c155d7",
+    "greedyBytes": 128000,
+    "referenceBytes": 800,
+    "referenceLogits": 120960,
+    "referenceMismatches": 0
+  },
+  "promptBytes": 30,
+  "rankingColumns": [
+    "dev16_ge100",
+    "dev30_ge100",
+    "dev30_sumMatched"
+  ],
+  "seed": 3,
+  "seedRanking": [
+    1,
+    3,
+    2
+  ],
+  "seeds": [
+    {
+      "integerExportSHA256": "e32a3a51677530cbea975a589e1c0bb819403f2bf8c3cfc9e4a028ddfab077d9",
+      "qatCheckpointSHA256": "f2c26aeefe046f309ba3e288d6828d0318c9d938f6dffd4e22fee94c538694a7",
+      "rank": [
+        53,
+        93,
+        16453
+      ],
+      "seed": 1,
+      "steps": 5067
+    },
+    {
+      "integerExportSHA256": "cf7ded7fc853e1b45a26865a608fa3826a93edc85ef723e335ec1ee8ad84c822",
+      "qatCheckpointSHA256": "bf2e294202db748a5222209de27517621a49439ed1c7e03f57db413e3c4726fd",
+      "rank": [
+        18,
+        52,
+        10471
+      ],
+      "seed": 2,
+      "steps": 5867
+    },
+    {
+      "integerExportSHA256": "d7e9f444e58fa0b549749aa2819a76c27d70c8e7f9df560929e7079d3a7243fe",
+      "qatCheckpointSHA256": "b17452888135cfe4f9e24faed134d5adf9c1a0675cd5cf0b73a823e7c35ea49c",
+      "rank": [
+        30,
+        77,
+        13927
+      ],
+      "seed": 3,
+      "steps": 4267
+    }
+  ]
+}
