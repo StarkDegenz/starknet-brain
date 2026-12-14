@@ -1,0 +1,27 @@
+LOCAL PASS prompt conflict counts and ceilings
+test 1 n 50 distinct 24 groups 12 conflicting cases 38 corpus ambiguity 50 ceilings {'ge50': 24, 'ge100': 24, 'full160': 24}
+test 4 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 44 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 8 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 33 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 16 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 15 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 24 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 8 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 29 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 5 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 30 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 4 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 64 n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 2 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test 64_fixed n 48 distinct 48 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 48, 'ge100': 48, 'full160': 48}
+test 30_paired n 48 distinct 48 groups 0 conflicting cases 0 corpus ambiguity 3 ceilings {'ge50': 48, 'ge100': 48, 'full160': 48}
+test flip n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test flip_literal n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 1 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test flip_letters n 33 distinct 33 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 33, 'ge100': 33, 'full160': 33}
+test flip_one_based n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test delete n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test double n 50 distinct 50 groups 0 conflicting cases 0 corpus ambiguity 0 ceilings {'ge50': 50, 'ge100': 50, 'full160': 50}
+test stress n 249 distinct 248 groups 1 conflicting cases 2 corpus ambiguity 23 ceilings {'ge50': 248, 'ge100': 248, 'full160': 248}
+test english n 10 distinct 10 groups 0 conflicting cases 0 corpus ambiguity None ceilings {'ge50': 10, 'ge100': 10, 'full160': 10}
+dev 16 n 200 distinct 199 groups 1 conflicting cases 2 corpus ambiguity 54 ceilings {'ge50': 199, 'ge100': 199, 'full160': 199}
+dev 30 n 200 distinct 199 groups 1 conflicting cases 2 corpus ambiguity 16 ceilings {'ge50': 199, 'ge100': 199, 'full160': 199}
+dev flip n 200 distinct 199 groups 1 conflicting cases 2 corpus ambiguity 0 ceilings {'ge50': 199, 'ge100': 199, 'full160': 199}
+dev delete n 200 distinct 199 groups 1 conflicting cases 2 corpus ambiguity 0 ceilings {'ge50': 199, 'ge100': 199, 'full160': 199}
+LOCAL PASS {'conflictGroups': 0, 'devTestSharedPrompts': 0, 'devTestSharedFullTargets': 0}
+LOCAL PASS {'label': 'held-out positions, in-sample text', 'n': 200, 'substringBytes': 32, 'rule': 'Unedited [offset, targetOffset + 160) within individual test pages, including both 64-byte variants. Dev uses the original 190-byte spans.', 'distinctTestSpans': 697, 'mergedTestSpans': 241, 'overlappingDevWindows': 0, 'sharedDevWindows': 45, 'sharedDevIndices': [0, 3, 5, 6, 7, 9, 11, 14, 19, 21, 22, 24, 41, 42, 43, 47, 48, 66, 68, 82, 85, 86, 90, 107, 108, 111, 115, 117, 119, 120, 130, 131, 132, 134, 137, 143, 151, 161, 172, 175, 180, 181, 189, 194, 197], 'mergedUnionSharedDevWindows': 45, 'primaryOnlySharedDevWindows': 43, 'additionalDiagnosticIndices': [3, 119]}
+LOCAL PASS contents origins verified
+LOCAL output SHA-256 b1b71f5ed5c03c945ea8e445fa3d7aa6ccdb9ba8067c120347c5e2a5ee0f2653

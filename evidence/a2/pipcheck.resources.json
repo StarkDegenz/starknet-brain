@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL",
+  "job": "pipcheck",
+  "exit": 0,
+  "wallSeconds": 0.614832,
+  "peakRSSKiB": 30492,
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0
+}

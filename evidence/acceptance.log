@@ -1,0 +1,8 @@
+LOCAL PDF input output SHA-256 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+LOCAL page input output SHA-256 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+PASS identical complete JSON, including every prompt, reference and output digest
+PASS first full run and both final runs agree on all six primary predictor records and compressor records
+PASS all pinned v2 replay records 499
+PASS independent output comparisons 9342
+PASS controls 3840
+PASS score, target, perturbation, English prompt and aggregation checks

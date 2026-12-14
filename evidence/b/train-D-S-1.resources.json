@@ -1,0 +1,13 @@
+{
+  "status": "LOCAL",
+  "kind": "train",
+  "id": "D-S-1",
+  "exitCode": -2,
+  "wallSeconds": 1544.3245381289998,
+  "timeout": false,
+  "peakRSSKiB": 1292792,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "controllerSha256": "9c8e3bf5dfa0e4efd3df1b8a057edb5c3c35ae54753171ff4042608d056f0446",
+  "lastTrainingStep": 660
+}

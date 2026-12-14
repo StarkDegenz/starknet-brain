@@ -1,0 +1,8 @@
+LOCAL k8 at least 100 at lengths 16, 30, flip and stress: [0, 0, 0, 1]
+LOCAL k12 at least 100 at lengths 16, 30, flip and stress: [1, 1, 1, 7]
+LOCAL k20 at least 100 at lengths 16, 30, flip and stress: [17, 17, 17, 103]
+LOCAL k30 at least 100 at lengths 16, 30, flip and stress: [32, 36, 35, 184]
+LOCAL longest at least 100 at lengths 16, 30, flip and stress: [39, 48, 44, 233]
+LOCAL v2 at least 100 at lengths 16, 30, flip and stress: [0, 41, 1, 203]
+LOCAL elapsed seconds 41.684909 largest process peak KiB 163624
+PASS all benchmark checks

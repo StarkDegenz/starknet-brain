@@ -1,0 +1,14 @@
+{
+  "config": "D-S",
+  "seed": 1,
+  "epochs": 80,
+  "completed": false,
+  "reason": "KeyboardInterrupt",
+  "steps": 660,
+  "status": "LOCAL",
+  "wallSeconds": 1542.823802,
+  "peakRSSKiB": 1292792,
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0
+}

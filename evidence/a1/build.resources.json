@@ -1,0 +1,13 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 15.177087,
+  "driverPeakRSSKiB": 169660,
+  "largestProcessPeakRSSKiB": 169660,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": []
+}

@@ -1,0 +1,194 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 52.24155,
+  "driverPeakRSSKiB": 24008,
+  "largestProcessPeakRSSKiB": 163012,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "extract PDF with v2 pipeline",
+      "wallSeconds": 0.928309,
+      "peakRSSKiB": 14304,
+      "exit": 0
+    },
+    {
+      "job": "audit normalized pages",
+      "wallSeconds": 1.009002,
+      "peakRSSKiB": 14308,
+      "exit": 0
+    },
+    {
+      "job": "gzip encode",
+      "wallSeconds": 0.034803,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "gzip decode",
+      "wallSeconds": 0.006852,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "bzip2 encode",
+      "wallSeconds": 0.048924,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "bzip2 decode",
+      "wallSeconds": 0.012191,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "xz encode",
+      "wallSeconds": 0.434248,
+      "peakRSSKiB": 45952,
+      "exit": 0
+    },
+    {
+      "job": "xz decode",
+      "wallSeconds": 0.009018,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "zstd encode",
+      "wallSeconds": 0.163798,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "zstd decode",
+      "wallSeconds": 0.010334,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 encode",
+      "wallSeconds": 0.067352,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 inspect",
+      "wallSeconds": 0.007875,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 decode",
+      "wallSeconds": 0.05784,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 encode",
+      "wallSeconds": 0.049301,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 inspect",
+      "wallSeconds": 0.024985,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 decode",
+      "wallSeconds": 0.134528,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "zstd no-check encode",
+      "wallSeconds": 0.325001,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "zstd no-check decode",
+      "wallSeconds": 0.010653,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "synthetic backoff controls",
+      "wallSeconds": 0.241985,
+      "peakRSSKiB": 13852,
+      "exit": 0
+    },
+    {
+      "job": "predict k8",
+      "wallSeconds": 2.695179,
+      "peakRSSKiB": 158788,
+      "exit": 0
+    },
+    {
+      "job": "predict k12",
+      "wallSeconds": 2.54233,
+      "peakRSSKiB": 158788,
+      "exit": 0
+    },
+    {
+      "job": "predict k20",
+      "wallSeconds": 2.662772,
+      "peakRSSKiB": 158784,
+      "exit": 0
+    },
+    {
+      "job": "predict k30",
+      "wallSeconds": 3.085279,
+      "peakRSSKiB": 158788,
+      "exit": 0
+    },
+    {
+      "job": "predict longest",
+      "wallSeconds": 2.324363,
+      "peakRSSKiB": 163012,
+      "exit": 0
+    },
+    {
+      "job": "predict v2",
+      "wallSeconds": 13.12763,
+      "peakRSSKiB": 19176,
+      "exit": 0
+    },
+    {
+      "job": "predict k7",
+      "wallSeconds": 2.706355,
+      "peakRSSKiB": 158784,
+      "exit": 0
+    },
+    {
+      "job": "predict k11",
+      "wallSeconds": 3.291038,
+      "peakRSSKiB": 158760,
+      "exit": 0
+    },
+    {
+      "job": "predict k19",
+      "wallSeconds": 3.048523,
+      "peakRSSKiB": 158656,
+      "exit": 0
+    },
+    {
+      "job": "predict k29",
+      "wallSeconds": 2.235955,
+      "peakRSSKiB": 158784,
+      "exit": 0
+    },
+    {
+      "job": "independent suffix-array replay",
+      "wallSeconds": 10.220833,
+      "peakRSSKiB": 142248,
+      "exit": 0
+    }
+  ]
+}

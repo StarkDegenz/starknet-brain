@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL",
+  "job": "trace_check",
+  "exit": 0,
+  "wallSeconds": 0.127631,
+  "peakRSSKiB": 12420,
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0
+}

@@ -1,0 +1,25 @@
+LOCAL fresh CPython 3.12.14 venv, pip 25.0.1 from bundled ensurepip, unprivileged user.
+Only prebuilt wheels. pip --isolated --no-index --no-compile --no-cache-dir --require-hashes --only-binary=:all:.
+No external repository or build scripts executed. Runtime .pth reviewed before installation. SETUPTOOLS_USE_DISTUTILS=stdlib disables the distutils shim.
+LOCAL PASS MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl e17c96c14e19278594aa4841ec148115f9c7615a47382ecb6b82bd8fea3ab0c8
+LOCAL PASS filelock-3.18.0-py3-none-any.whl c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de
+LOCAL PASS fsspec-2025.7.0-py3-none-any.whl 8b012e39f63c7d5f10474de957f3ab793b47b45ae7d39f2fb735f8bbe25c0e21
+LOCAL PASS jinja2-3.1.6-py3-none-any.whl 85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+LOCAL PASS mpmath-1.3.0-py3-none-any.whl a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c
+LOCAL PASS networkx-3.4.2-py3-none-any.whl df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f
+LOCAL PASS numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249
+LOCAL PASS setuptools-80.9.0-py3-none-any.whl 062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922
+LOCAL PASS sympy-1.14.0-py3-none-any.whl e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5
+LOCAL PASS torch-2.8.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl cb9a8ba8137ab24e36bf1742cb79a1294bd374db570f09fc15a5e1318160db4e
+LOCAL PASS typing_extensions-4.14.1-py3-none-any.whl d1e1e3b58374dc93031d6eda2420a48ea44a36c2b4766a4fdeb3710755731d76
+UNVERIFIED on Mac, metadata pin only MarkupSafe-3.0.2-cp312-cp312-macosx_11_0_arm64.whl 846ade7b71e3536c4e56b386c2a47adf5741d2d8b94ec9dc3e92e5e1ee1e2225
+UNVERIFIED on Mac, metadata pin only filelock-3.18.0-py3-none-any.whl c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de
+UNVERIFIED on Mac, metadata pin only fsspec-2025.7.0-py3-none-any.whl 8b012e39f63c7d5f10474de957f3ab793b47b45ae7d39f2fb735f8bbe25c0e21
+UNVERIFIED on Mac, metadata pin only jinja2-3.1.6-py3-none-any.whl 85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+UNVERIFIED on Mac, metadata pin only mpmath-1.3.0-py3-none-any.whl a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c
+UNVERIFIED on Mac, metadata pin only networkx-3.4.2-py3-none-any.whl df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f
+UNVERIFIED on Mac, metadata pin only numpy-2.2.6-cp312-cp312-macosx_11_0_arm64.whl de749064336d37e340f640b05f24e9e3dd678c57318c7289d222a8a2f543e90c
+UNVERIFIED on Mac, metadata pin only setuptools-80.9.0-py3-none-any.whl 062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922
+UNVERIFIED on Mac, metadata pin only sympy-1.14.0-py3-none-any.whl e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5
+UNVERIFIED on Mac, metadata pin only torch-2.8.0-cp312-none-macosx_11_0_arm64.whl 619c2869db3ada2c0105487ba21b5008defcc472d23f8b80ed91ac4a380283b0
+UNVERIFIED on Mac, metadata pin only typing_extensions-4.14.1-py3-none-any.whl d1e1e3b58374dc93031d6eda2420a48ea44a36c2b4766a4fdeb3710755731d76

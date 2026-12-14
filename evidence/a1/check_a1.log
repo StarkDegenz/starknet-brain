@@ -1,0 +1,7 @@
+LOCAL PASS Phase A unchanged 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+LOCAL PASS 807 primary, 183 diagnostic and 48 paired control records
+LOCAL PASS 200 dev positions, test overlaps 0, mutual overlaps 0, 6 predictors
+LOCAL PASS ambiguity counts test {'1': 50, '4': 44, '8': 33, '16': 15, '24': 8, '29': 5, '30': 4, '64': 2, '64_fixed': 0, '30_paired': 3, 'flip': 0, 'flip_literal': 1, 'flip_letters': 0, 'flip_one_based': 0, 'delete': 0, 'double': 0, 'stress': 23, 'english': 'N/A'}
+LOCAL PASS ambiguity counts dev {'16': 54, '30': 16, 'flip': 0, 'delete': 0}
+LOCAL PASS 194 histograms, 161 bins each, threshold and ambiguity counts
+LOCAL PASS original PKM-T targets, primary baselines and both six-suite gates

@@ -1,0 +1,13 @@
+{
+  "status": "LOCAL",
+  "mapped_nonspace_input_chars": 192283,
+  "aligned_pages": 83,
+  "wrapped_hyphens_removed": 120,
+  "training_pages": 83,
+  "validation_pages": 0,
+  "diagnostics": {
+    "No current point in lineto": 14,
+    "No current point in closepath": 7
+  },
+  "note": "Checks ordered character retention after the same transliteration table. No validation of formula semantics, PDF graphics or reading order."
+}

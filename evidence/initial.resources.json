@@ -1,0 +1,170 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 41.684909,
+  "driverPeakRSSKiB": 20940,
+  "largestProcessPeakRSSKiB": 163624,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "extract PDF with v2 pipeline",
+      "wallSeconds": 1.139179,
+      "peakRSSKiB": 14280,
+      "exit": 0
+    },
+    {
+      "job": "audit normalized pages",
+      "wallSeconds": 1.12098,
+      "peakRSSKiB": 14308,
+      "exit": 0
+    },
+    {
+      "job": "gzip encode",
+      "wallSeconds": 0.030827,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "gzip decode",
+      "wallSeconds": 0.008113,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "bzip2 encode",
+      "wallSeconds": 0.034327,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "bzip2 decode",
+      "wallSeconds": 0.02467,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "xz encode",
+      "wallSeconds": 0.390473,
+      "peakRSSKiB": 45952,
+      "exit": 0
+    },
+    {
+      "job": "xz decode",
+      "wallSeconds": 0.008204,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "zstd encode",
+      "wallSeconds": 0.228397,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "zstd decode",
+      "wallSeconds": 0.008863,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 encode",
+      "wallSeconds": 0.066973,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 inspect",
+      "wallSeconds": 0.011044,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd16 decode",
+      "wallSeconds": 0.055105,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 encode",
+      "wallSeconds": 0.060122,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 inspect",
+      "wallSeconds": 0.010779,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "PPMd32 decode",
+      "wallSeconds": 0.070539,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "zstd no-check encode",
+      "wallSeconds": 0.200362,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "zstd no-check decode",
+      "wallSeconds": 0.007401,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "synthetic backoff controls",
+      "wallSeconds": 0.266506,
+      "peakRSSKiB": 13612,
+      "exit": 0
+    },
+    {
+      "job": "predict k8",
+      "wallSeconds": 2.889454,
+      "peakRSSKiB": 163496,
+      "exit": 0
+    },
+    {
+      "job": "predict k12",
+      "wallSeconds": 3.094606,
+      "peakRSSKiB": 163624,
+      "exit": 0
+    },
+    {
+      "job": "predict k20",
+      "wallSeconds": 2.729932,
+      "peakRSSKiB": 163368,
+      "exit": 0
+    },
+    {
+      "job": "predict k30",
+      "wallSeconds": 2.480171,
+      "peakRSSKiB": 163500,
+      "exit": 0
+    },
+    {
+      "job": "predict longest",
+      "wallSeconds": 2.851672,
+      "peakRSSKiB": 159536,
+      "exit": 0
+    },
+    {
+      "job": "predict v2",
+      "wallSeconds": 15.369001,
+      "peakRSSKiB": 19244,
+      "exit": 0
+    },
+    {
+      "job": "independent suffix-array replay",
+      "wallSeconds": 7.557186,
+      "peakRSSKiB": 141452,
+      "exit": 0
+    }
+  ]
+}

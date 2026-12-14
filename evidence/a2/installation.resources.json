@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL",
+  "job": "installation",
+  "exit": 0,
+  "wallSeconds": 9.367788,
+  "peakRSSKiB": 63980,
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0
+}

@@ -1,0 +1,110 @@
+test_bad_counts_and_pairings (__main__.Claims.test_bad_counts_and_pairings) ... ok
+test_equal_counts_different_cases (__main__.Claims.test_equal_counts_different_cases) ... ok
+test_incomplete_or_failed_parity (__main__.Claims.test_incomplete_or_failed_parity) ... ok
+test_strict_outcomes (__main__.Claims.test_strict_outcomes) ... LOCAL synthetic k30 all equal
+matches k30
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 32 / 50 (ceiling 50) | 32 / 50 (ceiling 50) | 32 | 0 | 0 | 18 |
+| 30 | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| flip | 35 / 50 (ceiling 50) | 35 / 50 (ceiling 50) | 35 | 0 | 0 | 15 |
+| delete | 30 / 50 (ceiling 50) | 30 / 50 (ceiling 50) | 30 | 0 | 0 | 20 |
+| double | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| stress | 184 / 249 (ceiling 248) | 184 / 249 (ceiling 248) | 184 | 0 | 0 | 65 |
+LOCAL synthetic k30 one higher
+beats k30
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 33 / 50 (ceiling 50) | 32 / 50 (ceiling 50) | 32 | 1 | 0 | 17 |
+| 30 | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| flip | 35 / 50 (ceiling 50) | 35 / 50 (ceiling 50) | 35 | 0 | 0 | 15 |
+| delete | 30 / 50 (ceiling 50) | 30 / 50 (ceiling 50) | 30 | 0 | 0 | 20 |
+| double | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| stress | 184 / 249 (ceiling 248) | 184 / 249 (ceiling 248) | 184 | 0 | 0 | 65 |
+LOCAL synthetic k30 one lower
+below k30
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 31 / 50 (ceiling 50) | 32 / 50 (ceiling 50) | 31 | 0 | 1 | 18 |
+| 30 | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| flip | 35 / 50 (ceiling 50) | 35 / 50 (ceiling 50) | 35 | 0 | 0 | 15 |
+| delete | 30 / 50 (ceiling 50) | 30 / 50 (ceiling 50) | 30 | 0 | 0 | 20 |
+| double | 36 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 0 | 0 | 14 |
+| stress | 184 / 249 (ceiling 248) | 184 / 249 (ceiling 248) | 184 | 0 | 0 | 65 |
+LOCAL synthetic k30 ceiling reached
+beats k30
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 50 / 50 (ceiling 50) | 32 / 50 (ceiling 50) | 32 | 18 | 0 | 0 |
+| 30 | 50 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 14 | 0 | 0 |
+| flip | 50 / 50 (ceiling 50) | 35 / 50 (ceiling 50) | 35 | 15 | 0 | 0 |
+| delete | 50 / 50 (ceiling 50) | 30 / 50 (ceiling 50) | 30 | 20 | 0 | 0 |
+| double | 50 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 14 | 0 | 0 |
+| stress | 248 / 249 (ceiling 248) | 184 / 249 (ceiling 248) | 184 | 64 | 0 | 1 |
+LOCAL synthetic k30 mixed changes
+below k30
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 50 / 50 (ceiling 50) | 32 / 50 (ceiling 50) | 32 | 18 | 0 | 0 |
+| 30 | 50 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 14 | 0 | 0 |
+| flip | 50 / 50 (ceiling 50) | 35 / 50 (ceiling 50) | 35 | 15 | 0 | 0 |
+| delete | 50 / 50 (ceiling 50) | 30 / 50 (ceiling 50) | 30 | 20 | 0 | 0 |
+| double | 50 / 50 (ceiling 50) | 36 / 50 (ceiling 50) | 36 | 14 | 0 | 0 |
+| stress | 183 / 249 (ceiling 248) | 184 / 249 (ceiling 248) | 183 | 0 | 1 | 65 |
+LOCAL synthetic longest all equal
+matches retrieval
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 39 / 50 (ceiling 50) | 39 / 50 (ceiling 50) | 39 | 0 | 0 | 11 |
+| 30 | 48 / 50 (ceiling 50) | 48 / 50 (ceiling 50) | 48 | 0 | 0 | 2 |
+| flip | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| delete | 37 / 50 (ceiling 50) | 37 / 50 (ceiling 50) | 37 | 0 | 0 | 13 |
+| double | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| stress | 233 / 249 (ceiling 248) | 233 / 249 (ceiling 248) | 233 | 0 | 0 | 16 |
+LOCAL synthetic longest one higher
+beats retrieval
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 40 / 50 (ceiling 50) | 39 / 50 (ceiling 50) | 39 | 1 | 0 | 10 |
+| 30 | 48 / 50 (ceiling 50) | 48 / 50 (ceiling 50) | 48 | 0 | 0 | 2 |
+| flip | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| delete | 37 / 50 (ceiling 50) | 37 / 50 (ceiling 50) | 37 | 0 | 0 | 13 |
+| double | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| stress | 233 / 249 (ceiling 248) | 233 / 249 (ceiling 248) | 233 | 0 | 0 | 16 |
+LOCAL synthetic longest one lower
+below retrieval
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 38 / 50 (ceiling 50) | 39 / 50 (ceiling 50) | 38 | 0 | 1 | 11 |
+| 30 | 48 / 50 (ceiling 50) | 48 / 50 (ceiling 50) | 48 | 0 | 0 | 2 |
+| flip | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| delete | 37 / 50 (ceiling 50) | 37 / 50 (ceiling 50) | 37 | 0 | 0 | 13 |
+| double | 44 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 0 | 0 | 6 |
+| stress | 233 / 249 (ceiling 248) | 233 / 249 (ceiling 248) | 233 | 0 | 0 | 16 |
+LOCAL synthetic longest ceiling reached
+beats retrieval
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 50 / 50 (ceiling 50) | 39 / 50 (ceiling 50) | 39 | 11 | 0 | 0 |
+| 30 | 50 / 50 (ceiling 50) | 48 / 50 (ceiling 50) | 48 | 2 | 0 | 0 |
+| flip | 50 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 6 | 0 | 0 |
+| delete | 50 / 50 (ceiling 50) | 37 / 50 (ceiling 50) | 37 | 13 | 0 | 0 |
+| double | 50 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 6 | 0 | 0 |
+| stress | 248 / 249 (ceiling 248) | 233 / 249 (ceiling 248) | 233 | 15 | 0 | 1 |
+LOCAL synthetic longest mixed changes
+below retrieval
+| suite | integer model | baseline | both | model only | baseline only | neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 50 / 50 (ceiling 50) | 39 / 50 (ceiling 50) | 39 | 11 | 0 | 0 |
+| 30 | 50 / 50 (ceiling 50) | 48 / 50 (ceiling 50) | 48 | 2 | 0 | 0 |
+| flip | 50 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 6 | 0 | 0 |
+| delete | 50 / 50 (ceiling 50) | 37 / 50 (ceiling 50) | 37 | 13 | 0 | 0 |
+| double | 50 / 50 (ceiling 50) | 44 / 50 (ceiling 50) | 44 | 6 | 0 | 0 |
+| stress | 232 / 249 (ceiling 248) | 233 / 249 (ceiling 248) | 232 | 0 | 1 | 16 |
+ok
+test_two_part_cost_strict_for_every_archive (__main__.Claims.test_two_part_cost_strict_for_every_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK

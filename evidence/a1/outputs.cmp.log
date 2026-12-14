@@ -1,0 +1,4 @@
+LOCAL PASS cmp freeze.json exactly identical
+LOCAL PASS cmp dev_results.json exactly identical
+LOCAL PASS cmp phaseB-gates.json exactly identical
+LOCAL PASS cmp matched_lengths.json exactly identical

@@ -1,0 +1,23 @@
+{
+  "status": "LOCAL",
+  "mechanism": "Isolated two-file directory, Python audit hook plus Linux strace -f, no path list or temporary names exported",
+  "observed": {
+    "openat": 7423,
+    "open": 2
+  },
+  "forbiddenOpens": 0,
+  "networkConnectOrSendto": 0,
+  "writeOpensByPurpose": {
+    "temporary-directory-write-test": 3,
+    "dev-null": 2,
+    "torch-generated-Python-in-temporary-directory": 2
+  },
+  "guardRejected": 0,
+  "filesBeforeAndAfter": [
+    "model.py",
+    "probe.py"
+  ],
+  "checkpointWrites": 0,
+  "rawTraceSha256": "f4ee264b8a159c1c9f840f7774f30cae696cddbcf6712c06f4bac2ffbecaa1c7",
+  "stagingFilesEqualPackagedFiles": true
+}

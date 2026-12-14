@@ -1,0 +1,44 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 0.287326,
+  "driverPeakRSSKiB": 13824,
+  "largestProcessPeakRSSKiB": 13824,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "python3.12 -B model/schedule_calc.py --self-test",
+      "wallSeconds": 0.058223,
+      "peakRSSKiB": 9916,
+      "exit": 0
+    },
+    {
+      "job": "python3.12 -B model/schedule_calc.py --epochs 300",
+      "wallSeconds": 0.070131,
+      "peakRSSKiB": 9916,
+      "exit": 0
+    },
+    {
+      "job": "python3.12 -B model/schedule_calc.py --epochs 1000",
+      "wallSeconds": 0.065074,
+      "peakRSSKiB": 9916,
+      "exit": 0
+    },
+    {
+      "job": "python3.12 -B model/schedule_calc.py --T 4445 --stop 800",
+      "wallSeconds": 0.035088,
+      "peakRSSKiB": 9916,
+      "exit": 0
+    },
+    {
+      "job": "python3.12 -B model/schedule_calc.py --epochs 40",
+      "wallSeconds": 0.056235,
+      "peakRSSKiB": 9916,
+      "exit": 0
+    }
+  ]
+}

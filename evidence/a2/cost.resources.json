@@ -1,0 +1,10 @@
+{
+  "status": "LOCAL",
+  "job": "cost",
+  "exit": 0,
+  "wallSeconds": 0.048467,
+  "peakRSSKiB": 10240,
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0
+}

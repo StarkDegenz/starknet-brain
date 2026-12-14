@@ -1,0 +1,2 @@
+LOCAL python -B bench/check_results.py
+PASS score, target, perturbation, English prompt and aggregation checks

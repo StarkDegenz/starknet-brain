@@ -1,0 +1,5 @@
+LOCAL python -B bench/baselines.py --pdf <local-input> --out <temporary>/pdf.json
+cmp bench/results.json <temporary>/pdf.json
+expected SHA-256 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+observed SHA-256 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+PASS cmp exit 0, 1668685 bytes identical

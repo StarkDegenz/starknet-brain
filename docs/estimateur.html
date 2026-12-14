@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Starknet Brain · Budget des six entraînements</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#142c26;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1020px;margin:auto;padding:34px 20px 55px}header{border-top:5px solid #163b30;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.81rem;letter-spacing:.1em;font-weight:700}h1{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.05em;line-height:1.04;margin:32px 0 12px}h2{font-size:1.16rem;margin:0 0 14px;letter-spacing:-.02em}p{margin:8px 0 16px}.brief{max-width:785px;color:#425650}.out{background:#123d32;color:#fff;padding:22px;border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;font-size:.87rem}.out b{font-size:clamp(1.43rem,3vw,2.4rem);display:block;letter-spacing:-.03em;color:#e3fbb7;font-variant-numeric:tabular-nums}.out p{grid-column:1/-1;border-top:1px solid #57756b;padding-top:14px;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}article,details{background:#fff;border-radius:14px;padding:21px;border:1px solid #dddeda;min-width:0}label{display:block;font-size:.88rem;font-weight:600}input,select,button{background:white;color:#16382d;border:1px solid #aeb9b1;border-radius:7px;padding:9px;font:inherit;width:100%;margin:4px 0 12px;min-width:0}button{width:auto;cursor:pointer;background:#e6efdb;font-weight:bold;font-size:.81rem;border-color:#cddfc5;margin:0 3px 4px 0}button:hover{background:#d6e8c9}input:focus,select:focus,button:focus{outline:2px solid #35936c;outline-offset:2px}.two{display:grid;grid-template-columns:1fr 1fr;column-gap:13px}.small,small{font-size:.84rem;color:#4a6259}.cap{background:#f0f3e7;padding:12px;border-radius:8px;font-size:.88rem}summary{cursor:pointer;font-weight:650}details{margin-top:16px}.warn{color:#ffd59f}footer{margin-top:14px;font-size:.81rem;color:#496059}@media(max-width:680px){.grid{grid-template-columns:1fr}.out{grid-template-columns:1fr 1fr}.out div:first-child{grid-column:1/-1}article{padding:16px}}
+</style></head>
+<body><main>
+<header><span>STARKNET BRAIN &nbsp; / &nbsp; PHASE B</span><span>SIMULATEUR HORS LIGNE</span></header>
+<h1>Quel budget pour six entraînements ?</h1>
+<p class="brief">Estimation en dollars américains pour trois essais D-S et trois PKM-T en série. Les valeurs de départ sont des hypothèses <b>UNVERIFIED</b>. Le calculateur ne loue rien et ne transmet aucune donnée.</p>
+<section class="out" aria-live="polite">
+<div>Temps de location · une série<b id="hours">—</b></div>
+<div>Une série<b id="cost">—</b></div>
+<div>Avec une reprise complète<b id="retry">—</b></div>
+<p id="verdict"></p>
+</section>
+<div class="grid">
+<article>
+<h2>01 &nbsp; Charge et vitesse</h2>
+<label>Budget par essai<select id="plan"><option value="gpu">Référence GPU · 1 000 époques</option><option value="short">Budget actuel · 80 et 160 époques</option><option value="cpu">Comparaison · 300 époques</option></select></label>
+<div class="small" id="work"></div>
+<p class="small">Temps par mise à jour en millisecondes. QAT désigne l’entraînement avec quantification simulée.</p>
+<div class="two">
+<label>D-S standard<input id="a" type="number" step="any" min="0.001" value="100"></label>
+<label>D-S QAT<input id="b" type="number" step="any" min="0.001" value="100"></label>
+<label>PKM-T standard<input id="c" type="number" step="any" min="0.001" value="100"></label>
+<label>PKM-T QAT<input id="d" type="number" step="any" min="0.001" value="100"></label>
+</div>
+<button type="button" data-preset="50">50 ms</button><button type="button" data-preset="100">100 ms</button><button type="button" data-preset="200">200 ms</button>
+<p class="cap" id="durations"></p>
+</article>
+<article>
+<h2>02 &nbsp; Offre et marge de sécurité</h2>
+<label>Prix horaire, disque actif inclus ($)<input id="price" type="number" step="any" min="0" value="0.50"></label>
+<div class="two">
+<label>Budget hypothétique ($)<input id="credit" type="number" step="any" min="0" value="0"></label>
+<label>Réserve intacte ($)<input id="reserve" type="number" step="any" min="0" value="0"></label>
+<label>Préparation + copie (min)<input id="setup" type="number" step="any" min="0" value="30"></label>
+<label>Frais hors horaire ($)<input id="fees" type="number" step="any" min="0" value="0.50"></label>
+</div>
+<p class="small">Inclure les transferts aller-retour et tout stockage après arrêt dans les frais. Chaque reprise refait la préparation et double les frais.</p>
+<p class="cap" id="limit"></p>
+<small>La marge affichée ne bloque aucun débit. Le disque peut être facturé après l’arrêt du GPU.</small>
+</article>
+</div>
+<details><summary>Importer une mesure locale CPU ou MPS</summary>
+<p class="small">Choisir le fichier comparison.json généré par le script Mac ou Linux. Les quatre temps remplacent les hypothèses, sans envoyer le fichier. Le tarif, la préparation et les frais sont remis à zéro. Cette comparaison ne valide pas l’égalité des sorties ni la mémoire.</p>
+<label>Appareil<select id="which"><option value="cpu">CPU</option><option value="mps">MPS · Mac</option></select></label>
+<input id="report" type="file" accept=".json,application/json" aria-label="Fichier de mesures"><button id="load">Importer les durées</button><p class="small" id="loaded"></p>
+</details>
+<details><summary>Sources, formule et limites</summary>
+<p>LOCAL · Les nombres de mises à jour maximales proviennent de model/SCHEDULE.md et de evidence/b/budget.json. Les temps annexes utilisent les mesures de développement du Linux de référence et les réserves du budget. Ils restent à rechronométrer sur le matériel cible.</p>
+<p>Pour chaque architecture, la durée d’un essai additionne les mises à jour standard et QAT multipliées par leurs durées, les évaluations, la calibration et les sauvegardes. Les temps annexes comprennent aussi une marge de 30 s. La série prend trois fois la somme des deux durées, plus la préparation. Les hypothèses excluent les files d’attente, les tests finaux, la compression et les preuves.</p>
+<p>UNVERIFIED · Le calcul utilise les mises à jour maximales exécutables sans plateau. Le budget officiel réserve également les pas théoriques inutilisés. Les alertes à 105 min restent indicatives et ne remplacent pas le calcul du budget avant lancement. La coupure de sécurité du projet intervient à 7 190 s par essai. Aucun prix en temps réel n’est téléchargé.</p>
+<p>Pour les conditions Vast.ai, consulter docs.vast.ai/guides/reference/billing. Les durées de 50, 100 et 200 ms illustrent la sensibilité du devis. Elles ne proviennent d’aucune mesure GPU.</p>
+</details>
+<footer>14 décembre 2026 · Phase B en pause · Aucune connexion au compte, aucun entraînement.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const plans={gpu:[[11000,3667,1507.5051],[11000,3667,938.934]],short:[[800,267,232.920601],[1700,567,205.890232]],cpu:[[3200,1067,532.8228],[3200,1067,324.1231]]};
+const money=x=>x.toFixed(2).replace('.',',')+' $';
+const duration=h=>Math.floor(Math.round(h*60)/60)+' h '+String(Math.round(h*60)%60).padStart(2,'0');
+function estimate(plan,t,rate,credit,reserve,setup,extra){
+ const per=plans[plan].map(([f,q,over],i)=>(f*t[2*i]+q*t[2*i+1])/1000+over);
+ const hrs=3*(per[0]+per[1])/3600+setup/60;
+ const amount=hrs*rate+extra;
+ return {per,hrs,amount,left:credit-reserve-2*amount,ceiling:((credit-reserve)/2-extra)/hrs};
+}
+function render(){
+ const values=['a','b','c','d','price','credit','reserve','setup','fees'].map(k=>$(k).value===''?NaN:Number($(k).value));
+ const plan=$('plan').value;
+ const n=plans[plan].reduce((r,x)=>r+3*(x[0]+x[1]),0);
+ $('work').textContent=n.toLocaleString('fr-FR')+' mises à jour maximum, sans plateau.';
+ if(values.some((n,i)=>!Number.isFinite(n)||n<0||n>1e8||(i<4&&n===0))||values[6]>values[5]){
+  for (const id of ['hours','cost','retry','durations','limit'])$(id).textContent='—';
+  $('verdict').textContent='Vérifier les chiffres et le montant de la réserve.';return;
+ }
+ const r=estimate(plan,values.slice(0,4),...values.slice(4));
+ $('hours').textContent=duration(r.hrs);$('cost').textContent=money(r.amount);$('retry').textContent=money(r.amount*2);
+ const long=Math.max(...r.per)>6300;
+ $('verdict').textContent=(r.left<0?'Il manque '+money(-r.left)+' pour couvrir une reprise en gardant la réserve.':'Après réserve et reprise, marge estimée de '+money(r.left)+'.')+(long?' Au moins un essai dépasse la cible de 105 min.':'');
+ $('verdict').className=long||r.left<0?'warn':'';
+ $('durations').textContent='Par essai, D-S ≈ '+(r.per[0]/60).toFixed(1).replace('.',',')+' min et PKM-T ≈ '+(r.per[1]/60).toFixed(1).replace('.',',')+' min.';
+ $('limit').textContent=r.ceiling<0?'Les frais seuls dépassent le budget de deux séries.':'Pour financer deux séries et garder la réserve, viser au plus '+money(Math.floor(100*r.ceiling)/100)+'/h avec le disque actif.';
+}
+document.querySelectorAll('input[type=number],#plan').forEach(el=>el.addEventListener('input',()=>{$('loaded').textContent='';render()}));
+document.querySelectorAll('[data-preset]').forEach(el=>el.addEventListener('click',()=>{for(const k of 'abcd')$(k).value=el.dataset.preset;$('loaded').textContent='';render()}));
+$('load').onclick=async()=>{
+ try{
+  const file=$('report').files[0];if(!file||file.size>4000000)throw Error();
+  const data=JSON.parse(await file.text()); const d=$('which').value;
+  if(data.syntheticOnly!==true||data.seed!==1||data.batch!==64||data.context!==256||data.paper!==false||data.test!=='closed')throw Error();
+  const jobs=['D-S/float/','D-S/qat/','PKM-T/float/','PKM-T/qat/'].map(k=>data.measurements[k+d]);
+  if(jobs.some(j=>!Number.isFinite(j.secondsPerUpdate)||j.secondsPerUpdate<=0||!(j.timed>0)))throw Error();
+  ['a','b','c','d'].forEach((k,i)=>$(k).value=String(jobs[i].secondsPerUpdate*1000));
+  $('plan').value='short';for(const k of ['price','fees','setup'])$(k).value='0';
+  $('loaded').textContent='Débits importés pour '+d.toUpperCase()+'. '+(jobs.some(j=>j.repeatedStateAndLogits!==true||j.exactQATvsInt===false)||data.sourceUnchanged!==true?'Attention, certains contrôles sont négatifs ou incomplets.':'Vérifier aussi les contrôles de comparaison dans le rapport source.');render();
+ }catch(e){$('loaded').textContent='Fichier absent, incomplet ou appareil non mesuré. Les valeurs restent inchangées.';}
+};
+render();
+</script></body></html>

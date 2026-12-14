@@ -1,0 +1,9 @@
+LOCAL PASS test records and ambiguity witnesses 1028, English hashes 10
+LOCAL PASS seeded dev order 200, eligible candidates 1416
+LOCAL PASS dev positions 200, dev records and ambiguity witnesses 800, test overlap 0, mutual overlap 0
+LOCAL PASS k8 dev outputs, prefix lengths and loop flags 800
+LOCAL PASS k12 dev outputs, prefix lengths and loop flags 800
+LOCAL PASS k20 dev outputs, prefix lengths and loop flags 800
+LOCAL PASS k30 dev outputs, prefix lengths and loop flags 800
+LOCAL PASS longest dev outputs, prefix lengths and loop flags 800
+LOCAL PASS v2 dev outputs, prefix lengths and loop flags 800

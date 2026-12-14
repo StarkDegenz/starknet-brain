@@ -1,0 +1,204 @@
+{
+  "status": "LOCAL",
+  "source": "Original and A.1 brief requirements, frozen Phase A counts",
+  "resultsSha256": "4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9",
+  "freezeSha256": "7cfb9f0aed41b1c4be240594afebc2a0c61a0b06a5d90f17e6bf4b997e193ed1",
+  "devResultsSha256": "0cc09a617d17c0c227f1e260a3e26e57df54dfcec54036a45e1920e8c6bc1e0d",
+  "pkmTargets": {
+    "30": {
+      "metric": "ge100",
+      "operator": ">=",
+      "count": 40,
+      "n": 50
+    },
+    "16": {
+      "metric": "ge100",
+      "operator": ">=",
+      "count": 30,
+      "n": 50
+    },
+    "flip": {
+      "metric": "ge100",
+      "operator": ">=",
+      "count": 30,
+      "n": 50
+    }
+  },
+  "baselines": {
+    "k30": {
+      "1": {
+        "metric": "ge100",
+        "count": 0,
+        "n": 50
+      },
+      "4": {
+        "metric": "ge100",
+        "count": 9,
+        "n": 50
+      },
+      "8": {
+        "metric": "ge100",
+        "count": 20,
+        "n": 50
+      },
+      "16": {
+        "metric": "ge100",
+        "count": 32,
+        "n": 50
+      },
+      "24": {
+        "metric": "ge100",
+        "count": 35,
+        "n": 50
+      },
+      "29": {
+        "metric": "ge100",
+        "count": 36,
+        "n": 50
+      },
+      "30": {
+        "metric": "ge100",
+        "count": 36,
+        "n": 50
+      },
+      "64_fixed": {
+        "metric": "ge100",
+        "count": 35,
+        "n": 48
+      },
+      "flip": {
+        "metric": "ge100",
+        "count": 35,
+        "n": 50
+      },
+      "delete": {
+        "metric": "ge100",
+        "count": 30,
+        "n": 50
+      },
+      "double": {
+        "metric": "ge100",
+        "count": 36,
+        "n": 50
+      },
+      "stress": {
+        "metric": "ge100",
+        "count": 184,
+        "n": 249
+      },
+      "english": {
+        "metric": "printableAndNondegenerate",
+        "count": 8,
+        "n": 10
+      },
+      "30_paired": {
+        "metric": "ge100",
+        "count": 35,
+        "n": 48
+      }
+    },
+    "longest": {
+      "1": {
+        "metric": "ge100",
+        "count": 0,
+        "n": 50
+      },
+      "4": {
+        "metric": "ge100",
+        "count": 11,
+        "n": 50
+      },
+      "8": {
+        "metric": "ge100",
+        "count": 25,
+        "n": 50
+      },
+      "16": {
+        "metric": "ge100",
+        "count": 39,
+        "n": 50
+      },
+      "24": {
+        "metric": "ge100",
+        "count": 45,
+        "n": 50
+      },
+      "29": {
+        "metric": "ge100",
+        "count": 47,
+        "n": 50
+      },
+      "30": {
+        "metric": "ge100",
+        "count": 48,
+        "n": 50
+      },
+      "64_fixed": {
+        "metric": "ge100",
+        "count": 48,
+        "n": 48
+      },
+      "flip": {
+        "metric": "ge100",
+        "count": 44,
+        "n": 50
+      },
+      "delete": {
+        "metric": "ge100",
+        "count": 37,
+        "n": 50
+      },
+      "double": {
+        "metric": "ge100",
+        "count": 44,
+        "n": 50
+      },
+      "stress": {
+        "metric": "ge100",
+        "count": 233,
+        "n": 249
+      },
+      "english": {
+        "metric": "printableAndNondegenerate",
+        "count": 8,
+        "n": 10
+      },
+      "30_paired": {
+        "metric": "ge100",
+        "count": 47,
+        "n": 48
+      }
+    }
+  },
+  "claimRules": {
+    "suites": [
+      "16",
+      "30",
+      "flip",
+      "delete",
+      "double",
+      "stress"
+    ],
+    "metric": "ge100",
+    "operator": ">=",
+    "aggregation": "all suites separately",
+    "checkpoint": "One middle seed of three complete integer models, ordered by dev only. No mixing seeds.",
+    "devRank": [
+      "ge100@16 desc",
+      "ge100@30 desc",
+      "mean@30 desc",
+      "MACs per token asc",
+      "seed ID asc"
+    ],
+    "requiresCompleteTriple": true,
+    "requiresIntegerQatParity": true,
+    "requires": {
+      "beats n-gram baselines": "k30",
+      "beats retrieval": "longest"
+    },
+    "ifRetrievalGateFails": "below retrieval",
+    "ties": "Report equal counts as ties.",
+    "incomplete": "Withhold positive claims and report incomplete results.",
+    "immutableAfterResults": true
+  }
+}

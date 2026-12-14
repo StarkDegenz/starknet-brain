@@ -1,0 +1,12 @@
+LOCAL PASS bench/results.json 4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9
+LOCAL PASS bench/freeze.json 7cfb9f0aed41b1c4be240594afebc2a0c61a0b06a5d90f17e6bf4b997e193ed1
+LOCAL PASS bench/dev_results.json 0cc09a617d17c0c227f1e260a3e26e57df54dfcec54036a45e1920e8c6bc1e0d
+LOCAL PASS bench/phaseB-gates.json b33e43eb1615d55685eae61ffef6a933f67f89302eca443ed7b0064a0c1219a6
+LOCAL PASS bench/matched_lengths.json 6cba8734f322394e162473437b2928245bd3a6a4f8e09750a1a24f8ebd3eeeb6
+LOCAL PASS corpus e1b28270e2ab7a8f1ebf50b2413f6d269bdc9db6f60191a2aead67f92c8f0ccd
+LOCAL PASS 38 addendum SHA-256 values
+LOCAL previous PLAN 317e6d14f8c0762f30cd1264ef0c04b3671b055ff56637d739ae67c48075f74d
+LOCAL current PLAN d061cac4ea0921891f03ff702a2589f836b29b05150cd8876c7f5a7cbc22ad3f
+LOCAL PASS 1,838 cases. Ceilings 24, 248 and 199 x 4. Cross-suite conflicts 0.
+LOCAL PASS wording tests and zero differences across 11,028 case comparisons
+LOCAL PASS synthetic records and reference budgets 4445 and 14817. No model run in this checker.

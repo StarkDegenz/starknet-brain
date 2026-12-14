@@ -1,0 +1,20 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 0.165751,
+  "driverPeakRSSKiB": 13824,
+  "largestProcessPeakRSSKiB": 19840,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "python3.12 -B bench/test_claims.py",
+      "wallSeconds": 0.165351,
+      "peakRSSKiB": 19840,
+      "exit": 0
+    }
+  ]
+}

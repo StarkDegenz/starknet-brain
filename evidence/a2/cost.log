@@ -1,0 +1,251 @@
+{
+  "status": "UNVERIFIED",
+  "basis": "A.2 CPU-only random-byte probe, CPU integer reservation is assumed",
+  "integerReserveSeconds": 900.0,
+  "configs": {
+    "D-S": {
+      "reference300": {
+        "E": 300,
+        "T": 4445,
+        "K": 20,
+        "TSeconds": 19087.276180506262,
+        "devSeconds": 285.59326640002837,
+        "integerSeconds": 900.0,
+        "totalSeconds": 20272.86944690629,
+        "hours": 5.631352624140636,
+        "fits": false,
+        "headroomTo6300": -13972.86944690629,
+        "minimumRelativeThroughput": 3.5875684160937573
+      },
+      "reference1000": {
+        "E": 1000,
+        "T": 14817,
+        "K": 72,
+        "TSeconds": 63625.68530181356,
+        "devSeconds": 1028.1357590401021,
+        "integerSeconds": 900.0,
+        "totalSeconds": 65553.82106085366,
+        "hours": 18.20939473912602,
+        "fits": false,
+        "headroomTo6300": -59253.82106085366,
+        "minimumRelativeThroughput": 11.97292982608401
+      },
+      "chosen": {
+        "E": 80,
+        "T": 1186,
+        "K": 4,
+        "TSeconds": 5092.803048387047,
+        "devSeconds": 57.118653280005674,
+        "integerSeconds": 900.0,
+        "totalSeconds": 6049.921701667053,
+        "hours": 1.6805338060186257,
+        "fits": true,
+        "headroomTo6300": 250.07829833294727,
+        "minimumRelativeThroughput": 0.9536892040124172
+      },
+      "schedule": {
+        "T": 1186,
+        "maxFloatEvaluations": 4,
+        "F_max": 800,
+        "warmupStepsInclusive": [
+          1,
+          200
+        ],
+        "floatStepsInclusive": [
+          1,
+          800
+        ],
+        "devEvaluationSteps": [
+          350,
+          500,
+          650,
+          800
+        ],
+        "F": 800,
+        "Q": 267,
+        "qatStepsInclusive": [
+          801,
+          1067
+        ],
+        "integerRankAfterStep": 1067,
+        "unusedSteps": 119,
+        "lrByUpdate": {
+          "1": {
+            "ordinary": 1.5e-05,
+            "memoryValues": 5e-05
+          },
+          "200": {
+            "ordinary": 0.003,
+            "memoryValues": 0.01
+          },
+          "800": {
+            "ordinary": 0.0011986174646195944,
+            "memoryValues": 0.003528366446966691
+          },
+          "801": {
+            "ordinary": 0.0011985863627084938,
+            "memoryValues": 0.0035282547104712554
+          },
+          "1067": {
+            "ordinary": 0.0003,
+            "memoryValues": 0.0003
+          }
+        }
+      },
+      "next": {
+        "E": 90,
+        "T": 1334,
+        "K": 5,
+        "TSeconds": 5728.3299043409115,
+        "devSeconds": 71.39831660000709,
+        "integerSeconds": 900.0,
+        "totalSeconds": 6699.728220940919,
+        "hours": 1.8610356169280329,
+        "fits": false,
+        "headroomTo6300": -399.7282209409186,
+        "minimumRelativeThroughput": 1.0740237446186887
+      }
+    },
+    "PKM-T": {
+      "reference300": {
+        "E": 300,
+        "T": 4445,
+        "K": 20,
+        "TSeconds": 9263.936282121087,
+        "devSeconds": 227.07185009996465,
+        "integerSeconds": 900.0,
+        "totalSeconds": 10391.008132221052,
+        "hours": 2.886391147839181,
+        "fits": false,
+        "headroomTo6300": -4091.0081322210517,
+        "minimumRelativeThroughput": 1.757594098559454
+      },
+      "reference1000": {
+        "E": 1000,
+        "T": 14817,
+        "K": 72,
+        "TSeconds": 30880.482315452904,
+        "devSeconds": 817.4586603598727,
+        "integerSeconds": 900.0,
+        "totalSeconds": 32597.940975812777,
+        "hours": 9.054983604392438,
+        "fits": false,
+        "headroomTo6300": -26297.940975812777,
+        "minimumRelativeThroughput": 5.869989069594959
+      },
+      "chosen": {
+        "E": 170,
+        "T": 2519,
+        "K": 11,
+        "TSeconds": 5249.9112473932555,
+        "devSeconds": 124.88951755498056,
+        "integerSeconds": 900.0,
+        "totalSeconds": 6274.800764948236,
+        "hours": 1.7430002124856212,
+        "fits": true,
+        "headroomTo6300": 25.199235051763935,
+        "minimumRelativeThroughput": 0.9953334749904141
+      },
+      "schedule": {
+        "T": 2519,
+        "maxFloatEvaluations": 11,
+        "F_max": 1850,
+        "warmupStepsInclusive": [
+          1,
+          200
+        ],
+        "floatStepsInclusive": [
+          1,
+          1850
+        ],
+        "devEvaluationSteps": [
+          350,
+          500,
+          650,
+          800,
+          950,
+          1100,
+          1250,
+          1400,
+          1550,
+          1700,
+          1850
+        ],
+        "F": 1850,
+        "Q": 617,
+        "qatStepsInclusive": [
+          1851,
+          2467
+        ],
+        "integerRankAfterStep": 2467,
+        "unusedSteps": 52,
+        "lrByUpdate": {
+          "1": {
+            "ordinary": 1.5e-05,
+            "memoryValues": 5e-05
+          },
+          "200": {
+            "ordinary": 0.003,
+            "memoryValues": 0.01
+          },
+          "1850": {
+            "ordinary": 0.0008175125815965466,
+            "memoryValues": 0.0021592118672172232
+          },
+          "1851": {
+            "ordinary": 0.0008175092273931036,
+            "memoryValues": 0.00215919981693078
+          },
+          "2467": {
+            "ordinary": 0.0003,
+            "memoryValues": 0.0003
+          }
+        }
+      },
+      "next": {
+        "E": 180,
+        "T": 2667,
+        "K": 12,
+        "TSeconds": 5558.361769272652,
+        "devSeconds": 136.2431100599788,
+        "integerSeconds": 900.0,
+        "totalSeconds": 6594.604879332631,
+        "hours": 1.8318346887035086,
+        "fits": false,
+        "headroomTo6300": -294.60487933263084,
+        "minimumRelativeThroughput": 1.0545564591356724
+      }
+    }
+  },
+  "sixSequentialCpuHours": 10.270602055512741,
+  "hypotheticalSpeedSensitivity": {
+    "1": {
+      "perRunHours": [
+        1.6805338060186257,
+        1.7430002124856212
+      ],
+      "sixSequentialHours": 10.270602055512741
+    },
+    "2": {
+      "perRunHours": [
+        0.9652669030093128,
+        0.9965001062428106
+      ],
+      "sixSequentialHours": 5.885301027756371
+    },
+    "4": {
+      "perRunHours": [
+        0.6076334515046564,
+        0.6232500531214052
+      ],
+      "sixSequentialHours": 3.6926505138781853
+    },
+    "8": {
+      "perRunHours": [
+        0.4288167257523282,
+        0.4366250265607026
+      ],
+      "sixSequentialHours": 2.5963252569390924
+    }
+  }
+}

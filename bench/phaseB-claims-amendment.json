@@ -1,0 +1,41 @@
+{
+  "status": "LOCAL",
+  "version": "Tier0v3/A.2/claims/1",
+  "source": "Phase A.2 section 1.2",
+  "gates": "bench/phaseB-gates.json",
+  "gatesSha256": "b33e43eb1615d55685eae61ffef6a933f67f89302eca443ed7b0064a0c1219a6",
+  "scope": "Tighten wording only. Preserve every frozen denominator, PKM-T target, test case, comparator count, seed rank and parity condition.",
+  "claimRules": {
+    "suites": ["16", "30", "flip", "delete", "double", "stress"],
+    "metric": "ge100",
+    "ge100Ceilings": [50, 50, 50, 50, 50, 248],
+    "checkpoint": "Per configuration, use the same whole dev-locked median seed on the integer path for all suites and both comparisons.",
+    "requiresCompleteTriple": true,
+    "requiresIntegerQatParity": true,
+    "eligibility": "All three seeds 1, 2 and 3 must be complete with zero QAT versus integer greedy byte mismatches on every primary suite. Missing evidence, incomplete runs and parity failures withhold positive claims.",
+    "logic": {
+      "beats": ">= baseline on all six AND > baseline on at least one",
+      "matches": "= baseline on all six",
+      "below": "< baseline on at least one, regardless of other gains"
+    },
+    "wording": {
+      "k30": {"beats": "beats k30", "matches": "matches k30", "below": "below k30"},
+      "longest": {"beats": "beats retrieval", "matches": "matches retrieval", "below": "below retrieval"}
+    },
+    "missingOrFailedEligibility": "withheld",
+    "mandatoryDisplay": {
+      "scores": "x / n (ceiling c)",
+      "paired": ["both", "model only", "baseline only", "neither"],
+      "caseOrder": "Original frozen indices including all conflicts and ambiguities. Report both counts for every suite."
+    }
+  },
+  "compression": {
+    "resultsSha256": "4bcc37ae63fb6424b0e023fb79b81fd1b3ae8d19c40ba74631e6eba9458800e9",
+    "formula": "weight bytes + metadata bytes + ceil(conditional bits / 8)",
+    "requirement": "Strictly smaller than the individual framed archive. Equality, missing costs, infinite codelength or failed eligibility cannot support a smaller-storage claim. Never compare conditional length alone.",
+    "framedArchiveBytes": {
+      "gzip": 78391, "bzip2": 66492, "xz": 68028, "zstd": 69689,
+      "PPMd16": 61027, "PPMd32": 61680, "zstdNoCheck": 69685
+    }
+  }
+}

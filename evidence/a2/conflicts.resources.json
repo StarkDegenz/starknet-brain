@@ -1,0 +1,20 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 0.280524,
+  "driverPeakRSSKiB": 13696,
+  "largestProcessPeakRSSKiB": 22644,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "python -B bench/prompt_conflicts.py --pages PRIVATE --out bench/prompt_conflicts.json",
+      "wallSeconds": 0.279694,
+      "peakRSSKiB": 22644,
+      "exit": 0
+    }
+  ]
+}

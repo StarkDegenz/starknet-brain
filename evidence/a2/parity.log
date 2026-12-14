@@ -1,0 +1,15 @@
+LOCAL test k8 {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL test k12 {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL test k20 {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL test k30 {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL test longest {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL test v2 {"aggregateDiff": 0, "digestDiff": 0, "english": 10, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 1028}
+LOCAL dev k8 {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL dev k12 {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL dev k20 {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL dev k30 {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL dev longest {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL dev v2 {"aggregateDiff": 0, "digestDiff": 0, "english": 0, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 800}
+LOCAL total 11028 {"aggregateDiff": 0, "digestDiff": 0, "english": 60, "englishScreenDiff": 0, "loopDiff": 0, "matchedDiff": 0, "references": 10968}
+LOCAL matched lengths checked 10968 English screens 60 loop flags 11028 output digests 11028
+LOCAL PASS all frozen suites, records and aggregates

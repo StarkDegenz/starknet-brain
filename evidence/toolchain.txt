@@ -1,0 +1,12 @@
+LOCAL · Debian Linux x86_64, Intel Xeon Platinum 8370C. CPU quota 400000/100000, memory cgroup 17179869184 bytes.
+LOCAL · Python 3.12.14 with no pip dependencies, Poppler pdftotext 25.03.0 (25.03.0-5+deb13u4).
+LOCAL · gzip 1.13-1+deb13u1, bzip2 1.0.8-6, xz-utils 5.8.1-1+deb13u2, zstd 1.5.7+dfsg-1.
+LOCAL · 7zip 25.01+dfsg-1~deb13u2 amd64, unprivileged extraction only. Verified with the distro-supplied public Debian archive certificates via sqv before running the prebuilt binary. The control directory contained control and md5sums, no installation scripts. No third-party source repositories were built.
+LOCAL · SHA-256 chain for the prebuilt 7zip package in Debian 13.8 trixie.
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  https://deb.debian.org/debian/dists/trixie/InRelease
+be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412  https://deb.debian.org/debian/dists/trixie/main/binary-amd64/by-hash/SHA256/be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412
+b2cb210bee3be6a10230b38b8645d71846d19364b157f44fd08e1a54cae1652f  https://deb.debian.org/debian/pool/main/7/7zip/7zip_25.01+dfsg-1~deb13u2_amd64.deb
+244096cca12b8ec2b1330573071a53550f2369da8f2687af183f41ebdf52a9f5  usr/lib/7zip/7z
+35f80d9c8770b11e2f80065a26239bb405fbb9b68b53c795ed9bb8ee53734457  usr/lib/7zip/7z.so
+7fe3559cac3ba61dd93650a1ba90499b9fc488184ef8d0f2f1305ddf52c0378b  pdftotext
+LOCAL · Remaining executable hashes are in bench/results.json under toolSha256.

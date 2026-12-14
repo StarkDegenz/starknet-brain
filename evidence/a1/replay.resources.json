@@ -1,0 +1,44 @@
+{
+  "status": "LOCAL",
+  "host": "linux",
+  "python": "3.12.14",
+  "cpuOnly": true,
+  "gpuSeconds": 0,
+  "gpuCostUSD": 0,
+  "wallSeconds": 97.056401,
+  "driverPeakRSSKiB": 92864,
+  "largestProcessPeakRSSKiB": 165436,
+  "peakDefinition": "POSIX wait4 ru_maxrss for each completed child. Largest process RSS is not a sum.",
+  "jobs": [
+    {
+      "job": "python -B bench/check_results.py",
+      "wallSeconds": 0.118797,
+      "peakRSSKiB": 17180,
+      "exit": 0
+    },
+    {
+      "job": "Phase A from pdf",
+      "wallSeconds": 52.365588,
+      "peakRSSKiB": 163012,
+      "exit": 0
+    },
+    {
+      "job": "cmp pdf replay vs frozen results",
+      "wallSeconds": 0.004955,
+      "peakRSSKiB": 12636,
+      "exit": 0
+    },
+    {
+      "job": "Phase A from pages",
+      "wallSeconds": 44.54772,
+      "peakRSSKiB": 165436,
+      "exit": 0
+    },
+    {
+      "job": "cmp pages replay vs frozen results",
+      "wallSeconds": 0.004734,
+      "peakRSSKiB": 12640,
+      "exit": 0
+    }
+  ]
+}

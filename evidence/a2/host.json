@@ -1,0 +1,15 @@
+{
+  "status": "LOCAL",
+  "date": "2026-12-14",
+  "system": "Linux",
+  "machine": "x86_64",
+  "processor": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "logicalCPUs": 5,
+  "allowedCPUs": 5,
+  "cpuMax": "400000 100000",
+  "memoryMaxBytes": 17179869184,
+  "memTotalKiB": 18440076,
+  "python": "3.12.14",
+  "kernel": "6.18.64",
+  "uidNonRoot": true
+}

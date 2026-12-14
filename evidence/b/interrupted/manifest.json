@@ -1,0 +1,201 @@
+{
+  "status": "LOCAL",
+  "config": "D-S",
+  "seed": 1,
+  "epochs": 80,
+  "corpusSha256": "e1b28270e2ab7a8f1ebf50b2413f6d269bdc9db6f60191a2aead67f92c8f0ccd",
+  "devSha256": "0cc09a617d17c0c227f1e260a3e26e57df54dfcec54036a45e1920e8c6bc1e0d",
+  "sourceSha256": {
+    "bench/eval_harness.py": "c1e8e79f7361b738f0984fc19e106b2f23dc676e00adca6fe6345b757e560ca2",
+    "bench/freeze-addendum.json": "416b0d5dfde7a7b0cd7750e590d3ba9c76a297a7f5080d8344e751a873411882",
+    "bench/protocol.py": "823b045c119ef6b8e411202ddec1b05705af22975777bb0e656cbc0d48e75060",
+    "corpus/audit.json": "08182277c6f6aef498945df8a5115b71f357f9cfe7dc5c62d1e5dcfc2c2bfb4d",
+    "model/COST-B.md": "78f94220c72a53b2a51111a9e8843cc2a4f0ea3b5bf9497f224d351c66ee2ff2",
+    "model/COST.md": "6c173e9bb095e8abec04ee4ee5f8ba2a4651c361acbcdc419d3f2e589e76749c",
+    "model/INTEGER.md": "1f42eb2f7694400a358534c06d48b926c9fc4b7fb289cdf078b3d92ffaea78b1",
+    "model/PLAN.md": "d061cac4ea0921891f03ff702a2589f836b29b05150cd8876c7f5a7cbc22ad3f",
+    "model/PROBE.md": "08a13145d40daac37b3f24ddbb6142f214afdfecd1856f09462e85b833631f05",
+    "model/README.md": "d5a0f18e1292cfd585b4c1a781357160efbf7b51cb2e49ded94285890a16baeb",
+    "model/SCHEDULE.md": "2c1c03aadc7499671597d38c7c5da616617543a3e5fc92b12179878f9995888f",
+    "model/codelength.py": "f4bac74a00b77b8669d47fee9cab8a44101f174fd242e656c81803be69334b94",
+    "model/eval_final.py": "972aff534cb6ca43ffb9f0694758774267a7aeb82ab69f5e45a5db0e9f400aa2",
+    "model/export.py": "8fd8fa45bd651598d58bed17ac9b155cfde169e9746eca15fd27bfff0f86b974",
+    "model/int_ref.py": "f0d2f9304770985f58a4b402d7d0c08163e9db05c6f8080e089f3b5002d0bb0a",
+    "model/model.py": "3c788e546e74017a2e83b303e8c86e63b70cae2c83b34326159a1a30a48347a2",
+    "model/preflight.py": "552d6e94486094122c018d57296b3c4beae5cd387aadc13875c158cc5fd840b2",
+    "model/probe.py": "efe9f484f73b4e3a7ef431969edf8a7dddfe2f8045a01eb9cb20fa268a032d99",
+    "model/project_cost.py": "b032fda22ed82090875e45a2db38b8963ee67e39a58ed2e6fcb1f89ad305b190",
+    "model/quant.py": "7406a69a380a0988f155737edf1e7847c5f5dcd9ecd6f791ccffb888024e661b",
+    "model/requirements-linux-x86_64.lock": "ac07738c2f73afa87298d393027745703775d20d8373c89f86e41313df3ab688",
+    "model/requirements-macos-arm64.lock": "d2def943df936ead3df07b45d68d460b45a7f0ccc2a6d1778384a5e3f0c4aeeb",
+    "model/schedule_calc.py": "5c097d3ef3e8428a7740d10f7dbb362d397f6c24f242d96d9c78ea1161735839",
+    "model/train.py": "9cff89bb9b086502f0a6fa2509ea43f20171ad93501c7e996a4557d274e5ca48",
+    "model/wheels.json": "b3335fc9b68a816297f6b616afa19e0f5858e9955d0af5abe1f5081c149b94ac"
+  },
+  "tablesSha256": "f9e1d54a2ee1ae8c0ecac0262e18cd5bc3be63e8388ea8f748538d8d1b8a5db5",
+  "ties": "first greedy byte, stable earlier routing candidate",
+  "sample": "torch.randint with replacement, valid page-major 257-byte windows",
+  "samplerSeed": 1,
+  "calibrationSeed": 1001,
+  "calibration": "one independent batch sampled at F, same layout as training",
+  "samplerDigest": "SHA-256 of sampled window indices as little-endian uint64",
+  "windows": 221503,
+  "batch": 64,
+  "context": 256,
+  "evaluationBatch": 800,
+  "fullSchedule": {
+    "T": 1186,
+    "maxFloatEvaluations": 4,
+    "F_max": 800,
+    "warmupStepsInclusive": [
+      1,
+      200
+    ],
+    "floatStepsInclusive": [
+      1,
+      800
+    ],
+    "devEvaluationSteps": [
+      350,
+      500,
+      650,
+      800
+    ],
+    "F": 800,
+    "Q": 267,
+    "qatStepsInclusive": [
+      801,
+      1067
+    ],
+    "integerRankAfterStep": 1067,
+    "unusedSteps": 119,
+    "lrByUpdate": {
+      "1": {
+        "ordinary": 1.5e-05,
+        "memoryValues": 5e-05
+      },
+      "200": {
+        "ordinary": 0.003,
+        "memoryValues": 0.01
+      },
+      "800": {
+        "ordinary": 0.0011986174646195944,
+        "memoryValues": 0.003528366446966691
+      },
+      "801": {
+        "ordinary": 0.0011985863627084938,
+        "memoryValues": 0.0035282547104712554
+      },
+      "1067": {
+        "ordinary": 0.0003,
+        "memoryValues": 0.0003
+      }
+    }
+  },
+  "access": {
+    "storedParameters": 836736,
+    "uniqueParametersPerToken": 804096,
+    "memoryParameters": 0,
+    "memoryValuesRead": 0,
+    "denseAndRoutingMACs": 802816,
+    "memoryReductionMACs": 0,
+    "attentionMACs": 262144,
+    "totalMACs": 1064960,
+    "contextIncludingCurrent": 256
+  },
+  "hardware": {
+    "system": "Linux",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "processor": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  },
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "deterministic": true,
+    "cpuOnly": true,
+    "precision": "float32",
+    "intraop": 4,
+    "interop": 1,
+    "matmulPrecision": "highest"
+  },
+  "memoryCapBytes": 12884901888,
+  "wallCapSeconds": 7190,
+  "gpuCostUSD": 0,
+  "devScope": {
+    "16": {
+      "corpusAmbiguous": 54,
+      "conflictGroups": 1,
+      "conflictCases": 2,
+      "conflictGroupSizes": [
+        2
+      ],
+      "ceiling": 199,
+      "ceilings": {
+        "ge50": 199,
+        "ge100": 199,
+        "full160": 199
+      }
+    },
+    "30": {
+      "corpusAmbiguous": 16,
+      "conflictGroups": 1,
+      "conflictCases": 2,
+      "conflictGroupSizes": [
+        2
+      ],
+      "ceiling": 199,
+      "ceilings": {
+        "ge50": 199,
+        "ge100": 199,
+        "full160": 199
+      }
+    },
+    "flip": {
+      "corpusAmbiguous": 0,
+      "conflictGroups": 1,
+      "conflictCases": 2,
+      "conflictGroupSizes": [
+        2
+      ],
+      "ceiling": 199,
+      "ceilings": {
+        "ge50": 199,
+        "ge100": 199,
+        "full160": 199
+      }
+    },
+    "delete": {
+      "corpusAmbiguous": 0,
+      "conflictGroups": 1,
+      "conflictCases": 2,
+      "conflictGroupSizes": [
+        2
+      ],
+      "ceiling": 199,
+      "ceilings": {
+        "ge50": 199,
+        "ge100": 199,
+        "full160": 199
+      }
+    }
+  },
+  "initialStateSha256": "6c93280a45046547dfd733e74a7584b1b6e63671d56ee23b30420fbfab745419",
+  "label": "held-out positions, in-sample text",
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "groupPeaks": [
+      0.003,
+      0.003
+    ],
+    "weightDecay": [
+      0.01,
+      0.0
+    ]
+  }
+}
