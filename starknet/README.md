@@ -101,3 +101,25 @@ The release CLI defaults to the Alchemy public demo mainnet endpoint, with gzip 
 The optional --fresh flag on scripts/deploy is for a dedicated local Stark account only. It reads a password from standard input with no trailing newline, creates a scrypt-encrypted V3 keystore and public account descriptor under ~/.starknet-brain-NETWORK/, or verifies the existing pair. The scalar uses the Stark curve. Back up the entire private directory including receipts, and keep the password separate. Never publish that directory. A missing journal with a nonzero nonce fails closed.
 
 This mode uses signature validation during fee estimation. It checks all pending bounds before waiting for a balance, rechecks after funding, and includes the initial DEPLOY_ACCOUNT in the total cap. When funded it submits automatically. Never run two instances or reuse this account. A submission timeout triggers receipt lookup by the exact precomputed hash. Check onchain state before handling any unconfirmed journal entry.
+
+## Mainnet website
+
+The landing page in `web/index.html` adapts the public design from [Starknet Brain](https://starknet-brain.pages.dev/). Its animated walkthrough and `tier-0-record.json` describe the earlier local experiment. The interactive D-S reader runs separately inside a module worker. The widget downloads the model from a public mainnet RPC only after the visitor clicks **verify & generate**. It checks the registry, page and decoder before executing the decoder, then requires all five reference outputs to match byte for byte. The release authenticates model bytes. Local continuations have no inference proof.
+
+From the repository root, serve the public directory with this command.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open http://127.0.0.1:8080/ or serve the static files over HTTPS. No build or account required. For the landing page, publish the contents of web/ including the reader modules and anchor-mainnet.json. Exclude the standalone development reader's index.html, app.mjs and anchor.json under reader/. Keep the release files byte-exact. Disable host-side JS rewriting and allow module workers, blob module imports and HTTPS connections to the two RPC origins listed in reader.mjs. Never publish the repository root.
+
+The worker pins the hash of the mainnet anchor. The decoder and reference file have separate pins. Keep web/REFERENCE.json identical to exports/ds-final/REFERENCE.json. As with any hosted reader, users must trust the served verification code or independently check it against the repository and release root.
+
+With Python Playwright and Chromium on PATH, run the read-only browser tests from the repository root.
+
+```sh
+python3 starknet/tests/mainnet_site.py
+```
+
+The tests cover page and decoder corruption, a forced RPC fallback, two exact generations, free input and viewport widths from 320 to 1440 pixels. They require live RPC access.

@@ -1,0 +1,64 @@
+{
+  "status": "LOCAL",
+  "date": "2026-12-14",
+  "project": "Starknet Brain",
+  "tier": 0,
+  "scope": "One greedy next-byte prediction. This record summarizes a local replay. It contains no STARK proof or deployment receipt.",
+  "prompt": "th",
+  "prompt_ascii": [
+    116,
+    104
+  ],
+  "next_byte": "e",
+  "next_ascii": 101,
+  "max_raw_score": 27939,
+  "candidate_count": 128,
+  "program_hash": "0x3d8e381d1e42a5ce859fb3125f84502c9d074adda28260d50c9b37e3921a05d",
+  "prompt_commitment": "0x7098a438345ea3d18840f615faff682ecf63b41b5dd8d78676f946ee35bcdec",
+  "release_root": "0x65d6abb11b64845fea04ca761e929f70bbe8ca1972b78502f4c170318c1ba43",
+  "weights_root": "0x490f0434091b8ae0f140305eab251759e25c6c5c3d6df3eff83d835fc551f26",
+  "metadata_node": "0x18c6072b697b6e2ad58ae59d4959a9b0821227924e0b4d63367afb5c977a832",
+  "weight_bytes": 1579520,
+  "weights_sha256": "b40ca05f1faf1eb014aded0b41f752cccf90cd65b2068adee55b883f24f7f2b9",
+  "metadata_sha256": "6ffe88bf9d1204a2aad6584c9e2bfa0ec5d91461cf0ea3c6ef5030b567234836",
+  "proof_bytes": 13355228,
+  "proof_sha256": "4f4ba281c3425b5497ae0b0cf375e35d8b9b18a3d5c7670f3ab6f3172ba61104",
+  "cairo_steps": 254298,
+  "opened_chunks": 25,
+  "chunk_bytes": 256,
+  "merkle_path_depth": 13,
+  "negative_checks": {
+    "scarb_rejected": [
+      "changed weights with recomputed commitments",
+      "changed prompt with fresh openings",
+      "changed output byte",
+      "changed metadata digest and root"
+    ],
+    "cairo_rejected": [
+      "altered embedding",
+      "altered Merkle sibling",
+      "changed prompt with stale openings",
+      "non-ASCII input"
+    ]
+  },
+  "verifier": "Scarb 2.19.0 with Stwo",
+  "wasm_sha256": "9c2070aab44d64a3eda384ac3f7734f3f44fe2a650225538ed6ac1c6f35a9a28",
+  "paper_sha256": "53c5ceb3b255baa76bde411827769684c9d2aa8a4a8f68c31acb3c0311b1c821",
+  "validation_pages": [
+    10,
+    30,
+    51,
+    73
+  ],
+  "archived_sepolia_estimate": {
+    "block": 19625288,
+    "test_strk": "175.251383439818734464",
+    "budget_status": "UNVERIFIED",
+    "method": "estimateFee, archived quote only",
+    "scope": "14 class declarations and 14 deployments, excluding account setup, proving and verification. No payment."
+  },
+  "public_receipts_in_release": {
+    "sepolia": [],
+    "mainnet": []
+  }
+}
