@@ -1,0 +1,21 @@
+#!/bin/sh
+# Owner only. Run from a private shell on the machine holding the deployed account.
+set -eu
+umask 077
+cd "$(dirname "$0")/.."
+case "${1:-}" in
+  --dry-run|--send) mode=$1 ;;
+  *) echo 'Usage: ./scripts/mainnet --dry-run | --send' >&2; exit 2 ;;
+esac
+test "$#" -eq 1 || exit 2
+: "${STARKNET_ACCOUNT:?Set the deployed mainnet address locally}"
+if [ "$mode" = --send ]; then
+  : "${STARKNET_PRIVATE_KEY:?Configure the local signing environment}"
+else
+  unset STARKNET_PRIVATE_KEY
+fi
+./scripts/deploy --network mainnet "$mode" --max-fee-strk 135
+unset STARKNET_PRIVATE_KEY
+if [ "$mode" = --send ]; then
+  node scripts/verify.mjs --network mainnet --all
+fi

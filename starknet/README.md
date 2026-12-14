@@ -69,3 +69,15 @@ for each page in order:
 No mutable fields, admin, constructor, setters or upgrades. The UDC deploys with zero deployer, a fixed salt and no constructor arguments. See [official limits](https://docs.starknet.io/learn/cheatsheets/chain-info.md) and [sequencer checks](https://github.com/starkware-libs/sequencer/blob/690cc6a84045528a2285e74a9ec339bb02b58c9b/crates/apollo_gateway/src/stateless_transaction_validator.rs#L88-L95). This source exempts DECLARE from a gas-bound check. Public acceptance remains unverified. The compact wire class excludes debug data and uses a string ABI. Never submit the raw debug file.
 
 For hosting serve only web/reader/ and exports/ds-final/REFERENCE.json at the corresponding paths on HTTPS or localhost. Never expose the repository, receipts or environment files. The browser checks the network and class hashes at one accepted block, the pinned root, ordered page contents, lengths, padding, manifest and decoder bytes before importing the verified decoder as a blob module. The five greedy generations are compared byte for byte before enabling interaction. Trust the independently obtained release code and pin. RPCs can misrepresent chain inclusion. No account is needed to read. Reproducing the reference vectors says nothing about whether a continuation is true or verbatim from the source paper.
+
+## Mainnet owner handoff
+
+The prebuilt release archive includes target/mainnet/target/DataPage.json and Registry.json. The CLI recomputes the Sierra class hashes and UDC addresses. For a source checkout rebuild with Scarb 2.19.0 using the mainnet instructions above. The archive skips that compiler step. Keep the same working directory on retry to preserve receipts.
+
+From starknet/ run `npm ci --ignore-scripts --no-audit --no-fund` before configuring signing credentials. Use Node 24.22.3. Never import a seed into a website. Configure STARKNET_ACCOUNT in a private local shell for the deployed, dedicated Cairo 1 mainnet account. A fresh address with no deployed account cannot submit the release. Clear any testnet environment first.
+
+1. Run `./scripts/mainnet --dry-run` and inspect the network, root, estimate and maximum. No signing material is needed for this step.
+2. Only on the owner's machine, with the local signing environment configured for that same single-signer account, run `./scripts/mainnet --send`. This rechecks the full remaining budget and STRK balance before signing. It stops above the approved cumulative limit of 135 STRK and verifies the reader after successful submission. Account setup is excluded.
+3. Keep receipts/mainnet/receipts.json. If an RPC times out, check the saved hash and resume in the same directory. A readback failure cannot undo an accepted transaction. Repeat just `node scripts/verify.mjs --network mainnet --all` for read-only verification.
+
+The release CLI defaults to the Alchemy public demo mainnet endpoint, with gzip for large bodies. Public submission support and rate limits may vary. A trusted HTTPS STARKNET_RPC override may use STARKNET_RPC_GZIP=1 when supported. Do not send RPC credentials or local account secrets to anyone.

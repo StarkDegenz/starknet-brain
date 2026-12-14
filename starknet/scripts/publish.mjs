@@ -1,10 +1,11 @@
 // Owner CLI. Dry-run never accesses credentials and sends only query-version requests.
+import {publicationRPC,mainRPC} from './transport.mjs'
 import {parseArgs} from 'node:util'
 import fs from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 import {hash} from 'starknet'
 import {bundle,resources,request,udc} from './tx.mjs'
-import {networks,chain,rpcFor} from '../../web/reader/reader.mjs'
+import {networks,chain} from '../../web/reader/reader.mjs'
 import {check} from '../../web/reader/format.mjs'
 import {hex} from '../../web/reader/poseidon.mjs'
 const {values:arg}=parseArgs({options:{
@@ -13,10 +14,10 @@ const {values:arg}=parseArgs({options:{
 const network=arg.network,send=!!arg.send
 check(Object.hasOwn(networks,network)&&send!==!!arg['dry-run'],'choose --network and exactly one of --dry-run or --send')
 const {plan,classes,ops}=bundle(network)
-const url=new URL(process.env.STARKNET_RPC||networks[network][0])
+const url=new URL(process.env.STARKNET_RPC||(network==='mainnet'?mainRPC:networks[network][0]))
 check(network==='devnet'?url.protocol==='http:'&&url.hostname==='127.0.0.1':url.protocol==='https:','invalid RPC transport')
 check(!url.username&&!url.password&&!url.hash,'invalid RPC URL')
-const rpc=rpcFor(url)
+const rpc=publicationRPC(url)
 const account=process.env.STARKNET_ACCOUNT
 check(/^0x[0-9a-f]{1,63}$/i.test(account)&&BigInt(account)>0n,'Set STARKNET_ACCOUNT to a deployed Cairo 1 account address')
 const dir='receipts/'+network,file=dir+'/receipts.json'
@@ -125,6 +126,14 @@ async function publish(){
  check(cap===null||maximum<=cap,'total resource bounds exceed cap; no new transaction')
  if(!send||!queue.length)return
  check(cap>0n,'positive cap required')
+ if(network==='mainnet'){
+  check(cap<=135n*10n**18n,'mainnet release limit is 135 STRK')
+  const [low,high]=await rpc('starknet_call',[{
+   contract_address:'0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d',
+   entry_point_selector:hash.getSelectorFromName('balanceOf'),calldata:[account]
+  },'latest'])
+  check(BigInt(low)+(BigInt(high)<<128n)>=maximum-spent,'insufficient STRK for remaining fee bounds')
+ }
  check(BigInt(await rpc('starknet_getNonce',['pre_confirmed',account]))===nonce,'nonce changed')
  const {authorize}=await import('./owner.mjs')
  for(const {i,tx,bounds,cost} of queue){

@@ -6,11 +6,11 @@ export const networks={
  devnet:['http://127.0.0.1:5050']
 }
 export const chain=network=>network==='mainnet'?'0x534e5f4d41494e':'0x534e5f5345504f4c4941'
-export function rpcFor(url){
+export function rpcFor(url,transport=fetch){
  let counter=0
  return async(method,params=[])=>{
   const id=++counter
-  const resp=await fetch(url,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
+  const resp=await transport(url,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
    headers:{'content-type':'application/json'},redirect:'error',signal:AbortSignal.timeout(90000),
    body:JSON.stringify({jsonrpc:'2.0',id,method,params})})
   check(resp.ok,'HTTP '+resp.status)
