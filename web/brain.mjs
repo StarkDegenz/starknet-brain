@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id)
 const prompt = el('prompt'), button = el('generate'), example = el('example')
 const prompts = ['The AIR defines the transition','We obtain such an isomorphism ','Human dignity demands that per','The value alpha is the result ','We conjecture the soundness er']
-let worker, index = 0, ready = false, busy = false
+let replay = false, worker, index = 0, ready = false, busy = false
 function status(message) { el('progress').textContent = message }
 function field(id, value, ok=false) {
   el(id).textContent = value
@@ -28,7 +28,7 @@ function generate() {
   el('continuation').textContent = ''
   el('result').hidden = false
   status('generating in this browser…')
-  worker.postMessage({prompt:prompt.value})
+  worker.postMessage({prompt:prompt.value, replay})
 }
 function receive({data}) {
   if (data.error) return reset('stopped · ' + data.error)
@@ -44,6 +44,10 @@ function receive({data}) {
     generate()
   }
   if (data.byte !== undefined) el('continuation').append(String.fromCharCode(data.byte))
+  if (data.done && replay) {
+    if (data.done !== 1 || el('continuation').textContent !== 'e') return reset('D-S replay mismatch')
+    return idle('th → e · matches the local example · browser replay only')
+  }
   if (data.done) idle(data.done + ' bytes generated locally · greedy decoding')
 }
 prompt.oninput = () => {
@@ -58,6 +62,7 @@ example.onclick = () => {
 el('run').onsubmit = event => {
   event.preventDefault()
   if (busy) return reset('stopped · verify again to restart')
+  replay = event.submitter === el("replay")
   if (!/^[\x00-\x7f]{1,256}$/.test(prompt.value)) return status('use 1–256 ASCII characters')
   busy = prompt.readOnly = example.disabled = true
   if (ready) return generate()
@@ -72,3 +77,37 @@ el('run').onsubmit = event => {
 }
 button.disabled = false
 prompt.oninput()
+
+el('replay').onclick = event => {
+  event.preventDefault()
+  if (!busy) {
+    prompt.value = 'th'
+    prompt.oninput()
+    el('run').requestSubmit(el('replay'))
+  }
+  el('reader').scrollIntoView({block:'center'})
+}
+
+const checksum = 'a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f'
+const bundle = el('bundle')
+const note = el('bundle-status')
+const instructions = note.textContent
+bundle.onclick = async () => {
+  bundle.disabled = true
+  note.textContent = 'checking the proof archive…'
+  try {
+    const response = await fetch('./DS-Stwo.zip', {cache:'no-store'})
+    if (!response.ok) throw Error()
+    const bytes = await response.arrayBuffer()
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+    if (Array.from(digest, x => x.toString(16).padStart(2,'0')).join('') !== checksum) throw Error()
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([bytes], {type:'application/zip'}))
+    link.download = 'DS-Stwo.zip'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000)
+    note.textContent = 'archive checksum matched. ' + instructions
+  } catch {
+    note.textContent = 'could not authenticate the archive. download blocked. retry over HTTPS.'
+  } finally { bundle.disabled = false }
+}

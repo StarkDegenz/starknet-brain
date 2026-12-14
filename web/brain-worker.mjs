@@ -42,7 +42,7 @@ self.onmessage = async ({data}) => {
     if (!model) throw Error('verification required')
     let count = 0
     // Stay inside the learned context where possible. Always allow one next byte.
-    const steps = Math.min(160, 257 - data.prompt.length)
+    const steps = data.replay ? 1 : Math.min(160, 257 - data.prompt.length)
     for (const byte of model.stream(data.prompt, steps)) {
       postMessage({byte})
       count++

@@ -553,3 +553,7 @@ details[open]>summary:after{content:'−'}
 #continuation,.token-ca a {color:var(--peach)}
 #reader .reader-note {padding-top:6px}
 @media(max-width:520px){#run textarea{font-size:16px}#generate{padding-inline:12px;font-size:13px}}
+#evidence{padding:clamp(16px,4vw,36px);margin-bottom:24px}
+#evidence h2{margin:8px 0 14px}
+#evidence .reader-note{padding:8px 0 0;overflow-wrap:anywhere}
+#evidence .btn{max-width:100%;white-space:normal;height:auto;min-height:44px}
