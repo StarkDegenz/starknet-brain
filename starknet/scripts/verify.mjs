@@ -7,7 +7,7 @@ import {sha} from '../../web/reader/poseidon.mjs'
 const {values:{network,all}}=parseArgs({options:{network:{type:'string'},all:{type:'boolean'}}})
 check(Object.hasOwn(networks,network),'choose --network devnet|sepolia|mainnet')
 const read=path=>fs.readFileSync(new URL('../../'+path,import.meta.url))
-const plan=JSON.parse(read('web/reader/anchor.json'))
+const plan=JSON.parse(read(network==='mainnet'?'web/reader/anchor-mainnet.json':'web/reader/anchor.json'))
 const endpoints=all?networks[network]:[process.env.STARKNET_RPC||networks[network][0]]
 for(const endpoint of endpoints){
  const url=new URL(endpoint)

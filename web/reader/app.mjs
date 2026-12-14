@@ -14,7 +14,7 @@ el('load').onclick=async()=>{
  el('network').disabled=el('load').disabled=true
  try{
   const network=el('network').value
-  const [anchor,decoder,ref]=await Promise.all(['anchor.json','decoder.js','../../exports/ds-final/REFERENCE.json'].map(get))
+  const [anchor,decoder,ref]=await Promise.all([network==='mainnet'?'anchor-mainnet.json':'anchor.json','decoder.js','../../exports/ds-final/REFERENCE.json'].map(get))
   const plan=JSON.parse(new TextDecoder().decode(anchor))
   let verified,registry,page
   const errors=[]

@@ -4,7 +4,7 @@ Frozen export [7c1021a8](https://github.com/StarkDegenz/starknet-brain/tree/7c10
 
 ## Build and rehearse
 
-Use Node 24.22.3, Scarb and Cairo 2.19.0 (Sierra 1.9.0), starknet-devnet 0.12.0 and Python 3.12. Foundry is pinned to 0.65.0 but optional. From the repository root, in a fresh virtual environment without credentials, run
+Use Node 24.22.3, Scarb and Cairo 2.22.0 (Sierra 1.10.0) for Sepolia and devnet, starknet-devnet 0.12.0 and Python 3.12. Foundry is pinned to 0.65.0 but optional. From the repository root, in a fresh virtual environment without credentials, run
 
 ```sh
 cd starknet
@@ -18,6 +18,12 @@ python3 -B tests/parity.py
 The generated src/lib.cairo and target/ are ignored. The generator compiles DataPage, derives the UDC address, recompiles with Registry and compares both builds and the [release pin](../web/reader/anchor.json). Stop on pin drift. Only target/DataPage.json and target/Registry.json are used for publication.
 
 The rehearsal uses three loopback devnets with zero user accounts and a fork adapter on four consecutive ports starting at SIM_PORT (default 15781). A stateless relay supplies Cairo 1 multicall with validation disabled. Its reserved entry point is for simulation only. Never publish that fixture. The simulation includes two declarations, both UDC deployments, and a final multicall reading both contracts. It checks state diffs, class hashes, addresses and getter bytes. It mirrors only the resulting class/address mappings into a new fork to execute fresh RPC calls and the Chromium reader. Install Chromium or omit BROWSER_CHECK to skip the browser leg. The swap check uses two equal halves of the real bytes because production has a single page.
+
+## Separate compiler pins
+
+The Sepolia gateway rejected Sierra 1.9.0 with error 50 and explicitly required 1.10.0. The mainnet candidate follows the [chain version table](https://docs.starknet.io/learn/cheatsheets/chain-info.md). Recheck the accepted range before any future release. The compiled class hashes, UDC addresses and roots differ between networks even with identical model and decoder bytes.
+
+For the mainnet candidate use Scarb 2.19.0 (Sierra 1.9.0) on PATH and run `node scripts/build.mjs --mainnet`. This offline command builds into target/mainnet/target and checks [anchor-mainnet.json](../web/reader/anchor-mainnet.json). The CLI and reader choose the anchor by network. Neither build submits anything. The release pins must be reviewed independently of the website.
 
 ## G1 persistent run by the owner
 

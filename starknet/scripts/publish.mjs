@@ -3,7 +3,7 @@ import {parseArgs} from 'node:util'
 import fs from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 import {hash} from 'starknet'
-import {plan,classes,ops,resources,request,udc} from './tx.mjs'
+import {bundle,resources,request,udc} from './tx.mjs'
 import {networks,chain,rpcFor} from '../../web/reader/reader.mjs'
 import {check} from '../../web/reader/format.mjs'
 import {hex} from '../../web/reader/poseidon.mjs'
@@ -12,6 +12,7 @@ const {values:arg}=parseArgs({options:{
 }})
 const network=arg.network,send=!!arg.send
 check(Object.hasOwn(networks,network)&&send!==!!arg['dry-run'],'choose --network and exactly one of --dry-run or --send')
+const {plan,classes,ops}=bundle(network)
 const url=new URL(process.env.STARKNET_RPC||networks[network][0])
 check(network==='devnet'?url.protocol==='http:'&&url.hostname==='127.0.0.1':url.protocol==='https:','invalid RPC transport')
 check(!url.username&&!url.password&&!url.hash,'invalid RPC URL')

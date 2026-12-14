@@ -7,7 +7,8 @@ import fs from 'node:fs'
 import http from 'node:http'
 import assert from 'node:assert/strict'
 import {hash} from 'starknet'
-import {ops,plan,request} from '../scripts/tx.mjs'
+import {bundle,request} from '../scripts/tx.mjs'
+const {ops,plan}=bundle('devnet')
 import {verify,names} from '../../web/reader/format.mjs'
 const folder='target/fixture'
 fs.mkdirSync(folder+'/src',{recursive:true})
@@ -66,7 +67,7 @@ try{
   const r=await promisify(execFile)(process.execPath,args,{env,timeout:120000})
   console.log(r.stdout.trim())
  }
- await cli(['scripts/publish.mjs','--network','devnet','--dry-run'],base+2)
+ if(!fs.existsSync('receipts/devnet/receipts.json'))await cli(['scripts/publish.mjs','--network','devnet','--dry-run'],base+2)
  const [p,r]=plan.classes
  const read={type:'INVOKE',calldata:['0x2',r.address,plan.registry,'0x0',p.address,plan.read,'0x0']}
  const queries=[...ops,read].map((o,i)=>request(o,addr,i))

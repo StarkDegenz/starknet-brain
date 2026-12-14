@@ -9,7 +9,14 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const web='../web/reader/',dir='../exports/ds-final/'
 const read=p=>fs.readFileSync(p)
 const version=execFileSync('scarb',['--version'],{encoding:'utf8'})
-assert(version.includes('scarb 2.19.0 ')&&version.includes('cairo: 2.19.0'))
+const main=process.argv.includes('--mainnet')
+const compiler=main?'2.19.0':'2.22.0'
+assert(version.includes('scarb '+compiler+' ')&&version.includes('cairo: '+compiler))
+const work=main?'target/mainnet/':''
+if(main){
+ fs.mkdirSync(work+'src',{recursive:true})
+ fs.writeFileSync(work+'Scarb.toml',read('Scarb.toml').toString().replace('=2.22.0','=2.19.0'))
+}
 const reference=read(dir+'REFERENCE.json'),ref=JSON.parse(reference)
 const files=names.map(n=>read(dir+n))
 for(const [i,n] of names.entries()){
@@ -24,11 +31,11 @@ function source(name,words){
  .replace('@WORDS@',words.map(hex).join(',\n'))
 }
 function compile(src){
- fs.writeFileSync('src/lib.cairo',src)
- execFileSync('scarb',['--offline','build'],{stdio:'inherit'})
+ fs.writeFileSync(work+'src/lib.cairo',src)
+ execFileSync('scarb',['--offline','build'],{cwd:work||'.',stdio:'inherit'})
 }
 function measure(name){
- const path='target/dev/weights_'+name+'.'
+ const path=work+'target/dev/weights_'+name+'.'
  const raw=read(path+'contract_class.json'),contract=JSON.parse(raw)
  delete contract.sierra_program_debug_info
  const casm=JSON.parse(read(path+'compiled_contract_class.json'))
@@ -39,7 +46,7 @@ function measure(name){
  compiled:hash.computeCompiledClassHashBlake(casm),sierra:contract.sierra_program.length,
  casm:casm.bytecode.length,compact:Buffer.byteLength(JSON.stringify(contract)),debug:raw.length}
  assert(info.sierra<=81920&&info.casm<=81920&&info.compact<=4089446)
- fs.writeFileSync('target/'+name+'.json',JSON.stringify(contract))
+ fs.writeFileSync(work+'target/'+name+'.json',JSON.stringify(contract))
  return info
 }
 const page=source('page',pack(bytes))
@@ -52,7 +59,7 @@ const plan={salt,root:await root(data),reference:await sha(reference),decoder:aw
  manifest:await sha(files[0]),container:await sha(bytes),read:hash.getSelectorFromName('read_page'),
  registry:hash.getSelectorFromName('registry'),classes:[p,measure('Registry')]}
 const result=JSON.stringify(plan,null,2)+'\n'
-const dest=web+'anchor.json'
+const dest=web+(main?'anchor-mainnet.json':'anchor.json')
 if(process.argv.includes('--write-anchor'))fs.writeFileSync(dest,result)
 else assert.equal(read(dest).toString(),result,'Build differs from release pin')
 console.log(result)
