@@ -1,8 +1,20 @@
-# Starknet Brain · Tier 0 v3
+# Starknet Brain · D-S
 
-Can a tiny byte model recite passages from the [2018 STARK paper](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf) with an integer decoder that could later be proved in Cairo?
+[Try the model](https://starkdegenz.github.io/starknet-brain/) · [Model export](exports/ds-final/) · [Contribute](CONTRIBUTING.md)
 
-**Research status — local CPU work, Phase B incomplete.** The benchmark is frozen. The first training run stopped at [660 updates](evidence/b/interrupted/summary.json). The six checkpoints have yet to be ranked and locked. There is no final model score, inference proof or onchain deployment in this release.
+D-S learned to recite the [2018 STARK paper](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). It completes ASCII text in the browser. The reader checks a pinned Poseidon commitment, file hashes and five reference continuations before generation.
+
+## Mainnet model
+
+The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed) and [registry deployment](https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e) are on Starknet mainnet. The [release anchor](web/reader/anchor-mainnet.json) identifies the 848,518-byte container, including 836,736 bytes of int8 weights.
+
+## Local STARKs for one byte
+
+[Download the verification kit](web/DS-Stwo.zip). Its SHA-256 is `a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f`. After extraction, follow [the verification instructions](CONTRIBUTING.md). Four Stwo proofs cover the fixed prediction **th → e**. The checker links 768 intermediate values and compares all 128 scores. The first stage is specialized to this prompt. No recursive Sepolia receipt is claimed. The browser replay compares the scores locally.
+
+## Historical training notes
+
+The sections below describe the initial CPU benchmark. The [locked export](exports/ds-final/README.md) supersedes the early run status.
 
 ## What is being measured
 

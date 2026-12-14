@@ -40,6 +40,10 @@ self.onmessage = async ({data}) => {
   try {
     if (data.load) return await load()
     if (!model) throw Error('verification required')
+    if (data.replay) {
+      if (data.prompt !== 'th') throw Error('wrong replay prompt')
+      postMessage({scores:Array.from(model.lastLogits('th'))})
+    }
     let count = 0
     // Stay inside the learned context where possible. Always allow one next byte.
     const steps = data.replay ? 1 : Math.min(160, 257 - data.prompt.length)

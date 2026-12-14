@@ -557,3 +557,27 @@ details[open]>summary:after{content:'−'}
 #evidence h2{margin:8px 0 14px}
 #evidence .reader-note{padding:8px 0 0;overflow-wrap:anywhere}
 #evidence .btn{max-width:100%;white-space:normal;height:auto;min-height:44px}
+.prompt-actions,.proof-list>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prompt-actions{justify-content:space-between}
+.prompt-actions button,.proof-list button{color:var(--peach);background:none;border:0;padding:0;cursor:pointer;font:inherit;min-height:40px}
+.prompt-actions button{font-size:13px}
+.proof-list{margin:18px 0;font-size:14px}
+.proof-list>div{border-top:1px solid var(--line);padding:14px 0;gap:5px 16px}
+.proof-list strong{flex:1;min-width:170px}
+.proof-list span,.proof-list code{color:var(--dim)}
+.proof-list code{font-size:12px;flex-basis:100%;overflow-wrap:anywhere;user-select:all}
+#evidence{scroll-margin-top:96px}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);margin:32px 0}
+.race>div{min-width:0}
+.race .eyebrow{margin-bottom:16px}
+.postq p:not(.eyebrow){font-size:15px;line-height:1.55;margin-bottom:12px}
+.postq a{color:var(--peach)}
+#scores>div{display:grid;grid-template-columns:5ch minmax(30px,1fr) 6ch;gap:12px;align-items:center;font:14px/2.3 monospace;text-align:right}
+#scores span:first-child{text-align:left}
+#scores span+span{border-radius:6px;background:#ffffff0e}
+#scores i{display:block;background:#967bb7;border-radius:6px;height:7px}
+#scores div:first-child i{background:linear-gradient(90deg,#af8bf5,#ffa565)}
+#scores div:first-child{color:var(--peach)}
+#score-status{font-size:13px;color:var(--dim);margin-top:12px}
+#scores.matched+#score-status{color:#9dddb5}
+@media(max-width:740px){.race{grid-template-columns:1fr}}

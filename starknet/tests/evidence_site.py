@@ -17,7 +17,15 @@ with sync_playwright() as pw:
   with p.expect_download() as download:
    p.click('#bundle')
   assert download.value.path().read_bytes()==Path('web/DS-Stwo.zip').read_bytes()
-  p.route('**/DS-Stwo.zip',lambda route:route.fulfill(body=b'corrupt'))
+  if w==1440:
+   import zipfile
+   with zipfile.ZipFile('web/DS-Stwo.zip') as archive:
+    for i in range(4):
+     with p.expect_download() as item:
+      p.click(f'[data-proof="{i}"]')
+     assert item.value.path().read_bytes()==archive.read(f'proof/stages/{i}.json')
+     print('PASS individual proof',i,flush=True)
+  p.route('**/DS-Stwo.zip' ,lambda route:route.fulfill(body=b'corrupt'))
   p.click('#bundle')
   p.wait_for_function("document.querySelector('#bundle-status').textContent.includes('blocked')")
   print('PASS archive and rejection',w,flush=True)
@@ -25,6 +33,16 @@ with sync_playwright() as pw:
    p.click('#replay')
    p.wait_for_function("document.querySelector('#progress').textContent.match(/matches the local|stopped/)!==null",timeout=120000)
    print(p.inner_text('#progress'),flush=True)
+   assert '128 / 128' in p.inner_text('#score-status')
    assert p.inner_text('#continuation')=='e' and p.inner_text('#prefix')=='th'
+   p.click('#new-prompt')
+   p.fill('#prompt','the prover')
+   p.click('#generate')
+   p.wait_for_function("!document.getElementById('prompt').readOnly")
+   assert len(p.text_content('#continuation'))==160
+   p.click('#more')
+   p.wait_for_function("!document.getElementById('prompt').readOnly")
+   assert len(p.text_content('#continuation'))==160
+   print('PASS interactive writing and continuation',flush=True)
   p.close()
  b.close()

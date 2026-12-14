@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>starknet brain · an onchain ai, built to be proven</title>
-<meta name="description" content="an onchain ai, built to be proven. D-S lives on Starknet mainnet. verify its weights and generate text in your browser.">
+<meta name="description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
 <meta name="theme-color" content="#1c1b1d">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="starknet brain">
-<meta property="og:description" content="an onchain ai, built to be proven. D-S lives on Starknet mainnet. verify its weights and generate text in your browser.">
+<meta property="og:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://starknet-brain.pages.dev/">
-<meta property="og:image" content="https://starknet-brain.pages.dev/og.jpg">
+<meta property="og:url" content="https://starkdegenz.github.io/starknet-brain/">
+<meta property="og:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="starknet brain: an open source ai, built to be proven by STARKs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="starknet brain">
-<meta name="twitter:description" content="an open source onchain ai, built to be proven by STARKs. post-quantum ready.">
-<meta name="twitter:image" content="https://starknet-brain.pages.dev/og.jpg">
+<meta name="twitter:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta name="twitter:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -36,10 +36,11 @@
   <a class="brand" href="#top" aria-label="starknet brain home"><img src="assets/logo.jpg" alt="" width="28" height="28"><span><i class="w">starknet</i> brain</span></a>
   <button class="menu-button" aria-expanded="false" aria-controls="sections" type="button" hidden>menu<span><svg class="menu-lines" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M6 6 18 18M6 18 18 6"/></svg></span></button>
   <nav id="sections" aria-label="sections">
-    <a href="#tier-0">experiment</a>
+    <a href="#tier-0">try D-S</a>
+    <a href="#evidence">proofs</a>
     <a href="#paper">paper</a>
-    <a href="#tiers">roadmap</a>
-    <a class="github" href="https://github.com/StarkDegenz/starknet-brain" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="#tiers">join in</a>
+    <a class="github" href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </nav>
   </div>
 </header>
@@ -59,11 +60,11 @@
 <path stroke-width="1.6" opacity=".85" d="M31 19H24.5L20 23.5M31 30.5H17M31 42H25.5L21.5 46M33 23H39.5L44 18.5M33 34H47M33 44.5H38.5L42.5 48.5"/>
 </g>
 <g fill="url(#bmk)"><circle class="bn" cx="20" cy="23.5" r="2.3"/><circle class="bn" cx="17" cy="30.5" r="2.3"/><circle class="bn" cx="21.5" cy="46" r="2.3"/><circle class="bn" cx="44" cy="18.5" r="2.3"/><circle class="bn" cx="47" cy="34" r="2.3"/><circle class="bn" cx="42.5" cy="48.5" r="2.3"/></g></svg></span></h1>
-      <p class="sub">an onchain ai, built to be proven.</p>
-      <p class="line">the weights live on starknet.<br>the model runs in your browser.</p><p class="line">one paper. one tiny brain.</p>
+      <p class="sub">the paper became the model.</p>
+      <p class="line">in 2018, a paper laid out a way to verify computation in a post-quantum world. we trained a model on all 83 pages and used STARKs to check its next byte.</p><p class="line">mainnet weights. four local proofs.</p>
       <div class="cta">
         <a class="btn primary" href="#tier-0">try the model <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
-        <a class="btn ghost" href="#paper"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> read the paper</a>
+        <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> see the proofs</a>
       </div>
       <div class="ca token-ca" role="group" aria-label="model registry address">
         <span class="ca-label"><a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a></span>
@@ -233,10 +234,10 @@
   <div class="wrap t0-grid">
     <div>
       <p class="eyebrow">tier 0 · mainnet</p>
-      <h2>the paper behind the brain.</h2>
-      <p class="lead">D-S learned to recite the 2018 STARK paper. start a passage and watch the model continue it, one byte at a time.</p>
+      <h2>write with D-S.</h2>
+      <p class="lead">start a sentence in English. D-S will continue it in orange, one byte at a time. try a line from the paper or type your own.</p>
       <ul class="facts">
-        <li><b>one paper.</b> try an opening from the paper or type your own. the model can repeat itself or invent text.</li>
+        <li><b>one paper.</b> D-S learned to recite the 2018 STARK paper. it can repeat itself or invent text, even when you ask a question.</li>
         <li><b>one page.</b> 836,736 bytes of weights inside an 848,518-byte container on Starknet.</li>
         <li><b>checked here.</b> the reader checks the Poseidon root, file hashes and five reference outputs.</li>
         <li><b>local generation.</b> your prompt stays in this browser. the root authenticates the model files. the four local proofs cover only the first byte after “th”.</li>
@@ -250,8 +251,12 @@
         <p class="rl"><span class="k">&gt; references</span><span class="v" id="checks">0 / 5</span></p>
         <hr>
         <label for="prompt" class="rl"><span class="k">&gt; prompt</span><span class="v">1–256 ASCII bytes</span></label>
-        <textarea id="prompt" rows="2" required maxlength="256" spellcheck="false" autocomplete="off">The AIR defines the transition</textarea>
+        <textarea id="prompt" placeholder="Start a sentence…" rows="2" required maxlength="256" spellcheck="false" autocomplete="off">The AIR defines the transition</textarea>
         <div class="rl"><button type="button" class="copy" id="example">next example</button><button type="submit" class="btn primary" id="generate" disabled>verify &amp; generate</button></div>
+        <div class="prompt-actions">
+          <button type="button" id="new-prompt">write my own</button>
+          <button type="button" id="more" hidden>continue text →</button>
+        </div>
         <p id="progress" role="status">initializing reader…</p>
         <output id="result" hidden><span id="prefix"></span><span id="continuation"></span></output>
       </form>
@@ -274,13 +279,35 @@
 <div class="wrap">
   <div class="reader" id="evidence">
     <p class="eyebrow">D-S · inference evidence</p>
-    <h2>th<span class="grad">e</span></h2>
-    <p>four Stwo proofs checked locally for one prediction. Sepolia aggregation and verification are pending.</p>
+    <h2>th → <span class="grad">e</span></h2>
+    <p>D-S scored 128 possible next bytes. “e” won with 7,399. Scarb verified four Stwo proofs locally, and our checker matched 768 intermediate values across the three boundaries. this covers just this prediction. Sepolia verification is pending.</p>
+    <div class="race">
+      <div><p class="eyebrow">next byte · top 5 of 128</p><div id="scores"></div>
+      <p id="score-status" role="status">recorded integer scores · replay to compare all 128</p></div>
+      <div class="postq"><p class="eyebrow">post-quantum ready · proof design</p>
+      <p>the 2018 paper builds computational integrity on hash functions. here, four STARKs let you check one prediction on your own machine.</p>
+      <p>this claim depends on cryptographic assumptions. it covers the proof design only. accounts, signatures and the rest of the network have their own security assumptions.</p>
+      <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">read the paper ↗</a></div>
+    </div>
     <div class="cta">
       <button type="submit" form="run" class="btn primary" id="replay">run “th”</button>
       <button type="button" class="btn ghost" id="bundle">check &amp; download proofs</button>
     </div>
     <p class="reader-note" id="bundle-status" role="status">the download checks SHA-256. to verify the STARKs, unzip and run <code>bash proof/verify.sh</code> with Python 3.12 and Scarb 2.22.0.</p>
+    <div class="proof-list">
+      <div><strong>01 · embeddings + block 0</strong><span>1,146,052 Cairo steps</span>
+      <button type="button" data-proof="0" data-start="784975" data-size="2121359" data-length="14325384">proof 0.json ↓</button>
+      <code title="SHA-256">277e88e293dbcd7d5c77a06b82840f10f348330bc8ac35b9fe13e60b2e212e06</code></div>
+      <div><strong>02 · block 1</strong><span>1,118,111 Cairo steps</span>
+      <button type="button" data-proof="1" data-start="2906383" data-size="2118007" data-length="14344420">proof 1.json ↓</button>
+      <code title="SHA-256">0b771fa32b9aa537d9b96172c80d6e4fd5ba8764050e25205fe6b91639a064d2</code></div>
+      <div><strong>03 · block 2</strong><span>1,115,018 Cairo steps</span>
+      <button type="button" data-proof="2" data-start="5024439" data-size="2121001" data-length="14383061">proof 2.json ↓</button>
+      <code title="SHA-256">a5f48b32c0ea125ed6e630072a51f497338cb67895dd40789699845a6fc533ae</code></div>
+      <div><strong>04 · block 3 + scores</strong><span>1,214,432 Cairo steps</span>
+      <button type="button" data-proof="3" data-start="7145489" data-size="2113370" data-length="14275252">proof 3.json ↓</button>
+      <code title="SHA-256">2550a38d8463279ee25f90d9a605e30e429a3c7cf8695a09f156c5e963f8f20b</code></div></div>
+    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>full verification kit ↓</a> · mainnet receipts on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
   </div>
   <details class="fold" id="method"><summary>how the proof works</summary><!-- pipeline steps -->
 <section class="section" id="pipeline-steps" tabindex="-1">
@@ -366,9 +393,13 @@
 <!-- tier ladder -->
 <section class="section ladder" id="tiers" tabindex="-1">
   <div class="wrap">
-    <p class="eyebrow">the roadmap</p>
-    <h2>how big can we go?</h2>
-    <p class="lead">from a tiny tier 0 prototype up to the biggest open models. tiers 1 to 6 are the candidates.</p>
+    <p class="eyebrow">next milestone · open for contributors</p>
+    <h2>from one byte to a conversation.</h2>
+    <p class="lead">help bring an open-weight chat model to Starknet. our first candidate is SmolLM2-135M-Instruct. the next experiment is to make a quantized version run on a phone and reproduce the same output from the same bytes.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/StarkDegenz/starknet-brain/blob/starknet-publish/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">build with us ↗</a>
+      <a class="btn ghost" href="https://github.com/StarkDegenz/starknet-brain/issues/new?title=Model%20proposal&amp;body=Model%20card%20URL%3A%0ALicense%3A%0AQuantized%20size%3A%0ABrowser%20test%3A%0A" target="_blank" rel="noopener noreferrer">propose a model ↗</a>
+    </div>
     <ol class="tiers" id="tier-list">
       <li class="tier dep">
         <span class="num">0</span>
@@ -434,7 +465,7 @@
         <a href="#top">back to top</a>
         <a href="#paper">paper</a>
         <a href="tier-0-record.json">archived record</a>
-        <a href="https://github.com/StarkDegenz/starknet-brain" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
     <p class="foot-line">built to be proven.</p>
