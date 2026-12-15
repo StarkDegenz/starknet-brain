@@ -27,6 +27,12 @@ We ran the [D-S contract](https://sepolia.voyager.online/contract/0x121dc6e0fd0c
 
 All 13 local contract tests passed. A separate Sepolia simulation confirmed that the contract rejects `check_result` without proof facts. The next step is to generate a recursive proof of this virtual execution and submit it for verification on Sepolia. The earlier [Tier 0 verification](https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61) covers a different model.
 
+## Historical Tier 0 verification kit
+
+[Verification guide](verification/tier-0/) · [Download the ZIP](https://raw.githubusercontent.com/StarkDegenz/starknet-brain/starknet-publish/verification/tier-0/Tier-0-Sepolia-verification-kit.zip)
+
+The historical Tier 0 model predicted **e** after **th**. The kit includes the Sepolia model weights, Cairo contracts, native recursive proof, independent verifier and a separate local Stwo proof. The guide distinguishes the public result from the 128 scores reproduced locally.
+
 ## Historical training notes
 
 The sections below describe the initial CPU benchmark. The [locked export](exports/ds-final/README.md) supersedes the early run status.
