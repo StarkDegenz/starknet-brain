@@ -1,0 +1,202 @@
+{
+  "network": "SN_SEPOLIA",
+  "contract": "0x04413ada53a14c9b832eb7e0d6fe88f1a30b700c4b46baf38f31cc2ada397e55",
+  "fact": "0x31b3535b4ff20b447308196a588f1049772426707b48c5a821650b5bae9aab0",
+  "is_verified": true,
+  "verification_record": [
+    96,
+    35,
+    2,
+    26,
+    1
+  ],
+  "fee_test_STRK": "47.640514093387664384",
+  "receipts": [
+    {
+      "index": 0,
+      "entrypoint": "start",
+      "transaction": "0x7d5a84dea132a1af191fdbed256116938930cf12f20f17b09fb9296af4099c1",
+      "block": 19695536,
+      "block_hash": "0x5e90f35447d894c2b5d2488201c870ce0abcb0040108253394bb234d02c5b18",
+      "status": "SUCCEEDED",
+      "fee_fri": "397594411614157184"
+    },
+    {
+      "index": 1,
+      "entrypoint": "step",
+      "transaction": "0x5b29caff72c6b3ae1fbc60ef7d03baa8d105c9cd43cacf97da79ac3c3a39265",
+      "block": 19695539,
+      "block_hash": "0x31a4296f6f5a4a51ee82854e70d5dbbb33b875edcaa3879a9e9af6d4439e37a",
+      "status": "SUCCEEDED",
+      "fee_fri": "662422052246771456"
+    },
+    {
+      "index": 2,
+      "entrypoint": "step",
+      "transaction": "0x12de21352df961bf0dd62b40a8099ab8b429b7dda3668e52c4edbabaf9982e",
+      "block": 19695541,
+      "block_hash": "0x266868c87498404eb75090cdcd7824f91de56de96c35599fd5f84dac2c539b",
+      "status": "SUCCEEDED",
+      "fee_fri": "5279594009215187456"
+    },
+    {
+      "index": 3,
+      "entrypoint": "step",
+      "transaction": "0xc70e9a41df04e524ef681bcca01ecb62e3584aa571cc43a543bc9f87b461da",
+      "block": 19695544,
+      "block_hash": "0x6398e0cd2acd8552d1f8c676da23d0014b083a23fd775bb88afd23dbf91d63d",
+      "status": "SUCCEEDED",
+      "fee_fri": "439977624215728384"
+    },
+    {
+      "index": 4,
+      "entrypoint": "step",
+      "transaction": "0x6788ce69465c9d8e673baa2a276ae6928c5c40e6a5a2f6cfd1c89c879956955",
+      "block": 19695546,
+      "block_hash": "0x2067e75b96814b508697fdbd485590d75d4bfe46c60dad2131f7b78207f614c",
+      "status": "SUCCEEDED",
+      "fee_fri": "13263242090645264384"
+    },
+    {
+      "index": 5,
+      "entrypoint": "step",
+      "transaction": "0x7577acd2c80d1f892fb41d1ce14d73d6e70d9e9dbd509bde6b3e9fb6e829b49",
+      "block": 19695549,
+      "block_hash": "0x729ba8d7c333fa613ecd6f0fa19f78bab04549346f4871c7ca3f1f5cf45db2f",
+      "status": "SUCCEEDED",
+      "fee_fri": "1355213258960464384"
+    },
+    {
+      "index": 6,
+      "entrypoint": "step",
+      "transaction": "0x3397775d0462ccef76aeffea985b2441848946b851c59a6bf029da8d8b93f5e",
+      "block": 19695551,
+      "block_hash": "0x5b3d6de27289f544913cb637c73a8bd90eae7877aa8bd6ef04602bdc28e436f",
+      "status": "SUCCEEDED",
+      "fee_fri": "1355213258960464384"
+    },
+    {
+      "index": 7,
+      "entrypoint": "step",
+      "transaction": "0x64e96d26460af632b0f4cacb45da88a2e0324328a3270cf2597a46c4a1382af",
+      "block": 19695554,
+      "block_hash": "0x3c2e03c9dffb9affbe310b9d55f0a951b21d97ad67dee61efec2b209b93c985",
+      "status": "SUCCEEDED",
+      "fee_fri": "1355213258960464384"
+    },
+    {
+      "index": 8,
+      "entrypoint": "step",
+      "transaction": "0x3369750c707dd67cd0bf0a2a3e267a57783a34476b8377bafaf7bc5304f76df",
+      "block": 19695557,
+      "block_hash": "0x27b33262f946cb25d55f960cc7188caa1e430d4ee26ef7dde1ef3b39e38da02",
+      "status": "SUCCEEDED",
+      "fee_fri": "1355213258976317184"
+    },
+    {
+      "index": 9,
+      "entrypoint": "step",
+      "transaction": "0x6d14295f525593fb7e44683fd086b66c903bcf4674510bb47979346eca9913c",
+      "block": 19695559,
+      "block_hash": "0x375380fb88cca0e111d493dcba638360d7733ad20ef072ab2ac54291ba1f736",
+      "status": "SUCCEEDED",
+      "fee_fri": "3583766864302941184"
+    },
+    {
+      "index": 10,
+      "entrypoint": "step",
+      "transaction": "0x6c94f2cae87f62195362f6f4b2a1190657405dcd28dec9ab08afa4bb2a2e12c",
+      "block": 19695562,
+      "block_hash": "0x442c0d776453b3eac8d8580fab4e6960f346d2c9e92094e1b459b3c549ef849",
+      "status": "SUCCEEDED",
+      "fee_fri": "3417497720729440000"
+    },
+    {
+      "index": 11,
+      "entrypoint": "step",
+      "transaction": "0x3220375075d4e6258fbe81c66ac3985a7e5779a9ca487f190aaca37b9f902dc",
+      "block": 19695564,
+      "block_hash": "0x5a59d931a85a8dfe801bddd06336bf08ff0015f8b0fcec8a789c81d21e48ad4",
+      "status": "SUCCEEDED",
+      "fee_fri": "3178242981849600000"
+    },
+    {
+      "index": 12,
+      "entrypoint": "step",
+      "transaction": "0x7f57304f8162afd07672f7a1f28b8a108284cc274d3eeaf06d05461ffcaec9b",
+      "block": 19695566,
+      "block_hash": "0x3c53bc076bb38f601f0d6157be4bb16bf32a159d3de2d8f0d522342571ad0c4",
+      "status": "SUCCEEDED",
+      "fee_fri": "3005042071749760000"
+    },
+    {
+      "index": 13,
+      "entrypoint": "step",
+      "transaction": "0x44068b166a61a22967dd1b8ba3004c1e3e7c9b9e8185f1f66678095970b506e",
+      "block": 19695569,
+      "block_hash": "0x3112d061a55087e9ea1802d5b5ddf79e8d5ba6486e3542a9138bd2e18812968",
+      "status": "SUCCEEDED",
+      "fee_fri": "2752576567105993728"
+    },
+    {
+      "index": 14,
+      "entrypoint": "step",
+      "transaction": "0x35a15ed20b5e1f2c38c271c80bb3ec794bc26b211956b0b08f8c3b87a717e2d",
+      "block": 19695571,
+      "block_hash": "0x6a1708c6078a10bb662f03829db49cb6c5d1e797d22aaa029d0abd7950cab30",
+      "status": "SUCCEEDED",
+      "fee_fri": "2579375657006153728"
+    },
+    {
+      "index": 15,
+      "entrypoint": "step",
+      "transaction": "0x382c0aace78db930c7464ca373114509527315038f74fde9369dde71ca78ec",
+      "block": 19695573,
+      "block_hash": "0x5aee577dcfade84072975616a9912fc4cca029b6c634d23e3b014da419897eb",
+      "status": "SUCCEEDED",
+      "fee_fri": "2156705754785481728"
+    },
+    {
+      "index": 16,
+      "entrypoint": "step",
+      "transaction": "0x52a41c55bfb65f727901b3abb9ff5659eeb66af013550dc5ee0d64fc6287237",
+      "block": 19695575,
+      "block_hash": "0x51c3d8a710d032142bcc9e0f01644581d9244627bfc1c1453fb692d61a8e637",
+      "status": "SUCCEEDED",
+      "fee_fri": "1045067996857897728"
+    },
+    {
+      "index": 17,
+      "entrypoint": "step",
+      "transaction": "0x33fbac749930415d8e4bf30bb620e54149074e010203fa90ed53374e594389e",
+      "block": 19695577,
+      "block_hash": "0x5e3fcdb83c8ce40b7d77c8fe3ee4c9541ce3333aeec4dd0bc9f6f24a01215ff",
+      "status": "SUCCEEDED",
+      "fee_fri": "245216744417949184"
+    },
+    {
+      "index": 18,
+      "entrypoint": "step",
+      "transaction": "0x4c88bc25caf5461a51af0cd2e1163a92dad240f0d7df8cb3c91e8d0fddffef2",
+      "block": 19695580,
+      "block_hash": "0x738f644c31c7097c3a7e97bec367c8375439847748af509d706b20206114189",
+      "status": "SUCCEEDED",
+      "fee_fri": "213338510787627904",
+      "event": {
+        "data": [
+          "0x60",
+          "0x23",
+          "0x2",
+          "0x1a",
+          "0x1"
+        ],
+        "from_address": "0x4413ada53a14c9b832eb7e0d6fe88f1a30b700c4b46baf38f31cc2ada397e55",
+        "keys": [
+          "0x21b498a3d76b147fd095b60bbe6bbc014f2890642d9bd64cef63f8ff5bf3fab",
+          "0x31b3535b4ff20b447308196a588f1049772426707b48c5a821650b5bae9aab0",
+          "0x76e5dd4507b8dd987c2755dd430984f2f1ee56568cad754d640beef298a2767"
+        ]
+      }
+    }
+  ]
+}

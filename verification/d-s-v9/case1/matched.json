@@ -1,0 +1,224 @@
+{
+  "block": {
+    "block_hash": "0x5012439d45382b061fb2fa4e3de4005bc2ffab8d4986488dd705cae794f76f0",
+    "block_number": 19694563
+  },
+  "network": "SN_SEPOLIA",
+  "class_hash": "0x6024cec2a64f314f1249db154f7cb7440e83bdfb77e8f3c2b2b873be69e24f",
+  "contract": "0x04413ada53a14c9b832eb7e0d6fe88f1a30b700c4b46baf38f31cc2ada397e55",
+  "fact": "0x28a38443b327dfe99efe50738c63c4bb264f454883f4b0672e4ec13cd4fb89e",
+  "fees": [
+    {
+      "l1_data_gas_consumed": "0x180",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x1381f20",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x5aa9bb9b1c6e500",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x205ae40",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x965f58778408400",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x10328880",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x4b475146d672b500",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x156f800",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x639f9004d036300",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x28b06d00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0xbd1b1a6ba18dd700",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x4235b00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x133b6eb7b31b4f00",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x4235b00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x133b6eb7b31b4f00",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x4235b00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x133b6eb7b31b4f00",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x4235b00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x133b6eb7b31b4f00",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0xaf91780",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x32ff75df2be0d100",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0xa771c80",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x30a35dde426f8500",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x9bb3240",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x2d3a048ad03f1400",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x9328d00",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x2abef29ddb9a5700",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x86cdec0",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x2728365b76125600",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x7b4ea40",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x23d1448240ecf400",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x69ab180",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x1eb19f249b267900",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0x305cdc0",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0xe0c4f4ba455f200",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x100",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0xc02100",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x37ceef4b3db2700",
+      "unit": "FRI"
+    },
+    {
+      "l1_data_gas_consumed": "0x2e0",
+      "l1_data_gas_price": "0xf65b883",
+      "l1_gas_consumed": "0x0",
+      "l1_gas_price": "0x1d25e61a6473",
+      "l2_gas_consumed": "0xa4f650",
+      "l2_gas_price": "0x4a5c75e24",
+      "overall_fee": "0x2feaca5f6467be0",
+      "unit": "FRI"
+    }
+  ],
+  "event": [
+    {
+      "data": [
+        "0x60",
+        "0x23",
+        "0x2",
+        "0x1a",
+        "0x1"
+      ],
+      "keys": [
+        "0x21b498a3d76b147fd095b60bbe6bbc014f2890642d9bd64cef63f8ff5bf3fab",
+        "0x28a38443b327dfe99efe50738c63c4bb264f454883f4b0672e4ec13cd4fb89e",
+        "0x139bebb306580dd2581d04970e8fe137f009e7da84e495a6f6e53c81db8549c"
+      ],
+      "order": 0
+    }
+  ],
+  "estimated_STRK": "48.740629873155878112",
+  "flags": [
+    "SKIP_VALIDATE",
+    "SKIP_FEE_CHARGE"
+  ]
+}

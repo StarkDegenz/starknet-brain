@@ -1,0 +1,71 @@
+[
+  {
+    "case": "baseline",
+    "inputs": 8,
+    "outputs": 16,
+    "calls": 18,
+    "calldata": 40173,
+    "gas": 4706296560,
+    "fee": "93.943213350781548256",
+    "block": {
+      "block_hash": "0x5012439d45382b061fb2fa4e3de4005bc2ffab8d4986488dd705cae794f76f0",
+      "block_number": 19694563
+    },
+    "record": [
+      96,
+      70,
+      1,
+      26,
+      1
+    ],
+    "fact": "0xdaffed00f09aaf721f53e8759d4ae9b6836d1d24ca5ad19154913b3d1cbc35"
+  },
+  {
+    "case": "case1",
+    "inputs": 8,
+    "outputs": 16,
+    "calls": 19,
+    "calldata": 28547,
+    "gas": 2441771440,
+    "fee": "48.740629873155878112",
+    "block": {
+      "block_hash": "0x5012439d45382b061fb2fa4e3de4005bc2ffab8d4986488dd705cae794f76f0",
+      "block_number": 19694563
+    },
+    "record": [
+      96,
+      35,
+      2,
+      26,
+      1
+    ],
+    "fact": "0x28a38443b327dfe99efe50738c63c4bb264f454883f4b0672e4ec13cd4fb89e",
+    "gas_saving_pct": 48.1169,
+    "fee_saving_pct": 48.1169,
+    "calldata_saving_pct": 28.9398
+  },
+  {
+    "case": "case0",
+    "inputs": 8,
+    "outputs": 32,
+    "calls": 19,
+    "calldata": 28649,
+    "gas": 2451053680,
+    "fee": "48.925914295645835232",
+    "block": {
+      "block_hash": "0x5012439d45382b061fb2fa4e3de4005bc2ffab8d4986488dd705cae794f76f0",
+      "block_number": 19694563
+    },
+    "record": [
+      96,
+      35,
+      2,
+      26,
+      1
+    ],
+    "fact": "0x31b3535b4ff20b447308196a588f1049772426707b48c5a821650b5bae9aab0",
+    "gas_saving_pct": 47.9197,
+    "fee_saving_pct": 47.9197,
+    "calldata_saving_pct": 28.6859
+  }
+]

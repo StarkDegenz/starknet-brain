@@ -10,6 +10,21 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
+## V9 · 40-character inference verified on Starknet Sepolia
+
+[Verification guide and 38 receipts](verification/d-s-v9/) · [Download V9 with both proofs](verification/d-s-v9/DS-Native-AIR-v9.zip)
+
+Starknet Sepolia verified two D-S proofs using the same circuit. V9 supports up to 40 ASCII characters across the prompt and continuation, up from 24 in [V8](verification/d-s-v8/). All 38 transactions succeeded for 95.100697 test STRK. The model weights are on Starknet Mainnet.
+
+| Input + output | Prompt | Continuation | Final transaction | Test STRK |
+|---|---|---|---|---:|
+| 8 + 32 | `Scalable` | ` Transparent ARgument of Knowled` | [Block 19,695,580](https://sepolia.voyager.online/tx/0x4c88bc25caf5461a51af0cd2e1163a92dad240f0d7df8cb3c91e8d0fddffef2) | 47.640514 |
+| 8 + 16 | `Scalable` | ` Transparent ARg` | [Block 19,695,635](https://sepolia.voyager.online/tx/0xe39c520b48f1bdcdc5886623ce85de957ff9dd85e6307738a1c5a2460659ef) | 47.460182 |
+
+Both outputs start with a space. The second is the prefix of the first. These tests use one prompt with two requested output lengths.
+
+**Simulated comparison.** At Sepolia block 19,694,563 the same 8 + 16 task cost an estimated 93.94 test STRK with V8 and 48.74 with V9, a 48.12% reduction. The 8 + 32 estimate was 48.93. See the [matched simulations](verification/d-s-v9/costs.json). The table above reports actual fees. V9 uses 19 calls per proof and more off-chain memory. Independent review remains open.
+
 ## V8 · Variable-length inference verified on Starknet Sepolia
 
 [Verification guide and 54 receipts](verification/d-s-v8/) · [Download V8 with all three proofs](verification/d-s-v8/DS-Native-AIR-v8.zip)
