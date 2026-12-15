@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>starknet brain · D-S model and proof records</title>
-<meta name="description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
+<meta name="description" content="Run D-S in your browser with weights published on Starknet mainnet. See how Starknet Sepolia verified a STARK proof of the next byte after “th”.">
 <meta name="theme-color" content="#1c1b1d">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="starknet brain">
-<meta property="og:description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
+<meta property="og:description" content="Run D-S in your browser with weights published on Starknet mainnet. See how Starknet Sepolia verified a STARK proof of the next byte after “th”.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starkdegenz.github.io/starknet-brain/">
 <meta property="og:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Starknet Brain · D-S and its STARK proofs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="starknet brain">
-<meta name="twitter:description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
+<meta name="twitter:description" content="Run D-S in your browser with weights published on Starknet mainnet. See how Starknet Sepolia verified a STARK proof of the next byte after “th”.">
 <meta name="twitter:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -54,7 +54,7 @@
   <div class="field" aria-hidden="true"><div class="fringes"><i></i><i></i></div></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow progress"><span>mainnet weights</span>4 local proofs</p>
+      <p class="eyebrow progress"><span>mainnet weights</span>Sepolia verified</p>
       <h1><span>starknet</span> <span class="grad">brain</span><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="bmk" x1="6" y1="10" x2="58" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b98aff"/><stop offset=".62" stop-color="#ff8f4a"/><stop offset="1" stop-color="#ffd3a1"/></linearGradient></defs>
 <g fill="none" stroke="url(#bmk)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M31 11.5C27 7 18.5 8 16.5 14C10.5 14.5 7 20 8.5 25.5C4.5 29.5 5 37 10 39.5C9.5 46 15 51.5 21.5 50C24 54.5 29.5 55.5 31 52Z"/>
@@ -63,7 +63,7 @@
 </g>
 <g fill="url(#bmk)"><circle class="bn" cx="20" cy="23.5" r="2.3"/><circle class="bn" cx="17" cy="30.5" r="2.3"/><circle class="bn" cx="21.5" cy="46" r="2.3"/><circle class="bn" cx="44" cy="18.5" r="2.3"/><circle class="bn" cx="47" cy="34" r="2.3"/><circle class="bn" cx="42.5" cy="48.5" r="2.3"/></g></svg></span></h1>
       <p class="sub">the paper became the model.</p>
-      <p class="line">We trained D-S on the 2018 STARK paper. Its weights are on Starknet. It runs in your browser.</p>
+      <p class="line">We trained D-S on the 2018 STARK paper. Run it in your browser and check the proof of “th” → “e” on Starknet Sepolia.</p>
       <div class="cta">
         <a class="btn primary" href="#tier-0">try D-S <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
         <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> view proofs</a>
@@ -216,7 +216,7 @@
           <div class="step-detail" id="step-0" aria-hidden="true"><strong>two input bytes</strong><p>the prompt “th” is two ASCII bytes. “t” is 116, “h” is 104.</p></div>
           <div class="step-detail" id="step-1" aria-hidden="true"><strong>one prediction</strong><p>four D-S blocks score 128 next bytes. “e” wins with 7,399.</p></div>
           <div class="step-detail" id="step-2" aria-hidden="true"><strong>a proof of the run</strong><p>Stwo proves four stages. the checker matches 768 values across the three boundaries.</p></div>
-          <div class="step-detail" id="step-3" aria-hidden="false"><strong>four local checks passed</strong><p>Scarb verified “th” → “e” for D-S locally. this covers just the next byte.</p></div>
+          <div class="step-detail" id="step-3" aria-hidden="false"><strong>verified on Sepolia</strong><p>Starknet Sepolia verified a recursive STARK proof of “th” → “e” for D-S.</p></div>
         </div>
         <div class="trace-info"><span>recorded prediction</span><a href="#method">how it works <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </figcaption>
@@ -283,12 +283,12 @@
 <div class="wrap">
   <section class="reader" id="evidence" tabindex="-1">
     <div class="race"><div>
-    <p class="eyebrow">one prediction · four local proofs</p>
+    <p class="eyebrow">one prediction · verified on Sepolia</p>
     <h2>th → <em>e</em></h2>
     <p>D-S picked “e” from 128 possible next bytes. Four local Stwo proofs cover this prediction only.</p>
     <div class="cta">
       <button type="button" class="btn primary" id="replay" disabled>replay “th”</button>
-      <button type="button" class="btn ghost" id="bundle">proof kit · 9.3 MB ↓</button>
+      <button type="button" class="btn ghost" id="bundle">local proofs · 9.3 MB ↓</button>
     </div></div>
     <div><p class="eyebrow">top 5 · recorded scores</p><div id="scores"></div>
       <p id="score-status" role="status">Replay to compare all 128 scores locally.</p>
@@ -297,13 +297,13 @@
     <div class="chain-state" id="network-status">
   <p class="eyebrow">D-S · network status</p>
   <div class="chain-row"><b>Mainnet</b><span>Weights published</span><div><a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></div></div>
-  <div class="chain-row"><b>Sepolia</b><span>Contract deployed · <strong>prediction verification pending</strong></span><div><a href="https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b" target="_blank" rel="noopener noreferrer">contract ↗</a></div></div>
+  <div class="chain-row"><b>Sepolia</b><span><strong>“th” → “e” verified</strong> · block 19,684,617</span><div><a href="https://sepolia.voyager.online/tx/0x4b08e473fa71c12d7f1fe32ddfb91fef8302f28775de0fde0cf2fac61e1941c" target="_blank" rel="noopener noreferrer">transaction ↗</a><a href="https://raw.githubusercontent.com/StarkDegenz/starknet-brain/72c9790704ab9e0745bdee67a5f4db8e1d6aa20d/verification/d-s/DS-PROOF2-Sepolia.zip" target="_blank" rel="noopener noreferrer">proof kit ↓</a><a href="https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b" target="_blank" rel="noopener noreferrer">contract ↗</a></div></div>
 </div>
 <details class="model-files" id="sepolia"><summary>Sepolia tests &amp; transaction records</summary>
   <div class="chain-notes">
   <p>The D-S class was <a href="https://sepolia.voyager.online/tx/0x4f9823e96c0ca18f4e30dd7a8af1dd49c2bff7ef66a79f727df3e1006e61651" target="_blank" rel="noopener noreferrer">declared at block 19,682,568 ↗</a> and the contract was <a href="https://sepolia.voyager.online/tx/0x5baf57ecdbd7b19911163d99e383927cc97249b4725f78392fd128dd0bb800c" target="_blank" rel="noopener noreferrer">deployed at block 19,682,571 ↗</a>.</p>
   <p><b>Local run.</b> Using Sepolia state at block 19,682,765, the Starknet virtual OS ran 6,477,369 Cairo steps. “e” scored 7,399. The Poseidon commitment to all 128 scores matched the reference.</p>
-  <p>All 13 local contract tests passed. A Sepolia simulation rejected a result without proof facts. The next step is to generate and submit the recursive proof. <a href="https://github.com/StarkDegenz/starknet-brain/tree/7f6679ca782982a3de89248ce145aa09b75c0b0a#d-s-on-starknet-sepolia" target="_blank" rel="noopener noreferrer">D-S report ↗</a></p>
+  <p>All 13 local contract tests passed. A Sepolia simulation rejected a result without proof facts. At block 19,684,617, <code>check_result</code> returned true for a recursive proof of this virtual run. The proof commits to all 128 scores. We matched the weights to the mainnet files off-chain. <a href="https://github.com/StarkDegenz/starknet-brain/tree/72c9790704ab9e0745bdee67a5f4db8e1d6aa20d/verification/d-s" target="_blank" rel="noopener noreferrer">verification guide ↗</a></p>
   <p><b>Earlier Tier 0 model.</b> A different model also predicted “e” after “th”. Its <a href="https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61" target="_blank" rel="noopener noreferrer">Sepolia verification at block 19,682,327 ↗</a> applies only to that prototype. <a href="https://github.com/StarkDegenz/starknet-brain/tree/7f6679ca782982a3de89248ce145aa09b75c0b0a/verification/tier-0" target="_blank" rel="noopener noreferrer">archived verification kit ↗</a></p>
   </div>
 </details>
@@ -322,7 +322,7 @@
       <div><strong>04 · block 3 + scores</strong><span>1,214,432 Cairo steps</span>
       <button type="button" data-proof="3" data-start="7145489" data-size="2113370" data-length="14275252">proof 3.json ↓</button>
       <code title="SHA-256">2550a38d8463279ee25f90d9a605e30e429a3c7cf8695a09f156c5e963f8f20b</code></div></div>
-    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>full verification kit ↓</a> · model publication on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
+    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>four local proofs ↓</a> · model publication on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
     </details>
   </section>
   <details class="fold" id="method"><summary>how the proof works</summary><!-- pipeline steps -->
@@ -365,7 +365,7 @@
         <div><dt>prover</dt><dd>Stwo · Circle STARKs over M31</dd></div>
         <div><dt>proof file</dt><dd>57,328,117 bytes · four JSON files</dd></div>
         <div><dt>local check</dt><dd>Scarb 2.22.0 · four proofs accepted</dd></div>
-        <div><dt>onchain status</dt><dd><span class="chip dep">mainnet weights · local proofs · Sepolia verification pending</span></dd></div>
+        <div><dt>onchain status</dt><dd><span class="chip dep">mainnet weights · Sepolia proof verified</span></dd></div>
       </dl>
     </div>
   </div>
