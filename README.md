@@ -16,16 +16,21 @@ Anyone can fetch the weights from Starknet mainnet, check their integrity and ru
 
 ## D-S on Starknet Sepolia
 
-**Contract deployed. Verification of the D-S prediction on Sepolia is still pending.**
+**Starknet Sepolia verified a recursive STARK proof of the D-S prediction `th` → `e`.** The contract returned `true` at block 19,684,617.
+
+[Verification guide](verification/d-s/) · [Download the D-S proof and verifier](https://raw.githubusercontent.com/StarkDegenz/starknet-brain/starknet-publish/verification/d-s/DS-PROOF2-Sepolia.zip)
 
 | Public record | Sepolia block | Result |
 | --- | ---: | --- |
 | [Class declaration](https://sepolia.voyager.online/tx/0x4f9823e96c0ca18f4e30dd7a8af1dd49c2bff7ef66a79f727df3e1006e61651) | 19,682,568 | Succeeded |
 | [Contract deployment](https://sepolia.voyager.online/tx/0x5baf57ecdbd7b19911163d99e383927cc97249b4725f78392fd128dd0bb800c) | 19,682,571 | Succeeded |
+| [PROOF2 verification](https://sepolia.voyager.online/tx/0x4b08e473fa71c12d7f1fe32ddfb91fef8302f28775de0fde0cf2fac61e1941c) | 19,684,617 | Succeeded |
 
 We ran the [D-S contract](https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b) locally in the Starknet virtual OS using Sepolia state at block 19,682,765. Given **th**, D-S predicted **e** with the highest of 128 scores (7,399). The run took 6,477,369 Cairo steps. The Poseidon commitment to all 128 scores matched the local reference.
 
-All 13 local contract tests passed. A separate Sepolia simulation confirmed that the contract rejects `check_result` without proof facts. The next step is to generate a recursive proof of this virtual execution and submit it for verification on Sepolia. The earlier [Tier 0 verification](https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61) covers a different model.
+All 13 local contract tests passed. A separate Sepolia simulation confirmed that the contract rejects `check_result` without proof facts.
+
+The public result binds the winning byte, its score and a Poseidon commitment to all 128 scores. We checked the link to the mainnet model files off-chain. The proof covers this one virtual execution on Sepolia. The four original Stwo proofs remain separate local artifacts. The earlier [Tier 0 verification](https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61) covers a different model.
 
 ## Historical Tier 0 verification kit
 
