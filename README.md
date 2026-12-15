@@ -10,6 +10,14 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
+## V6 · 16 characters verified on Starknet Sepolia
+
+[Final transaction](https://sepolia.voyager.online/tx/0x466c97f5aae0171df971180da7d9f1900934e861d5a954b45786bfbc84e8480) · [Verification guide and 18 receipts](verification/d-s-v6/) · [Download V6](verification/d-s-v6/DS-Native-AIR-v6.zip)
+
+Given `Scalable, transparent, and post-quantum`, D-S generated ` secure ZK solut` (including the leading space). A single Stwo circuit checks all 16 greedy choices, connecting the text, fixed model coefficients and attention cache across 54 positions. The browser decoder and Python reference each matched all 6,912 scores.
+
+The Sepolia verifier registered the fact at block 19,690,969. All 18 transactions succeeded for a total of 91.177633 test STRK. This circuit is specific to the pinned D-S export, prompt and claimed output. Check its identifier against the model files. The contract does not fetch mainnet weights or verify arbitrary browser sessions.
+
 ## V5 · one recursive proof verified on Starknet Sepolia
 
 [Final transaction](https://sepolia.voyager.online/tx/0x3dec7b6dd480e0b25fd348d5a83497d3bfebcea835a54d324609c6e0a9eb3c3) · [18 receipts and verification guide](verification/d-s-v5/) · [Download V5](verification/d-s-v5/DS-Native-AIR-v5.zip) · [V4 benchmark](verification/d-s-native/)
