@@ -138,20 +138,22 @@ prompt.oninput()
 const checksum = 'a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f'
 const bundle = el('bundle')
 const note = el('bundle-status')
-const instructions = 'SHA-256 matched. Open “verify locally” for the proof checks.'
+const sepoliaKit = el('sepolia-kit')
+const sepoliaChecksum = '7adca6074f31cd18f9526f5625cc82c4a4b2661c806778ec9323aa4cdf8c0f56'
 const files = [...document.querySelectorAll('[data-proof]')]
 async function hashOf(bytes) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
   return Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')
 }
-async function download(file) {
-  for (const b of [bundle,...files]) b.disabled = true
+async function download(file, sepolia = false) {
+  const name = sepolia ? 'DS-PROOF2-Sepolia.zip' : 'DS-Stwo.zip'
+  for (const b of [bundle,sepoliaKit,...files]) b.disabled = true
   note.textContent = 'checking the proof archive…'
   try {
-    const response = await fetch('./DS-Stwo.zip', {cache:'no-store'})
+    const response = await fetch('./' + name, {cache:'no-store'})
     if (!response.ok) throw Error()
     let bytes = await response.arrayBuffer()
-    if (await hashOf(bytes) !== checksum) throw Error()
+    if (await hashOf(bytes) !== (sepolia ? sepoliaChecksum : checksum)) throw Error()
     if (file) {
       // Offsets are for this SHA-pinned ZIP only. Never inflate an untrusted archive.
       const {start,size,length} = file.dataset
@@ -161,14 +163,15 @@ async function download(file) {
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([bytes], {type:file?'application/json':'application/zip'}))
-    link.download = file ? file.dataset.proof + '.json' : 'DS-Stwo.zip'
+    link.download = file ? file.dataset.proof + '.json' : name
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 60000)
-    note.textContent = link.download + ' · ' + instructions
+    note.textContent = link.download + ' · SHA-256 matched. This checks file integrity only.'
   } catch {
     note.textContent = 'download blocked. check your connection or try the full archive over HTTPS.'
-  } finally { for (const b of [bundle,...files]) b.disabled = false }
+  } finally { for (const b of [bundle,sepoliaKit,...files]) b.disabled = false }
 }
+sepoliaKit.onclick = () => download(null, true)
 bundle.onclick = () => download()
 for (const file of files) file.onclick = () => download(file)
 
