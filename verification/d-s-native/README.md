@@ -16,4 +16,4 @@ Check the archive digest above. Extract it to a new directory. Inside that direc
 
 ## V5 follow-up
 
-[The V5 report](../d-s-v5/) records byte-for-byte reconstruction, aggregation and the Sepolia simulation. The remaining research question is how to enforce the complete model-to-output mapping inside the proof for arbitrary prompts. Publishing weights on mainnet and checking these fixed commitments are separate claims.
+[The V5 report](../d-s-v5/) records byte-for-byte reconstruction, aggregation, simulation and registration on Sepolia. The remaining research question is how to enforce the complete model-to-output mapping inside the proof for arbitrary prompts. Publishing weights on mainnet and checking these fixed commitments are separate claims.

@@ -10,13 +10,13 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
-## V5 · 54 proofs aggregated into one
+## V5 · one recursive proof verified on Starknet Sepolia
 
-[Verification guide and evidence](verification/d-s-v5/) · [Download V5](verification/d-s-v5/DS-Native-AIR-v5.zip) · [V4 benchmark](verification/d-s-native/)
+[Final transaction](https://sepolia.voyager.online/tx/0x3dec7b6dd480e0b25fd348d5a83497d3bfebcea835a54d324609c6e0a9eb3c3) · [18 receipts and verification guide](verification/d-s-v5/) · [Download V5](verification/d-s-v5/DS-Native-AIR-v5.zip) · [V4 benchmark](verification/d-s-native/)
 
-D-S generated ` secure ZK solut` after `Scalable, transparent, and post-quantum`. One recursive STARK aggregates the 54 arithmetic proofs in order. The Cairo verifier accepted the root locally. All 18 calls passed in a **Sepolia simulation** at block 19,690,219, with an estimated cost of 46.44 test STRK. No V5 transaction receipt is claimed here.
+D-S generated ` secure ZK solut` after `Scalable, transparent, and post-quantum`. One STARK aggregates 54 arithmetic proofs in order. At block 19,690,398 the Sepolia contract registered the fact and returned true for `is_verified`. The 18 calls cost 46.464187 test STRK in total.
 
-The aggregate binds the public trace commitments. The V4 reconstruction still maps them to the model, text and attention cache off-chain. Making those links independently verifiable for arbitrary inputs is the next research goal. The historical Sepolia transactions below cover individual predictions.
+The root binds the ordered trace commitments for this run. The V4 reconstruction still maps them to the model, text and attention cache off-chain. Making those links independently verifiable for arbitrary inputs is the next research goal. The historical Sepolia transactions below cover individual predictions.
 
 ## Local STARKs for one byte
 
