@@ -10,6 +10,20 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
+## V8 · Variable-length inference verified on Starknet Sepolia
+
+[Verification guide and 54 receipts](verification/d-s-v8/) · [Download V8 with all three proofs](verification/d-s-v8/DS-Native-AIR-v8.zip)
+
+One Stwo circuit checked three D-S continuations with different input and output lengths. Each prompt and output must be nonempty and fit within 24 ASCII characters combined. All 54 transactions succeeded for 278.216808 test STRK. The model weights are on mainnet. The three inference proofs were verified on Sepolia.
+
+| Input + output | Prompt | Continuation | Final transaction | Test STRK |
+|---|---|---|---|---:|
+| 1 + 1 | `T` | `h` | [Block 19,694,678](https://sepolia.voyager.online/tx/0x6e7084036100464941dceea8a96750dcd6c13840cebdf0724b00e5e6922cc68) | 92.330472 |
+| 8 + 16 | `Scalable` | ` Transparent ARg` | [Block 19,694,734](https://sepolia.voyager.online/tx/0x2ea3f044a3bee2059f776ded88535c554bc93d1a003afc3a8d006996fa9f080) | 93.967652 |
+| 14 + 6 | `Zero knowledge` | ` extra` | [Block 19,694,782](https://sepolia.voyager.online/tx/0x3006ee28e46e35970648a521a2c890382d91e9d99b84430aa416b29183d0570) | 91.918684 |
+
+The second and third continuations start with a space. Both decoders matched all 2,944 scores for the 23 predicted characters. Local checks rejected 43 invalid cases. The encoding test covered all 276 valid length pairs. Only the three rows above were verified on Sepolia. The circuit checks a requested output length and does not prove when generation should stop. Independent review remains open.
+
 ## V7 · Three prompts, one Stwo circuit on Starknet Sepolia
 
 [Verification guide and 54 receipts](verification/d-s-v7/) · [Download V7 with all three proofs](verification/d-s-v7/DS-Native-AIR-v7.zip)
