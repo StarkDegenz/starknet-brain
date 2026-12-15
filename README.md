@@ -10,6 +10,20 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
+## V7 · Three prompts, one Stwo circuit on Starknet Sepolia
+
+[Verification guide and 54 receipts](verification/d-s-v7/) · [Download V7 with all three proofs](verification/d-s-v7/DS-Native-AIR-v7.zip)
+
+D-S generated 16 characters for each of three eight-character ASCII prompts. The same circuit verified each continuation in a separate proof. All 54 transactions succeeded for 277.621225 test STRK. The model weights are on mainnet. The three inference proofs were verified on Sepolia.
+
+| Prompt | Continuation | Final transaction | Test STRK |
+|---|---|---|---:|
+| `Scalable` | ` Transparent ARg` | [Block 19,694,082](https://sepolia.voyager.online/tx/0x14b3c70a08f3e0e82f86fd9f5bf748fee660e696d595b7ee7d1c6a8f7aff317) | 92.281671 |
+| `Abstract` | `ion (i) in Figur` | [Block 19,694,166](https://sepolia.voyager.online/tx/0x6ae63686d632bb0be5e0627da7ccc7bcf1c84e4517e6a783fd30ec3b89fcb97) | 92.368656 |
+| `Security` | ` (CI) statements` | [Block 19,694,210](https://sepolia.voyager.online/tx/0x34baebd6aa70fd4b1d8d2931e731328cdd219320ed57efeea060bf292372ba4) | 92.970897 |
+
+The first and third continuations start with a space. The browser decoder and NumPy reference each matched all 8,832 scores. All 27 tampering tests failed as expected. The circuit uses fixed input and output lengths. These results cover the three examples above. Independent review remains open.
+
 ## V6 · 16 characters verified on Starknet Sepolia
 
 [Final transaction](https://sepolia.voyager.online/tx/0x466c97f5aae0171df971180da7d9f1900934e861d5a954b45786bfbc84e8480) · [Verification guide and 18 receipts](verification/d-s-v6/) · [Download V6](verification/d-s-v6/DS-Native-AIR-v6.zip)
