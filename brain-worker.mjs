@@ -1,4 +1,5 @@
-import {networks, readChain, reproduce, rpcFor} from './reader/reader.mjs'
+import {reproduce} from './reader/reader.mjs'
+import {metadata, root as computeRoot} from './reader/format.mjs'
 import {sha} from './reader/poseidon.mjs'
 
 const root = '0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046'
@@ -16,22 +17,24 @@ async function load() {
   if (await sha(anchor) !== 'a842f0cf464c45420c4678a131ae8df29e452acc8ec76e162a5f3a032c7c2bc6') throw Error('release pin mismatch')
   const plan = JSON.parse(new TextDecoder().decode(anchor))
   if (plan.root !== root) throw Error('root pin mismatch')
-  let verified
-  for (const endpoint of networks.mainnet) {
-    report('reading ' + new URL(endpoint).hostname)
-    try {
-      verified = await readChain(plan, 'mainnet', rpcFor(endpoint), decoder, report)
-      break
-    } catch (e) {
-      // Only transport and service failures can fall back to another RPC.
-      if (!(e.code || e instanceof TypeError || e.name === 'TimeoutError' || e.message.startsWith('HTTP '))) throw e
-    }
+  report('checking local weights…')
+  const bytes = await get('reader/model.bin')
+  if (await sha(bytes) !== plan.container || await sha(decoder) !== plan.decoder) throw Error('local release mismatch')
+  const manifest = bytes.slice(0,4102)
+  const page = {...plan.classes[0],bytes}
+  if (await computeRoot(await metadata(manifest,decoder,[page])) !== root) throw Error('root mismatch')
+  postMessage({root})
+  const files = {'manifest.json':manifest}
+  let pos = manifest.length
+  const spec = JSON.parse(new TextDecoder().decode(manifest))
+  for (const name of ['weights.bin','scales.bin','tables.bin']) {
+    files[name] = bytes.slice(pos,pos+spec.files[name].bytes)
+    pos += spec.files[name].bytes
   }
-  if (!verified) throw Error('both mainnet RPCs unavailable')
-  postMessage({block: verified.block_number, root})
+  if (pos !== bytes.length) throw Error('invalid model size')
   const url = URL.createObjectURL(new Blob([decoder], {type:'text/javascript'}))
   try { await import(url) } finally { URL.revokeObjectURL(url) }
-  const candidate = await globalThis.BrainV3.load(verified.files, plan.manifest)
+  const candidate = await globalThis.BrainV3.load(files, plan.manifest)
   await reproduce(candidate, plan, refs, report)
   model = candidate
   postMessage({ready:true})

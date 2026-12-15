@@ -1,121 +1,144 @@
 const el = id => document.getElementById(id)
 const prompt = el('prompt'), button = el('generate'), example = el('example')
-const prompts = ['The AIR defines the transition','We obtain such an isomorphism ','Human dignity demands that per','The value alpha is the result ','We conjecture the soundness er']
-let replay = false, worker, index = 0, ready = false, busy = false
-function status(message) { el('progress').textContent = message }
-function field(id, value, ok=false) {
-  el(id).textContent = value
-  el(id).classList.toggle('ok', ok)
+const chain=el('from-chain')
+chain.checked=false
+chain.onchange=()=>{
+  stop('Source changed. Verify the model to continue.')
+  field('origin',chain.checked?'D-S · Mainnet RPC':'D-S · bundled copy')
+  field('score-status','Replay to compare all 128 scores locally.')
+  el('scores').classList.remove('matched')
 }
-function reset(reason) {
+const prompts = ['The AIR defines the transition','We obtain such an isomorphism ','Human dignity demands that per','The value alpha is the result ','We conjecture the soundness er']
+const replay = el('replay')
+let worker, index=0, ready=false, mode='', replayText='', matched=false
+function field(id,value,ok=false){
+  el(id).textContent=value
+  el(id).classList.toggle('ok',ok)
+}
+function message(text){
+  el(mode==='replay'?'score-status':'progress').textContent=text
+}
+function controls(){
+  const busy=Boolean(mode)
+  chain.disabled=busy
+  const testing=mode==='replay'
+  prompt.readOnly=example.disabled=el('new-prompt').disabled=busy&&!testing
+  el('more').disabled=busy
+  button.disabled=testing
+  replay.disabled=busy&&!testing
+  button.textContent=busy&&!testing?'stop':ready?'generate':'verify & generate'
+  replay.textContent=testing?'cancel':'replay “th”'
+}
+function stop(reason){
   worker?.terminate()
-  worker = null
-  ready = false
-  field('block','waiting')
+  worker=null
+  ready=false
   field('integrity','unchecked')
   field('checks','0 / 5')
-  el('more').hidden = true
-  el('result').hidden = true
-  idle(reason)
+  if(mode==='replay') field('progress','Verify the model to generate text.')
+  message(reason)
+  mode=''
+  controls()
 }
-function idle(message) {
-  busy = prompt.readOnly = el('new-prompt').disabled = example.disabled = false
-  button.textContent = ready ? 'generate' : 'verify & generate'
-  status(message)
-}
-function generate() {
-  button.textContent = 'stop'
-  el('prefix').textContent = prompt.value
-  el('continuation').textContent = ''
-  el('result').hidden = false
-  status('generating in this browser…')
-  worker.postMessage({prompt:prompt.value, replay})
-}
-function receive({data}) {
-  if (data.scores) {
-    if (!replay || JSON.stringify(data.scores) !== JSON.stringify(recorded)) {
-      el('score-status').textContent = 'replay mismatch'
-      return reset('score mismatch')
-    }
-    el('score-status').textContent = '128 / 128 scores match · mainnet weights replayed locally'
-    el('scores').classList.add('matched')
+function run(){
+  const testing=mode==='replay'
+  if(mode==='start'){
+    el('prefix').textContent=prompt.value
+    el('continuation').textContent=''
+    el('result').hidden=false
+    el('result-actions').hidden=true
   }
-  if (data.error) return reset('stopped · ' + data.error)
-  if (data.progress) status(data.progress)
-  if (data.root) {
-    if (data.root !== el('root-value').dataset.root) return reset('displayed root mismatch')
-    field('block','block ' + data.block)
+  message(testing?'Comparing all 128 scores…':'Generating on this device…')
+  const input=mode==='more'?el('result').textContent.slice(-96):prompt.value
+  worker.postMessage({prompt:testing?'th':input,replay:testing})
+}
+function receive({data}){
+  if(data.error) return stop('Local check failed · '+data.error+'. Try again.')
+  if(data.progress) message(data.progress)
+  if(data.root){
+    if(chain.checked) field('origin','D-S · Mainnet block '+data.block)
+    if(data.root!==el('root-value').dataset.root)return stop('Model fingerprint mismatch.')
     field('integrity','verified',true)
   }
-  if (data.ready) {
-    ready = true
+  if(data.ready){
+    ready=true
     field('checks','5 / 5 exact',true)
-    generate()
+    run()
   }
-  if (data.byte !== undefined) el('continuation').append(String.fromCharCode(data.byte))
-  if (data.done && replay) {
-    if (data.done !== 1 || el('continuation').textContent !== 'e') return reset('D-S replay mismatch')
-    return idle('th → e · matches the local example · browser replay only')
+  if(data.scores){
+    matched=JSON.stringify(data.scores)===JSON.stringify(recorded)
+    if(!matched)return stop('Score mismatch. Check the local files.')
   }
-  if (data.done) el('more').hidden = false
-  if (data.done) idle(data.done + ' bytes generated locally · greedy decoding')
+  if(data.byte!==undefined){
+    const c=String.fromCharCode(data.byte)
+    if(mode==='replay')replayText+=c
+    else el('continuation').append(c)
+  }
+  if(data.done===undefined)return
+  if(mode==='replay'){
+    if(!matched||data.done!==1||replayText!=='e')return stop('Replay mismatch.')
+    message('th → e · all 128 scores match the recorded run.')
+    el('scores').classList.add('matched')
+    field('progress','Model verified · 5/5 checks passed.')
+  }else{
+    el('result-actions').hidden=false
+    message('5/5 checks passed · '+el('continuation').textContent.length+' bytes generated locally.')
+  }
+  mode=''
+  controls()
 }
-prompt.oninput = () => {
-  el('more').hidden = true
-  el('result').hidden = true
-  status(ready ? 'verified · ready to generate' : 'fetches 848,518 bytes from mainnet')
+function start(action){
+  if(mode)return stop('Stopped. Try again when ready.')
+  if(action==='start'&&!/^[\x00-\x7f]{1,256}$/.test(prompt.value)){
+    prompt.focus()
+    return message('Use 1–256 ASCII characters. Replace accents or emoji.')
+  }
+  mode=action
+  if(mode==='replay'){
+    matched=false
+    replayText=''
+    el('scores').classList.remove('matched')
+  }
+  controls()
+  if(ready)return run()
+  message(chain.checked?'Reading Mainnet weights…':'Checking bundled weights and Poseidon root…')
+  try{
+    const w=worker=new Worker(new URL(chain.checked?'./chain-worker.mjs':'./brain-worker.mjs',import.meta.url),{type:'module'})
+    w.onmessage=event=>{if(worker===w)receive(event)}
+    w.onerror=()=>{if(worker===w)stop('Reader unavailable. Reload the page and retry.')}
+    w.postMessage({load:true})
+  }catch{stop('Cannot start the reader. Use HTTPS and a supported browser.')}
 }
-example.onclick = () => {
-  index = (index+1) % prompts.length
-  prompt.value = prompts[index]
-  prompt.oninput()
+prompt.oninput=()=>{
+  el('result').hidden=el('result-actions').hidden=true
+  field('progress',ready?'Model verified · 5/5 checks passed.':'First run checks the model on this device.')
 }
-el('run').onsubmit = event => {
-  event.preventDefault()
-  if (busy) return reset('stopped · verify again to restart')
-  el('more').hidden = true
-  replay = event.submitter === el("replay")
-  if (!/^[\x00-\x7f]{1,256}$/.test(prompt.value)) return status('use 1–256 ASCII characters')
-  busy = prompt.readOnly = el('new-prompt').disabled = example.disabled = true
-  if (ready) return generate()
-  button.textContent = 'cancel'
-  status('opening mainnet reader…')
-  try {
-    worker = new Worker(new URL('./brain-worker.mjs', import.meta.url), {type:'module'})
-    worker.onmessage = receive
-    worker.onerror = () => reset('reader unavailable · check your connection and retry')
-    worker.postMessage({load:true})
-  } catch { reset('this browser cannot start the reader') }
+el('run').onsubmit=e=>{e.preventDefault();start('start')}
+example.onclick=()=>{prompt.value=prompts[++index%prompts.length];prompt.oninput()}
+el('new-prompt').onclick=()=>{prompt.value='';prompt.oninput();prompt.focus()}
+el('more').onclick=()=>start('more')
+replay.onclick=()=>start('replay')
+el('copy-text').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(el('result').textContent)
+    field('copy-text','copied')
+    field('copy-result','Text copied')
+    setTimeout(()=>field('copy-text','copy text'),1600)
+  }catch{
+    const range=document.createRange()
+    range.selectNodeContents(el('result'))
+    const selection=getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    field('progress','Text selected. Copy it manually.')
+  }
 }
-button.disabled = false
+controls()
 prompt.oninput()
-
-el('replay').onclick = event => {
-  event.preventDefault()
-  if (!busy) {
-    prompt.value = 'th'
-    prompt.oninput()
-    el('run').requestSubmit(el('replay'))
-  }
-  el('reader').scrollIntoView({block:'center'})
-}
-
-el('new-prompt').onclick = () => {
-  prompt.value = ''
-  prompt.oninput()
-  prompt.focus()
-}
-el('more').onclick = () => {
-  if (busy) return
-  // Leave room for another 160 bytes inside the 256-byte context.
-  prompt.value = (prompt.value + el('continuation').textContent).slice(-96)
-  prompt.oninput()
-  el('run').requestSubmit(button)
-}
 const checksum = 'a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f'
 const bundle = el('bundle')
 const note = el('bundle-status')
-const instructions = note.textContent
+const instructions = 'SHA-256 matched. Open “verify locally” for the proof checks.'
 const files = [...document.querySelectorAll('[data-proof]')]
 async function hashOf(bytes) {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
@@ -141,7 +164,7 @@ async function download(file) {
     link.download = file ? file.dataset.proof + '.json' : 'DS-Stwo.zip'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 60000)
-    note.textContent = link.download + ' · checksum matched. ' + instructions
+    note.textContent = link.download + ' · ' + instructions
   } catch {
     note.textContent = 'download blocked. check your connection or try the full archive over HTTPS.'
   } finally { for (const b of [bundle,...files]) b.disabled = false }

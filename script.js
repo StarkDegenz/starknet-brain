@@ -352,7 +352,18 @@ showMethod();
   const ca = (v.dataset.ca || "").trim();
   if (!ca) return;
   v.textContent = ca.slice(0, 6) + "…" + ca.slice(-4); v.title = ca; b.disabled = false;
+  let timer;
   b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(ca); b.textContent = "copied"; setTimeout(() => b.textContent = "copy", 1500); } catch (e) {}
+    const status = document.getElementById("registry-status");
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(ca);
+      b.textContent = "copied";
+      status.textContent = "Registry address copied.";
+    } catch {
+      status.textContent = "Copy the registry address manually: " + ca;
+      b.textContent = "retry";
+    }
+    timer = setTimeout(() => { b.textContent = "copy"; },1800);
   });
 })();

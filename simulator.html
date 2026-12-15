@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost simulator · Starknet Brain</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 60px;max-width:1220px;background:radial-gradient(ellipse at 87% 0%,#36263f,transparent 45%),#19181b;color:#fffaf6;font:16px/1.5 system-ui,sans-serif}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #ffffff24}a,button{color:#ffbc91;text-underline-offset:4px}button{background:none;border:none;cursor:pointer;font:inherit;min-height:44px;text-decoration:underline}
+h1{font-size:clamp(34px,6vw,66px);letter-spacing:-.06em;line-height:1;margin:40px 0 16px;font-weight:500}em{font-style:normal;background:linear-gradient(110deg,#c294ff,#ffa667);color:transparent;background-clip:text}
+p,small,label{color:#cec6d2}small,label{font-size:14px}p{margin:8px 0 24px}section{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;margin:32px 0}
+input,select{display:block;width:100%;margin:6px 0 15px;border-radius:8px;border:1px solid #ffffff32;background:#242226;color:white;font:16px system-ui;padding:12px;min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}aside{background:linear-gradient(135deg,#3b2b4a,#262129 60%,#402b25);padding:clamp(18px,3vw,34px);border:1px solid #ffffff24;border-radius:18px}
+strong{font:500 clamp(26px,4vw,48px)/1.3 system-ui;letter-spacing:-.05em;overflow-wrap:anywhere}b{font-weight:500}aside .line{margin:15px 0 6px}
+.bar{height:5px;border-radius:5px;background:#ffffff12}.bar i{display:block;background:linear-gradient(90deg,#ac72fa,#ffb074);height:100%;border-radius:inherit}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:12px 4px;border-bottom:1px solid #ffffff1f}th{font-size:13px;font-weight:400;color:#ccc2d1}td:first-child,th:first-child{text-align:left}tr.active{color:#ffbc91;background:#ffbc9109}
+summary{cursor:pointer;color:#ffbc91;padding:20px 0}#error{color:#ffc49c}h2{font-weight:500;letter-spacing:-.04em;margin:0}form,aside{min-width:0}button:hover,a:hover{color:white}
+@media(max-width:750px){section{display:block}aside{margin-top:16px}td,th{font-size:12px;padding:12px 2px}.size{display:none}header,button{font-size:14px}.row label{display:flex;flex-direction:column;justify-content:space-between}}
+</style></head>
+<body><header><b>starknet <em>brain</em></b><a href="index.html#tiers" id="back">← model tiers</a></header>
+<h1>cost <em>simulator.</em></h1>
+<p>Explore the cost of publishing weights on Starknet. Offline projections only, with no live gas data.</p>
+<section><form id="controls">
+<label>Model<select id="model"></select></label>
+<div class="row"><label>File size (bytes)<input id="bytes" type="number" min="1" max="9007199254740991" required></label><label>Bytes per page<input id="cap" type="number" value="836736" min="1" max="9007199254740991" required></label></div>
+<div class="row"><label>Setup per model (STRK)<input id="fixed" type="number" value="0" min="0" max="1000000000" step="any" required></label><label>Fee per page (STRK)<input id="rate" type="number" value="92.9639" min="0" max="1000000000" step="any" required></label></div>
+<div class="row"><label>Fee variation (± %)<input id="spread" type="number" value="25" min="0" max="100" step="any" required></label><label>USD per STRK (optional)<input id="usd" type="number" min="0.00000001" max="1000000" step="any" placeholder="Manual rate"></label></div>
+<button type="reset">Reset assumptions</button>
+</form>
+<aside aria-live="polite"><div id="error" hidden>Check the fields. Sizes must be positive whole bytes, fees nonnegative and variation between 0 and 100%.</div>
+<div id="result"><small id="tag"></small><br><strong id="total"></strong><div id="dollars"></div>
+<div id="bars"></div><p id="pages"></p></div>
+<small>The D-S release recorded 92.9639 STRK including setup. The default charges that entire amount for every full or partial page. This is a rough scenario, not a network quote.</small>
+</aside></section>
+<div class="line"><h2>compare all tiers</h2><button id="export">Download CSV ↓</button></div>
+<small>Same assumptions for every row. All figures below are projections, including D-S.</small>
+<table><thead><tr><th>Model</th><th class="size">Bytes</th><th>Pages</th><th>Base STRK</th></tr></thead><tbody id="rows"></tbody></table>
+<details><summary>Method &amp; limitations</summary>
+<p>Pages = file bytes divided by usable bytes per page, rounded up. Base = setup + pages × page fee. Low and high vary the page fee only. These are sensitivity tests, not confidence intervals. The tiers overview uses proportional pricing for the final partial page.</p>
+<p>The reference is the D-S release of 14 Dec 2026, with 836,736 raw weight bytes, account setup, two declarations and two deployments. To isolate one-time fees, enter them under setup and subtract them from the default page fee. Page count is not transaction count.</p>
+<p>Model sizes refer to specific files before Cairo encoding. Class limits, compression, gas prices, batching and feasibility remain untested. Inference, training and proofs are excluded. USD values use only the rate you enter.</p></details>
+<a href="simulator.html" download>Download simulator source ↓</a>
+<script>
+const data=[["D-S Genesis", 836736], ["SmolLM2 135M", 91893088], ["LFM2 350M", 229309376], ["Qwen3.5 0.8B", 532517120], ["Qwen3 4B", 2497281312], ["Qwen3 8B", 5027784512], ["Qwen3 32B", 19762150048], ["Kimi K3.1 Pro", 1561293160568]];
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:4});
+const model=$('model'),form=$('controls');
+data.forEach(([name],i)=>model.add(new Option(name,i)));
+model.add(new Option('Custom file','custom'));
+const start=Number(new URLSearchParams(location.search).get('tier')??3);
+let csv='';
+function selectModel(){if(model.value!=='custom')$('bytes').value=data[+model.value][1];render()}
+function reset(){model.value=String(data[start]?start:3);selectModel()}
+function project(bytes,cap,fixed,rate,spread){
+ const pages=Math.ceil(bytes/cap),variable=pages*rate;
+ return [pages,fixed+variable*(1-spread/100),fixed+variable,fixed+variable*(1+spread/100)]
+}
+function render(){
+ const valid=form.checkValidity();
+ $('error').hidden=valid;$('result').hidden=!valid;$('export').disabled=!valid;$('rows').replaceChildren();
+ if(!valid)return;
+ const [bytes,cap,fixed,rate,spread,usd]=['bytes','cap','fixed','rate','spread','usd'].map(id=>$(id).valueAsNumber);
+ const calc=n=>project(n,cap,fixed,rate,spread);
+ const [pages,low,base,high]=calc(bytes);
+ $('tag').textContent=model.selectedOptions[0].text+' · projected';
+ $('total').textContent=fmt(base)+' STRK';
+ $('dollars').textContent=usd?baseToUSD(base):'';
+ $('pages').textContent=fmt(pages)+' page'+(pages===1?'':'s')+' × '+fmt(rate)+' STRK + '+fmt(fixed)+' setup';
+ $('bars').innerHTML=[low,base,high].map((x,i)=>'<div class="line"><small>'+['Low','Base','High'][i]+'</small><b>'+fmt(x)+' STRK</b></div><div class="bar"><i style="width:'+(high?100*x/high:0)+'%"></i></div>').join('');
+ const list=model.value==='custom'?[...data,['Custom file',bytes]]:data;
+ csv='model,bytes,page_bytes,setup_strk,page_strk,variation_pct,pages,low_strk,base_strk,high_strk,usd_per_strk,base_usd,status\n';
+ list.forEach(([name,n],i)=>{
+ const [p,l,b,h]=calc(n),tr=$('rows').insertRow();
+ if(i===model.selectedIndex)tr.className='active';
+ [name,fmt(n),fmt(p),fmt(b)].forEach((v,j)=>{const td=tr.insertCell();td.textContent=v;if(j===1)td.className='size'});
+ csv+=[name,n,cap,fixed,rate,spread,p,l,b,h,usd||'',usd?b*usd:'','PROJECTED'].join(',')+'\n';
+ });
+}
+function baseToUSD(n){return (n*$('usd').valueAsNumber).toLocaleString('en-US',{style:'currency',currency:'USD'})}
+form.oninput=e=>{if(e.target===model)return selectModel();if(e.target===$('bytes'))model.value='custom';render()};
+form.onsubmit=e=>e.preventDefault();form.onreset=()=>queueMicrotask(reset);
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='starknet-brain-projections.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+if(location.protocol==='file:')$('back').hidden=true;
+reset()
+</script></body></html>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>starknet brain · an onchain ai, built to be proven</title>
-<meta name="description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<title>starknet brain · D-S model and proof records</title>
+<meta name="description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
 <meta name="theme-color" content="#1c1b1d">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="starknet brain">
-<meta property="og:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta property="og:description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starkdegenz.github.io/starknet-brain/">
 <meta property="og:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="starknet brain: an open source ai, built to be proven by STARKs">
+<meta property="og:image:alt" content="Starknet Brain · D-S and its STARK proofs">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="starknet brain">
-<meta name="twitter:description" content="A tiny model trained on the 2018 STARK paper. Load it from Starknet mainnet, write with it, and inspect four local proofs of one prediction.">
+<meta name="twitter:description" content="A tiny model trained on the 2018 STARK paper. Write with a local copy of D-S and inspect four local proofs of one prediction.">
 <meta name="twitter:image" content="https://starkdegenz.github.io/starknet-brain/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/GeistMono.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="tiers.css">
+<link rel="stylesheet" href="records.css">
 </head>
 <body>
 
@@ -39,7 +41,7 @@
     <a href="#tier-0">try D-S</a>
     <a href="#evidence">proofs</a>
     <a href="#paper">paper</a>
-    <a href="#tiers">join in</a>
+    <a href="#tiers">model tiers</a>
     <a class="github" href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </nav>
   </div>
@@ -52,7 +54,7 @@
   <div class="field" aria-hidden="true"><div class="fringes"><i></i><i></i></div></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow progress"><span>tier 0 · D-S</span>starknet mainnet</p>
+      <p class="eyebrow progress"><span>mainnet weights</span>4 local proofs</p>
       <h1><span>starknet</span> <span class="grad">brain</span><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><defs><linearGradient id="bmk" x1="6" y1="10" x2="58" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b98aff"/><stop offset=".62" stop-color="#ff8f4a"/><stop offset="1" stop-color="#ffd3a1"/></linearGradient></defs>
 <g fill="none" stroke="url(#bmk)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M31 11.5C27 7 18.5 8 16.5 14C10.5 14.5 7 20 8.5 25.5C4.5 29.5 5 37 10 39.5C9.5 46 15 51.5 21.5 50C24 54.5 29.5 55.5 31 52Z"/>
@@ -61,17 +63,11 @@
 </g>
 <g fill="url(#bmk)"><circle class="bn" cx="20" cy="23.5" r="2.3"/><circle class="bn" cx="17" cy="30.5" r="2.3"/><circle class="bn" cx="21.5" cy="46" r="2.3"/><circle class="bn" cx="44" cy="18.5" r="2.3"/><circle class="bn" cx="47" cy="34" r="2.3"/><circle class="bn" cx="42.5" cy="48.5" r="2.3"/></g></svg></span></h1>
       <p class="sub">the paper became the model.</p>
-      <p class="line">in 2018, a paper laid out a way to verify computation in a post-quantum world. we trained a model on all 83 pages and used STARKs to check its next byte.</p><p class="line">mainnet weights. four local proofs.</p>
+      <p class="line">We trained D-S on the 2018 STARK paper. Its weights are on Starknet. It runs in your browser.</p>
       <div class="cta">
-        <a class="btn primary" href="#tier-0">try the model <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
-        <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> see the proofs</a>
-      </div>
-      <div class="ca token-ca" role="group" aria-label="model registry address">
-        <span class="ca-label"><a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a></span>
-        <code id="ca-value" data-ca="0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9">0x38e5…a4e9</code>
-        <button id="ca-copy" class="copy" type="button" aria-label="copy contract address" disabled>copy</button>
-      </div>
-    </div>
+        <a class="btn primary" href="#tier-0">try D-S <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
+        <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> view proofs</a>
+      </div>    </div>
     <figure class="panel hero-panel" id="proof" data-step="3" aria-labelledby="figure-title">
       <div class="panel-bar">
         <span id="figure-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M2 12h4l4-9 4 18 4-9h4"/></svg> D-S · local Stwo</span>
@@ -222,7 +218,7 @@
           <div class="step-detail" id="step-2" aria-hidden="true"><strong>a proof of the run</strong><p>Stwo proves four stages. the checker matches 768 values across the three boundaries.</p></div>
           <div class="step-detail" id="step-3" aria-hidden="false"><strong>four local checks passed</strong><p>Scarb verified “th” → “e” for D-S locally. this covers just the next byte.</p></div>
         </div>
-        <div class="trace-info"><span>D-S · local only</span><a href="#method">how it works <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="trace-info"><span>recorded prediction</span><a href="#method">how it works <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </figcaption>
     </figure>
   </div>
@@ -233,33 +229,35 @@
 <section class="section tier0" id="tier-0" tabindex="-1">
   <div class="wrap t0-grid">
     <div>
-      <p class="eyebrow">tier 0 · mainnet</p>
+      <p class="eyebrow">tier 0 · local inference</p>
       <h2>write with D-S.</h2>
-      <p class="lead">start a sentence in English. D-S will continue it in orange, one byte at a time. try a line from the paper or type your own.</p>
-      <ul class="facts">
-        <li><b>one paper.</b> D-S learned to recite the 2018 STARK paper. it can repeat itself or invent text, even when you ask a question.</li>
-        <li><b>one page.</b> 836,736 bytes of weights inside an 848,518-byte container on Starknet.</li>
-        <li><b>checked here.</b> the reader checks the Poseidon root, file hashes and five reference outputs.</li>
-        <li><b>local generation.</b> your prompt stays in this browser. the root authenticates the model files. the four local proofs cover only the first byte after “th”.</li>
-      </ul>
+      <p class="lead">Start a sentence in English. D-S continues it in orange, one byte at a time.</p>
+      <p class="hint">Your prompt stays in this browser. D-S can repeat itself or invent text.</p>
     </div>
-    <div class="reader" id="reader" role="group" aria-label="D-S mainnet reader">
-      <div class="reader-bar"><i></i><i></i><i></i><span>D-S · starknet mainnet</span></div>
+    <div class="reader" id="reader" role="group" aria-label="D-S local reader">
+      <div class="reader-bar"><i></i><i></i><i></i><span id="origin">D-S · bundled copy</span></div>
       <form class="reader-body" id="run">
-        <p class="rl"><span class="k">&gt; mainnet</span><span class="v" id="block">waiting</span></p>
-        <p class="rl"><span class="k">&gt; Poseidon root</span><span class="v" id="integrity">unchecked</span></p>
-        <p class="rl"><span class="k">&gt; references</span><span class="v" id="checks">0 / 5</span></p>
-        <hr>
         <label for="prompt" class="rl"><span class="k">&gt; prompt</span><span class="v">1–256 ASCII bytes</span></label>
         <textarea id="prompt" placeholder="Start a sentence…" rows="2" required maxlength="256" spellcheck="false" autocomplete="off">The AIR defines the transition</textarea>
-        <div class="rl"><button type="button" class="copy" id="example">next example</button><button type="submit" class="btn primary" id="generate" disabled>verify &amp; generate</button></div>
-        <div class="prompt-actions">
-          <button type="button" id="new-prompt">write my own</button>
-          <button type="button" id="more" hidden>continue text →</button>
-        </div>
+        <div class="actions"><button type="submit" class="btn primary" id="generate" disabled>verify &amp; generate</button>
+        <button type="button" class="text-btn" id="example">next example</button>
+        <button type="button" class="text-btn" id="new-prompt">clear</button></div>
         <p id="progress" role="status">initializing reader…</p>
-        <output id="result" hidden><span id="prefix"></span><span id="continuation"></span></output>
+        <div id="result" hidden><span id="prefix"></span><span id="continuation"></span></div>
+        <div id="result-actions" hidden class="prompt-actions">
+          <button type="button" id="more">continue text →</button>
+          <button type="button" id="copy-text">copy text</button>
+        </div>
+        <span class="sr-only" role="status" id="copy-result"></span>
       </form>
+      <details class="model-files"><summary>model details &amp; checks</summary>
+      <label class="source-choice"><input type="checkbox" id="from-chain"> Read weights from Starknet Mainnet via public RPC</label>
+      <p class="hint">Optional read only. Your prompt stays on this device. Both sources use the same release fingerprint.</p>
+      <div class="reader-body">
+        <p class="rl"><span>weights</span><span>836,736 bytes</span></p>
+        <p class="rl"><span class="k">&gt; Poseidon root</span><span class="v" id="integrity">unchecked</span></p>
+        <p class="rl"><span class="k">&gt; references</span><span class="v" id="checks">0 / 5</span></p>
+      </div>
             <div class="ca" role="group" aria-label="Tier 0 Poseidon release root">
         <span class="ca-label">release root</span>
         <code id="root-value" title="0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046" data-root="0x412a3158ed67e36d65621cc24e82f9d7723242483624423d1e08ed056756046">0x412a…6046</code>
@@ -270,30 +268,47 @@
         </button>
       </div>
       <span class="sr-only" id="copy-status" role="status" aria-atomic="true"></span>
-      <p class="copy-error" hidden>copy manually from the <a href="reader/anchor-mainnet.json">release file</a>.</p>
+      <p class="copy-error" hidden>copy manually from the <a href="reader/anchor-mainnet.json">release file</a>.</p>      <div class="ca" role="group" aria-label="model registry address">
+        <span class="ca-label"><a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a></span>
+        <code id="ca-value" data-ca="0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9">0x38e5…a4e9</code>
+        <button id="ca-copy" class="copy" type="button" aria-label="copy contract address" disabled>copy</button>
+      </div>
+      <p id="registry-status" role="status"></p>
       <p class="reader-note">Voyager · <a href="https://voyager.online/contract/0x38e552641ee56ba0eaac4f4e7dc6830a7cb8d48d6d794885c047ac58fa6a4e9" target="_blank" rel="noopener noreferrer">registry ↗</a> · <a href="https://voyager.online/contract/0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee" target="_blank" rel="noopener noreferrer">weights ↗</a> · <a href="https://voyager.online/tx/0x103ca1fad3a18df225a0b2d3f136d02ebaa75a97c82500433e3ab9efcb046d" target="_blank" rel="noopener noreferrer">declaration ↗</a></p>
+      </details>
     </div>
   </div>
 </section>
 
 <div class="wrap">
-  <div class="reader" id="evidence">
-    <p class="eyebrow">D-S · inference evidence</p>
-    <h2>th → <span class="grad">e</span></h2>
-    <p>D-S scored 128 possible next bytes. “e” won with 7,399. Scarb verified four Stwo proofs locally, and our checker matched 768 intermediate values across the three boundaries.</p>
-    <div class="race">
-      <div><p class="eyebrow">next byte · top 5 of 128</p><div id="scores"></div>
-      <p id="score-status" role="status">recorded integer scores · replay to compare all 128</p></div>
-      <div class="postq"><p class="eyebrow">post-quantum ready · proof design</p>
-      <p>the 2018 paper builds computational integrity on hash functions. here, four STARKs let you check one prediction on your own machine.</p>
-      <p>this claim depends on cryptographic assumptions. it covers the proof design only. accounts, signatures and the rest of the network have their own security assumptions.</p>
-      <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">read the paper ↗</a></div>
-    </div>
+  <section class="reader" id="evidence" tabindex="-1">
+    <div class="race"><div>
+    <p class="eyebrow">one prediction · four local proofs</p>
+    <h2>th → <em>e</em></h2>
+    <p>D-S picked “e” from 128 possible next bytes. Four local Stwo proofs cover this prediction only.</p>
     <div class="cta">
-      <button type="submit" form="run" class="btn primary" id="replay">run “th”</button>
-      <button type="button" class="btn ghost" id="bundle">check &amp; download proofs</button>
-    </div>
-    <p class="reader-note" id="bundle-status" role="status">the download checks SHA-256. to verify the STARKs, unzip and run <code>bash proof/verify.sh</code> with Python 3.12 and Scarb 2.22.0.</p>
+      <button type="button" class="btn primary" id="replay" disabled>replay “th”</button>
+      <button type="button" class="btn ghost" id="bundle">proof kit · 9.3 MB ↓</button>
+    </div></div>
+    <div><p class="eyebrow">top 5 · recorded scores</p><div id="scores"></div>
+      <p id="score-status" role="status">Replay to compare all 128 scores locally.</p>
+    </div></div>
+    <p id="bundle-status" role="status"></p>
+    <div class="chain-state" id="network-status">
+  <p class="eyebrow">D-S · network status</p>
+  <div class="chain-row"><b>Mainnet</b><span>Weights published</span><div><a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></div></div>
+  <div class="chain-row"><b>Sepolia</b><span>Contract deployed · <strong>prediction verification pending</strong></span><div><a href="https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b" target="_blank" rel="noopener noreferrer">contract ↗</a></div></div>
+</div>
+<details class="model-files" id="sepolia"><summary>Sepolia tests &amp; transaction records</summary>
+  <div class="chain-notes">
+  <p>The D-S class was <a href="https://sepolia.voyager.online/tx/0x4f9823e96c0ca18f4e30dd7a8af1dd49c2bff7ef66a79f727df3e1006e61651" target="_blank" rel="noopener noreferrer">declared at block 19,682,568 ↗</a> and the contract was <a href="https://sepolia.voyager.online/tx/0x5baf57ecdbd7b19911163d99e383927cc97249b4725f78392fd128dd0bb800c" target="_blank" rel="noopener noreferrer">deployed at block 19,682,571 ↗</a>.</p>
+  <p><b>Local run.</b> Using Sepolia state at block 19,682,765, the Starknet virtual OS ran 6,477,369 Cairo steps. “e” scored 7,399. The Poseidon commitment to all 128 scores matched the reference.</p>
+  <p>All 13 local contract tests passed. A Sepolia simulation rejected a result without proof facts. The next step is to generate and submit the recursive proof. <a href="https://github.com/StarkDegenz/starknet-brain/tree/7f6679ca782982a3de89248ce145aa09b75c0b0a#d-s-on-starknet-sepolia" target="_blank" rel="noopener noreferrer">D-S report ↗</a></p>
+  <p><b>Earlier Tier 0 model.</b> A different model also predicted “e” after “th”. Its <a href="https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61" target="_blank" rel="noopener noreferrer">Sepolia verification at block 19,682,327 ↗</a> applies only to that prototype. <a href="https://github.com/StarkDegenz/starknet-brain/tree/7f6679ca782982a3de89248ce145aa09b75c0b0a/verification/tier-0" target="_blank" rel="noopener noreferrer">archived verification kit ↗</a></p>
+  </div>
+</details>
+    <details class="model-files"><summary>verify locally · files &amp; hashes</summary>
+      <p class="hint">The download checks SHA-256. To verify the four STARKs, unzip the kit and run <code>bash proof/verify.sh</code> with Python 3.12 and Scarb 2.22.0. Individual files are extracted from the same 9.3 MB kit.</p>
     <div class="proof-list">
       <div><strong>01 · embeddings + block 0</strong><span>1,146,052 Cairo steps</span>
       <button type="button" data-proof="0" data-start="784975" data-size="2121359" data-length="14325384">proof 0.json ↓</button>
@@ -307,8 +322,9 @@
       <div><strong>04 · block 3 + scores</strong><span>1,214,432 Cairo steps</span>
       <button type="button" data-proof="3" data-start="7145489" data-size="2113370" data-length="14275252">proof 3.json ↓</button>
       <code title="SHA-256">2550a38d8463279ee25f90d9a605e30e429a3c7cf8695a09f156c5e963f8f20b</code></div></div>
-    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>full verification kit ↓</a> · mainnet receipts on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
-  </div>
+    <p class="reader-note">SHA-256 per proof · <a href="DS-Stwo.zip" download>full verification kit ↓</a> · model publication on Voyager · <a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> · <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></p>
+    </details>
+  </section>
   <details class="fold" id="method"><summary>how the proof works</summary><!-- pipeline steps -->
 <section class="section" id="pipeline-steps" tabindex="-1">
   <div class="wrap">
@@ -316,17 +332,18 @@
     <h2>from “th” to “e”.</h2>
     <ol class="steps">
       <li><span class="dot">01</span><h3>start with two bytes</h3><p>we gave the program “th”. in ASCII, “t” is 116 and “h” is 104. the first stage is specialized to this prompt.</p></li>
-      <li><span class="dot">02</span><h3>identify the model</h3><p>the browser checks the mainnet release against its pinned Poseidon root.</p></li>
+      <li><span class="dot">02</span><h3>identify the model</h3><p>the browser checks the model files against the pinned Poseidon root of the Starknet release.</p></li>
       <li><span class="dot">03</span><h3>check the weights</h3><p>the four Cairo programs use fixed D-S parameters. rebuild them from the export to check the pinned program hashes.</p></li>
       <li><span class="dot">04</span><h3>pick one byte</h3><p>four transformer blocks produce scores for 128 possible next bytes. the highest score is 7,399 for “e”, ASCII 101.</p></li>
       <li><span class="dot">05</span><h3>prove the run</h3><p>Stwo turns the Cairo execution trace into a Circle STARK proof. its FRI test checks how closely the encoded data fits a low-degree polynomial.</p></li>
       <li><span class="dot">06</span><h3>check the result</h3><p>Scarb verified all four proofs locally. the checker also matched the model, prompt, 768 intermediate values and all 128 scores.</p></li>
     </ol>
+    <p class="fine">The paper’s post-quantum security argument depends on cryptographic assumptions. It concerns the proof design and does not extend to every account, signature or network component.</p>
     <p class="fine">note: this is an experimental check. the <a href="https://docs.swmansion.com/scarb/docs/extensions/prove-and-verify.html" target="_blank" rel="noopener noreferrer">Scarb documentation</a> warns that proof soundness in this workflow is not guaranteed.</p>
   </div>
 </section>
 
-</details><details class="fold" id="technical"><summary>D-S proof details</summary><!-- spec -->
+</details><details class="fold" id="technical"><summary>model &amp; proof specifications</summary><!-- spec -->
 <section class="section" id="spec" tabindex="-1">
   <div class="wrap">
     <p class="eyebrow">architecture · D-S · fixed example</p>
@@ -348,7 +365,7 @@
         <div><dt>prover</dt><dd>Stwo · Circle STARKs over M31</dd></div>
         <div><dt>proof file</dt><dd>57,328,117 bytes · four JSON files</dd></div>
         <div><dt>local check</dt><dd>Scarb 2.22.0 · four proofs accepted</dd></div>
-        <div><dt>onchain status</dt><dd><span class="chip dep">model on mainnet · proof pending on Sepolia</span></dd></div>
+        <div><dt>onchain status</dt><dd><span class="chip dep">mainnet weights · local proofs · Sepolia verification pending</span></dd></div>
       </dl>
     </div>
   </div>
@@ -357,7 +374,7 @@
 </details></div><!-- the paper -->
 <section class="section" id="paper" tabindex="-1">
   <div class="wrap">
-    <p class="eyebrow">the training data · the source paper</p>
+    <p class="eyebrow">the source paper</p>
     <div class="paper-grid">
       <div class="paper-card">
         <span class="paper-tag">IACR ePrint 2018/046</span>
@@ -371,9 +388,8 @@
       </div>
       <div class="abstract">
         <h3>why this paper?</h3>
-        <p>how do you check a computation without redoing it? STARKs are the answer. STARK = scalable transparent argument of knowledge. transparent setup, hash-based, post-quantum ready.</p>
-        <p>today, <a href="https://docs.starknet.io/learn/protocol/intro" target="_blank" rel="noopener noreferrer">Starknet</a> runs on this family of proofs: every transaction is proven by a STARK and settled on ethereum.</p>
-        <p>our D-S experiment asks given these weights and “th”, did the program pick “e”? same paper, now the training text and the idea behind the proof.</p>
+        <p>How can you check a computation without repeating it? This paper introduced STARKs, the family of proofs used by <a href="https://docs.starknet.io/learn/protocol/intro" target="_blank" rel="noopener noreferrer">Starknet</a>.</p>
+        <p>Its 83 pages became the training text for D-S. We then used STARKs to check the model’s next byte after “th”.</p>
       </div>
     </div>
 
@@ -383,78 +399,64 @@
         <button class="btn ghost" id="viewer-load" type="button" aria-expanded="false" aria-controls="viewer-body"><span>show pdf</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></button>
       </div>
       <div class="viewer-body" id="viewer-body" hidden>
-        <p>pdf hosted by StarkWare. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" rel="noopener noreferrer" target="_blank">Open in a new tab <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+        <p>StarkWare PDF · 83 pages. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" rel="noopener noreferrer" target="_blank">Open in a new tab <svg class="external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
       </div>
-    </div>
-    <p class="fine source">the earlier prototype used the 83-page pdf hosted by StarkWare. the <a href="tier-0-record.json">local run summary</a> includes its SHA-256 hash and lists the four validation pages.</p>
-  </div>
+    </div>  </div>
 </section>
 
 <!-- tier ladder -->
 <section class="section ladder" id="tiers" tabindex="-1">
-  <div class="wrap">
-    <p class="eyebrow">next milestone · open for contributors</p>
-    <h2>from one byte to a conversation.</h2>
-    <p class="lead">help bring an open-weight chat model to Starknet. our first candidate is SmolLM2-135M-Instruct. the next experiment is to make a quantized version run on a phone and reproduce the same output from the same bytes.</p>
-    <div class="cta">
+<div class="wrap">
+<div class="scale-top">
+<canvas aria-hidden="true" width="1180" height="450" id="orbit"></canvas>
+<p class="eyebrow">model tiers &nbsp; / &nbsp; starknet mainnet</p>
+<h2>from genesis to <em>infinity.</em></h2>
+<p>What would it cost to publish each model’s weights on Starknet?</p>
+</div>
+<div class="rungs">
+<div class="columns"><span>Tier</span><span>Model</span><span class="meter">Size · log scale</span><span>Size</span><span>Est. fee · STRK</span></div><details class="rung"><summary>
+<span class="level">0</span><span class="modelname">D-S <small>Genesis</small></span>
+<span aria-hidden="true" class="meter"><i style="width:3.00%"></i></span>
+<span class="mass">0.84 MB</span><span class="quote">92.9639</span></summary>
+<div class="source"><span>recorded · 8-bit raw weights · 836,736 bytes</span><a href="simulator.html?tier=0">simulate cost →</a><a href="https://voyager.online/contract/0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee" target="_blank" rel="noopener noreferrer">view contract ↗</a></div></details><details class="rung"><summary>
+<span class="level">1</span><span class="modelname">SmolLM2 <small>135M</small></span>
+<span aria-hidden="true" class="meter"><i style="width:34.57%"></i></span>
+<span class="mass">91.89 MB</span><span class="quote">≈ 10,200</span></summary>
+<div class="source"><span>next candidate · Instruct · GGUF Q4_0 · 91,893,088 bytes</span><a href="simulator.html?tier=1">simulate cost →</a><a href="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/blob/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q4_0.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">2</span><span class="modelname">LFM2 <small>350M</small></span>
+<span aria-hidden="true" class="meter"><i style="width:40.71%"></i></span>
+<span class="mass">229.31 MB</span><span class="quote">≈ 25,500</span></summary>
+<div class="source"><span>candidate · GGUF Q4_K_M · model file only · 229,309,376 bytes</span><a href="simulator.html?tier=2">simulate cost →</a><a href="https://huggingface.co/LiquidAI/LFM2-350M-GGUF/blob/8fdc9d526b7ed346b19257551b05816c7912ecc2/LFM2-350M-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">3</span><span class="modelname">Qwen3.5 <small>0.8B</small></span>
+<span aria-hidden="true" class="meter"><i style="width:46.37%"></i></span>
+<span class="mass">532.52 MB</span><span class="quote">≈ 59,200</span></summary>
+<div class="source"><span>candidate · GGUF Q4_K_M · model file only · 532,517,120 bytes</span><a href="simulator.html?tier=3">simulate cost →</a><a href="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/blob/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">4</span><span class="modelname">Qwen3 <small>4B</small></span>
+<span aria-hidden="true" class="meter"><i style="width:56.75%"></i></span>
+<span class="mass">2.50 GB</span><span class="quote">≈ 277,000</span></summary>
+<div class="source"><span>candidate · GGUF Q4_K_M · model file only · 2,497,281,312 bytes</span><a href="simulator.html?tier=4">simulate cost →</a><a href="https://huggingface.co/unsloth/Qwen3-4B-GGUF/blob/22c9fc8a8c7700b76a1789366280a6a5a1ad1120/Qwen3-4B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">5</span><span class="modelname">Qwen3 <small>8B</small></span>
+<span aria-hidden="true" class="meter"><i style="width:61.45%"></i></span>
+<span class="mass">5.03 GB</span><span class="quote">≈ 559,000</span></summary>
+<div class="source"><span>candidate · GGUF Q4_K_M · model file only · 5,027,784,512 bytes</span><a href="simulator.html?tier=5">simulate cost →</a><a href="https://huggingface.co/unsloth/Qwen3-8B-GGUF/blob/a6adef130ffb23ddaf1a62fec9dced968c9bc482/Qwen3-8B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">6</span><span class="modelname">Qwen3 <small>32B</small></span>
+<span aria-hidden="true" class="meter"><i style="width:70.65%"></i></span>
+<span class="mass">19.76 GB</span><span class="quote">≈ 2,200,000</span></summary>
+<div class="source"><span>candidate · GGUF Q4_K_M · model file only · 19,762,150,048 bytes</span><a href="simulator.html?tier=6">simulate cost →</a><a href="https://huggingface.co/unsloth/Qwen3-32B-GGUF/blob/931c84066f88693a02ab8de820cfcd066d913241/Qwen3-32B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details><details class="rung"><summary>
+<span class="level">∞</span><span class="modelname">Kimi K3.1 Pro <small>2.8T</small></span>
+<span aria-hidden="true" class="meter"><i style="width:100.00%"></i></span>
+<span class="mass">1.56 TB</span><span class="quote">≈ 173,000,000</span></summary>
+<div class="source"><span>theoretical only · 96 safetensors files · weights only · 1,561,293,160,568 bytes</span><a href="simulator.html?tier=7">simulate cost →</a><a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/80aff651e9b2d2f5b9f70f92a0a7a77054418e16" target="_blank" rel="noopener noreferrer">view files ↗</a></div></details></div>
+<p class="scale-note">D-S is the only recorded fee. All other figures scale by file size. Tier ∞ is a thought experiment.</p><a class="btn primary" style="margin-bottom:20px" href="simulator.html">open cost simulator →</a>
+<details id="fees" class="fold"><summary>how we estimate fees</summary>
+<p>On 14 Dec 2026, the D-S release recorded 92.9639 STRK for account setup, two declarations and two deployments. Its raw weights total 836,736 bytes. <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry transaction ↗</a></p>
+<p>Estimated STRK = file bytes × 92.9639 / 836,736. We use decimal sizes and round to three significant digits. The bars show size on a logarithmic scale. Expand a model for the exact bytes and source.</p>
+<p>This assumes the same all-in cost per byte, including repeated setup overhead. Gas prices, encoding, batching and contract limits can change or prevent publication. Training, inference and proving are excluded. Each candidate still needs licensing and feasibility review.</p></details><div class="cta">
       <a class="btn primary" href="https://github.com/StarkDegenz/starknet-brain/blob/starknet-publish/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">build with us ↗</a>
       <a class="btn ghost" href="https://github.com/StarkDegenz/starknet-brain/issues/new?title=Model%20proposal&amp;body=Model%20card%20URL%3A%0ALicense%3A%0AQuantized%20size%3A%0ABrowser%20test%3A%0A" target="_blank" rel="noopener noreferrer">propose a model ↗</a>
     </div>
-    <ol class="tiers" id="tier-list">
-      <li class="tier dep">
-        <span class="num">0</span>
-        <div class="t-head"><span class="t-name">tier 0 · D-S <span class="chip dep">mainnet</span></span><span class="t-cost">0.84 MB</span></div>
-        <div class="t-sub">8-bit weights · browser inference</div>
-        <div class="t-meta">836,736 bytes · <a href="https://voyager.online/contract/0x376d1c5ccbce91588af2c783461b96a636d613db3da4408e474978a210c3cee" target="_blank" rel="noopener noreferrer">onchain weights ↗</a></div>
-      </li>
-      <li class="tier">
-        <span class="num">1</span>
-        <div class="t-head"><span class="t-name">SmolLM2-135M-Instruct</span><span class="t-cost">91.89 MB</span></div>
-        <div class="t-sub">GGUF · Q4_0 · bartowski</div>
-        <div class="t-meta">91,893,088 bytes · <a href="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/blob/09816acd5d99df7be770d85ea30822623dab342c/SmolLM2-135M-Instruct-Q4_0.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
-      </li>
-      <li class="tier">
-        <span class="num">2</span>
-        <div class="t-head"><span class="t-name">SmolLM2-360M-Instruct</span><span class="t-cost">229.73 MB</span></div>
-        <div class="t-sub">GGUF · Q4_0 · bartowski</div>
-        <div class="t-meta">229,733,280 bytes · <a href="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/blob/7be6f65f1db715fe5dc5a4634c0d459b4eed42ec/SmolLM2-360M-Instruct-Q4_0.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
-      </li>
-      <li class="tier">
-        <span class="num">3</span>
-        <div class="t-head"><span class="t-name">0.8b open model</span><span class="t-cost">527.50 MB</span></div>
-        <div class="t-sub">GGUF · Q4_K_M</div>
-        <div class="t-meta">527,503,840 bytes</div>
-      </li>
-      <li class="tier">
-        <span class="num">4</span>
-        <div class="t-head"><span class="t-name">Gemma 4 31B IT</span><span class="t-cost">17.65 GB</span></div>
-        <div class="t-sub">GGUF · QAT Q4_0 · main file only, projector excluded</div>
-        <div class="t-meta">17,651,001,568 bytes · <a href="https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-gguf/blob/59dde24573e7e61570dba08b18a2e1fe246955ed/gemma-4-31B_q4_0-it.gguf" target="_blank" rel="noopener noreferrer">model file</a></div>
-      </li>
-      <li class="tier">
-        <span class="num">5</span>
-        <div class="t-head"><span class="t-name">DeepSeek-V4.1-Flash</span><span class="t-cost">510.30 GB</span></div>
-        <div class="t-sub">48 safetensors weight files · weights only</div>
-        <div class="t-meta">510,296,708,312 bytes · weights only · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6" target="_blank" rel="noopener noreferrer">file list</a></div>
-      </li>
-      <li class="tier">
-        <span class="num">6</span>
-        <div class="t-head"><span class="t-name">Kimi K3.1 Pro</span><span class="t-cost">1.56 TB</span></div>
-        <div class="t-sub">96 safetensors weight files · MXFP4 · weights only</div>
-        <div class="t-meta">1,561,293,160,568 bytes · weights only · <a href="https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/80aff651e9b2d2f5b9f70f92a0a7a77054418e16" target="_blank" rel="noopener noreferrer">file list</a></div>
-      </li>
-    </ol><details class="fold" id="fees"><summary>mainnet publication cost</summary>    <div class="raised">
-      <div class="raised-top">
-        <div><span class="lbl">tier 0 · mainnet publication</span><b>92.9639</b><span class="unit">STRK</span></div>
-        <div class="next">account + 2 declarations + 2 deployments<br>block 19,502,647 · 14 Dec 2026</div>
-      </div>
-      <p class="fine">tiers 1 to 6: licensing, deployment costs and provability at each scale still to check. tier 0 includes account setup. <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry transaction ↗</a></p>
-    </div>
-</details>
-    <p class="fine">sizes use decimal units. tier 0 counts raw weights. tiers 5 and 6 count weights only. other sizes come from the linked files, before any conversion to Cairo.</p>
-  </div>
-</section>
-
+    </div></section>
+<script src="orbit.js" defer></script>
 </main>
 
 <footer class="footer">
@@ -464,7 +466,7 @@
       <nav class="foot-links" aria-label="links">
         <a href="#top">back to top</a>
         <a href="#paper">paper</a>
-        <a href="tier-0-record.json">archived record</a>
+        <a href="tier-0-record.json">earlier prototype · JSON</a>
         <a href="https://github.com/StarkDegenz/starknet-brain/tree/starknet-publish" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
