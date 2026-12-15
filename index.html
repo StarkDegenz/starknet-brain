@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>starknet brain · D-S model and proof records</title>
-<meta name="description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. See how one proof verifies 16 generated characters on Starknet Sepolia.">
+<meta name="description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. Explore three inference proofs verified on Starknet Sepolia with one Stwo circuit.">
 <meta name="theme-color" content="#1c1b1d">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Starknet Brain · Open-source AI on Starknet">
-<meta property="og:description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. See how one proof verifies 16 generated characters on Starknet Sepolia.">
+<meta property="og:description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. Explore three inference proofs verified on Starknet Sepolia with one Stwo circuit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starkdegenz.github.io/starknet-brain/">
 <meta property="og:image" content="https://starkdegenz.github.io/starknet-brain/starknet-brain-quantum.jpg">
@@ -18,7 +18,7 @@
 <meta name="twitter:image:alt" content="Starknet Brain — Open-source AI on Starknet. Trained on the post-quantum STARK paper.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Starknet Brain · Open-source AI on Starknet">
-<meta name="twitter:description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. See how one proof verifies 16 generated characters on Starknet Sepolia.">
+<meta name="twitter:description" content="Run an AI trained on the 2018 post-quantum STARK paper. Its weights are on Starknet Mainnet. Explore three inference proofs verified on Starknet Sepolia with one Stwo circuit.">
 <meta name="twitter:image" content="https://starkdegenz.github.io/starknet-brain/starknet-brain-quantum.jpg">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -64,7 +64,7 @@
 </g>
 <g fill="url(#bmk)"><circle class="bn" cx="20" cy="23.5" r="2.3"/><circle class="bn" cx="17" cy="30.5" r="2.3"/><circle class="bn" cx="21.5" cy="46" r="2.3"/><circle class="bn" cx="44" cy="18.5" r="2.3"/><circle class="bn" cx="47" cy="34" r="2.3"/><circle class="bn" cx="42.5" cy="48.5" r="2.3"/></g></svg></span></h1>
       <p class="sub">the paper became the model.</p>
-      <p class="line">We trained D-S on the 2018 STARK paper. Run it in your browser and explore the <a href="#v6" style="text-decoration:underline;text-underline-offset:3px">proof of 16 characters verified on Sepolia</a>.</p>
+      <p class="line">We trained D-S on the 2018 STARK paper. Run it in your browser and explore <a href="#v7" style="text-decoration:underline;text-underline-offset:3px">three proofs verified on Sepolia</a>.</p>
       <div class="cta">
         <a class="btn primary" href="#tier-0">try D-S <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 4v16m7-7-7 7-7-7"/></svg></a>
         <a class="btn ghost" href="#evidence"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg> view proofs</a>
@@ -299,10 +299,22 @@
   <p class="eyebrow">D-S · network status</p>
   <div class="chain-row"><b>Mainnet</b><span>Weights published</span><div><a href="https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed" target="_blank" rel="noopener noreferrer">data page ↗</a> <a href="https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e" target="_blank" rel="noopener noreferrer">registry ↗</a></div></div>
   <div class="chain-row"><b>Sepolia</b><span><strong>“th” → “e” verified</strong> · block 19,684,617</span><div><a href="https://sepolia.voyager.online/tx/0x4b08e473fa71c12d7f1fe32ddfb91fef8302f28775de0fde0cf2fac61e1941c" target="_blank" rel="noopener noreferrer">transaction ↗</a><a href="https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b" target="_blank" rel="noopener noreferrer">contract ↗</a></div></div>
+  <div class="chain-row" id="v7"><b>V7 · Sepolia</b><span><strong>3 prompts · 1 reusable circuit</strong> · 48 characters</span><div><a href="#v7-details">3 proofs ↓</a><a href="https://github.com/StarkDegenz/starknet-brain/tree/188da668f475e6a25fd203a6d3d777ff0a7a8545/verification/d-s-v7/" target="_blank" rel="noopener noreferrer">54 calls ↗</a></div></div>
   <div class="chain-row" id="v6"><b>V6 · Sepolia</b><span><strong>16 characters · 1 direct proof</strong> · block 19,690,969</span><div><a href="https://sepolia.voyager.online/tx/0x466c97f5aae0171df971180da7d9f1900934e861d5a954b45786bfbc84e8480" target="_blank" rel="noopener noreferrer">receipt ↗</a><a href="https://github.com/StarkDegenz/starknet-brain/tree/fe04b7d5811a2063a28226106a1fb72d20d818b2/verification/d-s-v6/" target="_blank" rel="noopener noreferrer">18 calls ↗</a></div></div>
   <div class="chain-row" id="v5"><b>V5 · Sepolia</b><span><strong>54 proofs → 1 verified STARK</strong> · block 19,690,398</span><div><a href="https://sepolia.voyager.online/tx/0x3dec7b6dd480e0b25fd348d5a83497d3bfebcea835a54d324609c6e0a9eb3c3" target="_blank" rel="noopener noreferrer">receipt ↗</a><a href="https://github.com/StarkDegenz/starknet-brain/tree/1f59f6db1e4c166dfb147543a46da8c1b9f7e307/verification/d-s-v5/" target="_blank" rel="noopener noreferrer">18 calls ↗</a></div></div>
 </div>
-<details class="model-files" id="v6-details" open><summary>V6 · How one proof checks 16 characters</summary>
+<details class="model-files" id="v7-details" open><summary>V7 · Three prompts, three proofs, one circuit</summary>
+  <div class="chain-notes">
+  <p>We gave D-S three eight-character ASCII prompts. It generated 16 characters for each. The same Stwo circuit checked all three runs, each with its own proof. Open a block to see the final transaction on Starknet Sepolia.</p>
+  <p><b>Scalable</b> → <code style="white-space:pre-wrap"> Transparent ARg</code><br><a href="https://sepolia.voyager.online/tx/0x14b3c70a08f3e0e82f86fd9f5bf748fee660e696d595b7ee7d1c6a8f7aff317" target="_blank" rel="noopener noreferrer">Block 19,694,082 ↗</a> · 92.28 test STRK</p>
+  <p><b>Abstract</b> → <code style="white-space:pre-wrap">ion (i) in Figur</code><br><a href="https://sepolia.voyager.online/tx/0x6ae63686d632bb0be5e0627da7ccc7bcf1c84e4517e6a783fd30ec3b89fcb97" target="_blank" rel="noopener noreferrer">Block 19,694,166 ↗</a> · 92.37 test STRK</p>
+  <p><b>Security</b> → <code style="white-space:pre-wrap"> (CI) statements</code><br><a href="https://sepolia.voyager.online/tx/0x34baebd6aa70fd4b1d8d2931e731328cdd219320ed57efeea060bf292372ba4" target="_blank" rel="noopener noreferrer">Block 19,694,210 ↗</a> · 92.97 test STRK</p>
+  <p>The first and third continuations start with a space. All 54 transactions succeeded, costing 277.621225 test STRK in total. The browser and Python decoders each matched all 8,832 scores. The checks rejected 27 altered inputs, intermediate values or proofs.</p>
+  <p><b>Scope.</b> These proofs cover the three examples above. The circuit uses fixed input and output lengths. Your own browser runs stay local. Starknet Mainnet stores the weights.</p>
+  <p><a href="https://raw.githubusercontent.com/StarkDegenz/starknet-brain/188da668f475e6a25fd203a6d3d777ff0a7a8545/verification/d-s-v7/DS-Native-AIR-v7.zip">Download all three proofs ↓</a> · <a href="https://github.com/StarkDegenz/starknet-brain/tree/188da668f475e6a25fd203a6d3d777ff0a7a8545/verification/d-s-v7/" target="_blank" rel="noopener noreferrer">verification guide and 54 receipts ↗</a></p>
+  </div>
+</details>
+<details class="model-files" id="v6-details"><summary>V6 · How one proof checks 16 characters</summary>
   <div class="chain-notes">
   <p><b>The prediction.</b> We gave D-S <code>Scalable, transparent, and post-quantum</code>. It continued with <code> secure ZK solut</code>, including the leading space.</p>
   <p><b>Inside the proof.</b> One Stwo circuit connects the text, fixed D-S weights and attention cache across 54 positions. At each of the 16 decisions it checks the winning character against all alternatives. Both the browser and Python decoders matched all 6,912 scores.</p>
