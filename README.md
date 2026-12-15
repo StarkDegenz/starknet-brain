@@ -8,9 +8,24 @@ D-S learned to recite the [2018 STARK paper](https://starkware.co/wp-content/upl
 
 The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d713a808c7a4478f3cda6a17b07b37d32071dfed) and [registry deployment](https://voyager.online/tx/0x7425d7fd14e45300faac1a202222e4792d164752ed9e71e66639d1c9d15264e) are on Starknet mainnet. The [release anchor](web/reader/anchor-mainnet.json) identifies the 848,518-byte container, including 836,736 bytes of int8 weights.
 
+Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
+
 ## Local STARKs for one byte
 
-[Download the verification kit](web/DS-Stwo.zip). Its SHA-256 is `a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f`. After extraction, follow [the verification instructions](CONTRIBUTING.md). Four Stwo proofs cover the fixed prediction **th → e**. The checker links 768 intermediate values and compares all 128 scores. The first stage is specialized to this prompt. No recursive Sepolia receipt is claimed. The browser replay compares the scores locally.
+[Download the verification kit](web/DS-Stwo.zip). Its SHA-256 is `a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f`. After extraction, follow [the verification instructions](CONTRIBUTING.md). Four Stwo proofs cover the fixed prediction **th → e**. The checker links 768 intermediate values and compares all 128 scores. The first stage is specialized to this prompt. The browser replay compares the scores locally.
+
+## D-S on Starknet Sepolia
+
+**Contract deployed. Verification of the D-S prediction on Sepolia is still pending.**
+
+| Public record | Sepolia block | Result |
+| --- | ---: | --- |
+| [Class declaration](https://sepolia.voyager.online/tx/0x4f9823e96c0ca18f4e30dd7a8af1dd49c2bff7ef66a79f727df3e1006e61651) | 19,682,568 | Succeeded |
+| [Contract deployment](https://sepolia.voyager.online/tx/0x5baf57ecdbd7b19911163d99e383927cc97249b4725f78392fd128dd0bb800c) | 19,682,571 | Succeeded |
+
+We ran the [D-S contract](https://sepolia.voyager.online/contract/0x121dc6e0fd0c9acdc07e774329307a28994514e81fb74abf8ae784fae8d787b) locally in the Starknet virtual OS using Sepolia state at block 19,682,765. Given **th**, D-S predicted **e** with the highest of 128 scores (7,399). The run took 6,477,369 Cairo steps. The Poseidon commitment to all 128 scores matched the local reference.
+
+All 13 local contract tests passed. A separate Sepolia simulation confirmed that the contract rejects `check_result` without proof facts. The next step is to generate a recursive proof of this virtual execution and submit it for verification on Sepolia. The earlier [Tier 0 verification](https://sepolia.voyager.online/tx/0xca96b551d45564b408ef7c5fa73f134b1e46a34834a2c1640031e52327eb61) covers a different model.
 
 ## Historical training notes
 
