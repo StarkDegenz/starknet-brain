@@ -14,7 +14,11 @@ Anyone can fetch the weights from Starknet mainnet, check their integrity and ru
 
 [Download the verification kit](web/DS-Stwo.zip). Its SHA-256 is `a71d333fcf4f1d83e135b71c95849904a5a9189e0f60598599e5120d5828607f`. After extraction, follow [the verification instructions](CONTRIBUTING.md). Four Stwo proofs cover the fixed prediction **th → e**. The checker links 768 intermediate values and compares all 128 scores. The first stage is specialized to this prompt. The browser replay compares the scores locally.
 
-## D-S on Starknet Sepolia
+## Ten new D-S predictions verified on Starknet Sepolia
+
+[Explore the ten transactions and verification kit](verification/d-s-pairs/). One contract accepted ten recursive proofs for ten distinct two-byte prompts. Each proof binds a next-byte prediction and a commitment to all 128 scores. The browser decoder and the Python reference matched on all 1,280 scores. These checks cover ten specific virtual executions on Sepolia.
+
+## First D-S prediction on Starknet Sepolia
 
 **Starknet Sepolia verified a recursive STARK proof of the D-S prediction `th` → `e`.** The contract returned `true` at block 19,684,617.
 
