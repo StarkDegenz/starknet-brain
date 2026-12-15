@@ -10,13 +10,13 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
-## Current research · proving a 16-character continuation
+## V5 · 54 proofs aggregated into one
 
-[Download the V4 kit](verification/d-s-native/DS-Native-AIR-v4.zip) · [Results and V5 design](verification/d-s-native/) · [Transcript check](verification/d-s-native/preflight.py)
+[Verification guide and evidence](verification/d-s-v5/) · [Download V5](verification/d-s-v5/DS-Native-AIR-v5.zip) · [V4 benchmark](verification/d-s-native/)
 
-D-S generated ` secure ZK solut` after `Scalable, transparent, and post-quantum`. A dedicated Stwo AIR covers arithmetic at 54 positions. Python reconstructs the public tables and links the steps. All 6,912 scores matched the browser decoder. This **off-chain** run took 21.43 s to generate with proofs versus 39.31 ms without proofs on the same CPU (545×). Serial inference took 100.23 ms (214×).
+D-S generated ` secure ZK solut` after `Scalable, transparent, and post-quantum`. One recursive STARK aggregates the 54 arithmetic proofs in order. The Cairo verifier accepted the root locally. All 18 calls passed in a **Sepolia simulation** at block 19,690,219, with an estimated cost of 46.44 test STRK. No V5 transaction receipt is claimed here.
 
-We are prioritizing a self-contained proof for this small model before scaling up. V5 still needs to enforce the links inside the proof and measure the full Sepolia verification path. The earlier Cairo receipts below cover separate single-byte predictions.
+The aggregate binds the public trace commitments. The V4 reconstruction still maps them to the model, text and attention cache off-chain. Making those links independently verifiable for arbitrary inputs is the next research goal. The historical Sepolia transactions below cover individual predictions.
 
 ## Local STARKs for one byte
 
