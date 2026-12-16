@@ -307,12 +307,14 @@
 </div>
 <details class="model-files" id="v9-details" open><summary>V9 · 40 characters verified on Sepolia</summary>
   <div class="chain-notes">
-  <p>We gave D-S the same eight-character prompt twice and asked for 32 characters, then 16. Starknet Sepolia verified both proofs. Each block links to the final transaction. Both outputs start with a space.</p>
+  <p>Your browser reads the weights from Starknet Mainnet, checks their integrity and runs D-S locally. For the two proofs below, we asked D-S to continue the same prompt twice. Both outputs start with a space.</p>
   <p><b>Scalable</b> → <code style="white-space:pre-wrap"> Transparent ARgument of Knowled</code><br>8 in · 32 out · <a href="https://sepolia.voyager.online/tx/0x4c88bc25caf5461a51af0cd2e1163a92dad240f0d7df8cb3c91e8d0fddffef2" target="_blank" rel="noopener noreferrer">Block 19,695,580 ↗</a> · 47.64 test STRK</p>
   <p><b>Scalable</b> → <code style="white-space:pre-wrap"> Transparent ARg</code><br>8 in · 16 out · <a href="https://sepolia.voyager.online/tx/0xe39c520b48f1bdcdc5886623ce85de957ff9dd85e6307738a1c5a2460659ef" target="_blank" rel="noopener noreferrer">Block 19,695,635 ↗</a> · 47.46 test STRK</p>
+  <p><b>Verification review · 16 Dec 2026.</b> We read all 836,736 bytes of D-S weights from Starknet Mainnet and reproduced both outputs. All 9,984 decoder scores matched, including padding. Two Sepolia nodes confirmed all 38 transactions.</p>
+  <p><a href="https://github.com/StarkDegenz/starknet-brain/tree/b19f8dac1f9dc19aff33f149b1aeabb47547db07/verification/d-s-v9/review/" target="_blank" rel="noopener noreferrer">Read the review ↗</a> · <a href="https://raw.githubusercontent.com/StarkDegenz/starknet-brain/b19f8dac1f9dc19aff33f149b1aeabb47547db07/verification/d-s-v9/review/V9-Sepolia-audit.zip">Download evidence ↓</a></p>
   <p><b>Actual fees.</b> All 38 transactions succeeded for 95.100697 test STRK. V8 also remains <a href="#v8">verified on Sepolia</a> for three runs up to 24 characters.</p>
   <p><b>Simulated comparison.</b> At block 19,694,563, the same 8 + 16 run was estimated at 93.94 test STRK for V8 and 48.74 for V9, down 48.12%. The 8 + 32 estimate was 48.93. V9 uses 19 calls per proof and more memory off-chain.</p>
-  <p><b>Scope.</b> The prompt and requested output can total up to 40 ASCII characters. Your own browser runs stay local. Starknet Mainnet stores the weights.</p>
+  <p><b>Scope.</b> The prompt and requested output can total up to 40 ASCII characters. These proofs cover two runs of the same prompt on Sepolia. Your browser runs locally. The circuit still needs an independent security audit.</p>
   <p><a href="https://raw.githubusercontent.com/StarkDegenz/starknet-brain/0901749d880e6707e1c725644d1a33c17d1a2cbc/verification/d-s-v9/DS-Native-AIR-v9.zip">Download both proofs ↓</a> · <a href="https://github.com/StarkDegenz/starknet-brain/tree/0901749d880e6707e1c725644d1a33c17d1a2cbc/verification/d-s-v9/" target="_blank" rel="noopener noreferrer">guide and 38 receipts ↗</a> · <a href="https://github.com/StarkDegenz/starknet-brain/blob/0901749d880e6707e1c725644d1a33c17d1a2cbc/verification/d-s-v9/pkg/src/main.rs" target="_blank" rel="noopener noreferrer">Rust circuit ↗</a></p>
   </div>
 </details>
@@ -335,7 +337,7 @@
   <p><b>Abstract</b> → <code style="white-space:pre-wrap">ion (i) in Figur</code><br><a href="https://sepolia.voyager.online/tx/0x6ae63686d632bb0be5e0627da7ccc7bcf1c84e4517e6a783fd30ec3b89fcb97" target="_blank" rel="noopener noreferrer">Block 19,694,166 ↗</a> · 92.37 test STRK</p>
   <p><b>Security</b> → <code style="white-space:pre-wrap"> (CI) statements</code><br><a href="https://sepolia.voyager.online/tx/0x34baebd6aa70fd4b1d8d2931e731328cdd219320ed57efeea060bf292372ba4" target="_blank" rel="noopener noreferrer">Block 19,694,210 ↗</a> · 92.97 test STRK</p>
   <p>The first and third continuations start with a space. All 54 transactions succeeded, costing 277.621225 test STRK in total. The browser and Python decoders each matched all 8,832 scores. The checks rejected 27 altered inputs, intermediate values or proofs.</p>
-  <p><b>Scope.</b> These proofs cover the three examples above. The circuit uses fixed input and output lengths. Your own browser runs stay local. Starknet Mainnet stores the weights.</p>
+  <p><b>Scope.</b> These proofs cover the three examples above. The circuit uses fixed input and output lengths. These proofs cover two runs of the same prompt on Sepolia. Your browser runs locally. The circuit still needs an independent security audit.</p>
   <p><a href="https://raw.githubusercontent.com/StarkDegenz/starknet-brain/188da668f475e6a25fd203a6d3d777ff0a7a8545/verification/d-s-v7/DS-Native-AIR-v7.zip">Download all three proofs ↓</a> · <a href="https://github.com/StarkDegenz/starknet-brain/tree/188da668f475e6a25fd203a6d3d777ff0a7a8545/verification/d-s-v7/" target="_blank" rel="noopener noreferrer">verification guide and 54 receipts ↗</a></p>
   </div>
 </details>
