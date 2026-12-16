@@ -1,5 +1,7 @@
 # D-S V9 · 40 ASCII characters verified on Starknet Sepolia
 
+**16 December 2026 · Sepolia verification review.** PublicNode and ZAN confirmed all 38 transactions for two proofs of the same prompt, `Scalable`. We replayed the Cairo verifier and reproduced both continuations with the D-S weights read from Starknet Mainnet. All 9,984 decoder scores matched across the two runs, including padding. [Review and evidence](review/) · [38 transactions](review/V9-Sepolia-38.csv)
+
 [Download both proofs and source code](DS-Native-AIR-v9.zip) · ZIP SHA-256 `bc124ed44c49e4caa85afa721084c7697ed085b7f3995de7da1148a987755e54`
 
 [Read the Rust circuit](pkg/src/main.rs) · [Check the public statement](pkg/plan.py) · [Registry check](registry.py)

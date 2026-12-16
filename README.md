@@ -12,6 +12,8 @@ Anyone can fetch the weights from Starknet mainnet, check their integrity and ru
 
 ## V9 · 40-character inference verified on Starknet Sepolia
 
+**16 December 2026 · Sepolia verification review.** PublicNode and ZAN confirmed all 38 transactions for two proofs of the same prompt, `Scalable`. We replayed the Cairo verifier and reproduced both continuations with the D-S weights read from Starknet Mainnet. All 9,984 decoder scores matched across the two runs, including padding. [Review and evidence](verification/d-s-v9/review/) · [38 transactions](verification/d-s-v9/review/V9-Sepolia-38.csv)
+
 [Verification guide and 38 receipts](verification/d-s-v9/) · [Download V9 with both proofs](verification/d-s-v9/DS-Native-AIR-v9.zip)
 
 Starknet Sepolia verified two D-S proofs using the same circuit. V9 supports up to 40 ASCII characters across the prompt and continuation, up from 24 in [V8](verification/d-s-v8/). All 38 transactions succeeded for 95.100697 test STRK. The model weights are on Starknet Mainnet.
