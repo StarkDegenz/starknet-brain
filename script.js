@@ -124,19 +124,15 @@
   });
 
   // This is a timed illustration of one recorded prediction, not a verifier.
-  // Leave the result readable during the ambient loop. Replay also walks the captions.
   const proof = $("#proof");
-  const transport = $(".transport");
-  const playback = $("#playback");
   const steps = [...proof.querySelectorAll(".step")];
   const details = [...proof.querySelectorAll(".step-detail")];
   const caption = $(".proof-caption");
   const canAnimate = typeof Element.prototype.animate === "function";
   const cycle = 12200;
   const starts = [0, 2130, 5060, 7510];
-  const stills = [1420, 3690, 6110, 9540];
   const effects = [], logoEffects = [];
-  let index = 3, paused = false, guided = false, timer;
+  let index = 3, timer;
   let heroVisible = true, diagramVisible = true;
 
   // Animate only the light overlays, not the underlying text or connections.
@@ -217,31 +213,20 @@
     });
   }
 
-  // Read the browser's playback clock only when a caption is due. There is no
-  // polling when the illustration loops with the final caption selected.
+  // Follow the existing animation clock across every iteration.
   function advance() {
     clearTimeout(timer);
-    if (!guided || !effects.length || paused || reduced.matches || document.hidden || !diagramVisible) return;
-    const time = effects[0].currentTime || 0;
+    if (!effects.length || reduced.matches || document.hidden || !diagramVisible) return;
+    const time = (effects[0].currentTime || 0) % cycle;
     const next = starts.findIndex(start => start > time);
-    if (next === -1) {
-      select(3);
-      guided = false;
-      caption.setAttribute("aria-live", "polite");
-      return;
-    }
-    if (index !== next - 1) select(next - 1);
-    timer = setTimeout(advance, Math.max(50, starts[next] - time + 20));
+    const current = next < 0 ? starts.length - 1 : next - 1;
+    if (index !== current) select(current);
+    const boundary = next < 0 ? cycle : starts[next];
+    timer = setTimeout(advance, Math.max(30, boundary - time + 16));
   }
 
   function sync() {
-    const active = !paused && !document.hidden && !reduced.matches;
-    const mode = paused ? "resume" : "pause";
-    if (playback.dataset.mode !== mode) {
-      playback.dataset.mode = mode;
-      playback.setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
-      playback.querySelector("span").textContent = mode;
-    }
+    const active = !document.hidden && !reduced.matches;
     for (const [group, visible] of [[logoEffects, heroVisible], [effects, diagramVisible]]) {
       for (const a of group) {
         if (active && visible) {
@@ -253,12 +238,9 @@
   }
 
   function choose(i) {
-    guided = false;
-    paused = true;
-    caption.setAttribute("aria-live", "polite");
-    sync();
-    for (const a of effects) a.currentTime = stills[i];
+    for (const a of effects) a.currentTime = starts[i];
     select(i);
+    advance();
   }
   steps.forEach((step, i) => {
     step.addEventListener("click", () => choose(i));
@@ -271,35 +253,16 @@
       choose(next);
     });
   });
-  $("#restart").addEventListener("click", () => {
-    guided = true;
-    paused = false;
-    caption.setAttribute("aria-live", "off");
-    for (const a of effects) a.currentTime = 0;
-    select(0);
-    sync();
-  });
-  playback.addEventListener("click", () => {
-    paused = !paused;
-    if (!paused && index < 3) guided = true;
-    caption.setAttribute("aria-live", guided && !paused ? "off" : "polite");
-    sync();
-  });
-
   function configureMotion() {
+    clearTimeout(timer);
     if (reduced.matches || !canAnimate) {
-      clearTimeout(timer);
-      if (transport.contains(document.activeElement)) steps[index].focus({preventScroll:true});
-      transport.hidden = true;
-      if (guided && !paused) select(3);
       for (const group of [effects, logoEffects]) group.splice(0).forEach(a => a.cancel());
-      guided = false;
       caption.setAttribute("aria-live", "polite");
+      select(3);
       return;
     }
+    caption.setAttribute("aria-live", "off");
     if (!effects.length) buildMotion();
-    if (paused) for (const a of effects) a.currentTime = stills[index];
-    transport.hidden = false;
     sync();
   }
   if ("IntersectionObserver" in window) {
