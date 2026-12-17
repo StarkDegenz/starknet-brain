@@ -1,0 +1,99 @@
+[
+  {
+    "name": "v9",
+    "outputs": 32,
+    "calls": 19,
+    "calldata": 28649,
+    "l2gas": 2451053680,
+    "test_STRK": "48.925914295645835232",
+    "record": [
+      96,
+      35,
+      2,
+      26,
+      1
+    ],
+    "fact": "0x31b3535b4ff20b447308196a588f1049772426707b48c5a821650b5bae9aab0",
+    "saving_vs_v9_pct": 0.0
+  },
+  {
+    "name": "stock",
+    "outputs": 64,
+    "calls": 19,
+    "calldata": 29153,
+    "l2gas": 2489794160,
+    "test_STRK": "49.699219819289237472",
+    "record": [
+      96,
+      35,
+      2,
+      26,
+      1
+    ],
+    "fact": "0x22cf87a323fb413d0f4300db088da79389509fd51847edecfa3e7bc61feff1f",
+    "peak_GiB": 278.204,
+    "seconds": 171.38,
+    "sha256": "a0ad06f54ae3d6478006f7a7e77c447eff49789b4301c5adba9c3e38b382828b",
+    "saving_vs_v9_pct": -1.581
+  },
+  {
+    "name": "base",
+    "outputs": 64,
+    "calls": 19,
+    "calldata": 29153,
+    "l2gas": 2489794160,
+    "test_STRK": "49.699219819289237472",
+    "record": [
+      96,
+      35,
+      2,
+      26,
+      1
+    ],
+    "fact": "0x22cf87a323fb413d0f4300db088da79389509fd51847edecfa3e7bc61feff1f",
+    "peak_GiB": 50.406,
+    "seconds": 116.01,
+    "sha256": "a0ad06f54ae3d6478006f7a7e77c447eff49789b4301c5adba9c3e38b382828b",
+    "saving_vs_v9_pct": -1.581
+  },
+  {
+    "name": "lean",
+    "outputs": 64,
+    "calls": 19,
+    "calldata": 23579,
+    "l2gas": 1857535280,
+    "test_STRK": "37.078589298537016032",
+    "record": [
+      96,
+      23,
+      3,
+      27,
+      1
+    ],
+    "fact": "0x3c16f0c6ef3fb2caaedb3d933c18436a971b3b519471c64f8a822454cfa38d3",
+    "peak_GiB": 69.773,
+    "seconds": 132.0,
+    "sha256": "c976d88cc7157da7458c7d19619bed392ba8f220c011c002db3dd7d590d4671e",
+    "saving_vs_v9_pct": 24.215
+  },
+  {
+    "name": "tuned",
+    "outputs": 64,
+    "calls": 17,
+    "calldata": 21998,
+    "l2gas": 2081800560,
+    "test_STRK": "41.55518779864679984",
+    "record": [
+      96,
+      22,
+      3,
+      30,
+      1
+    ],
+    "fact": "0x3c16f0c6ef3fb2caaedb3d933c18436a971b3b519471c64f8a822454cfa38d3",
+    "peak_GiB": 68.746,
+    "seconds": 136.44,
+    "sha256": "5119567e714326e9bb71befa44b6ff9f87e67ea9d545efc24aef0530028b9fec",
+    "saving_vs_v9_pct": 15.065
+  }
+]

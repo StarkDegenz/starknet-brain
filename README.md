@@ -10,6 +10,12 @@ The [data page deployment](https://voyager.online/tx/0x4df38202830c18905a7f165d7
 
 Anyone can fetch the weights from Starknet mainnet, check their integrity and run D-S locally in the browser.
 
+## V10 · 64 generated characters verified on Starknet Sepolia
+
+D-S continued the eight-character prompt `Scalable`. The [final transaction](https://sepolia.voyager.online/tx/0x32709572d2435a15941780c3384b3c3136a8dd60712f9fff6535256a14e4732) registered the inference proof at block 19,795,221. All 19 transactions succeeded for 38.532361 test STRK. On 18 December 2026, two RPC providers reported `ACCEPTED_ON_L1` for all 19. This is Sepolia settlement. The model weights are on Starknet mainnet.
+
+[Review the proof and 19 receipts](verification/d-s-v10/) · [Download the verification kit](verification/d-s-v10/DS-V10-Sepolia.zip)
+
 ## V9 · 40-character inference verified on Starknet Sepolia
 
 **16 December 2026 · Sepolia verification review.** PublicNode and ZAN confirmed all 38 transactions for two proofs of the same prompt, `Scalable`. We replayed the Cairo verifier and reproduced both continuations with the D-S weights read from Starknet Mainnet. All 9,984 decoder scores matched across the two runs, including padding. [Review and evidence](verification/d-s-v9/review/) · [38 transactions](verification/d-s-v9/review/V9-Sepolia-38.csv)
